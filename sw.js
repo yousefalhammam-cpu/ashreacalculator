@@ -3,12 +3,19 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v28-audit-integrity';
+const CACHE_NAME = 'aircalcpro-v31-quotation-preview-gallery';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './landing.css',
+  './landing.js',
+  './js/landing-estimator.js',
+  './pricing.html',
+  './pricing.css',
+  './pricing.js',
+  './assets/screenshots/quotation-current-20261129.jpg',
+  './assets/screenshots/quotation-pricing-20261129.jpg',
   './app/',
   './app/index.html',
   './styles.css',

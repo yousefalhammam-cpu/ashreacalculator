@@ -1,477 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FZ87Q1V31"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3FZ87Q1V31');
-    function trackEvent(eventName, params = {}) {
-      try {
-        if (typeof window.gtag === "function") {
-          window.gtag("event", eventName, params);
-        }
-      } catch (error) {
-        console.warn("GA event failed silently:", eventName);
-      }
-    }
-    console.log("GA4 loaded:", typeof window.gtag === "function");
-  </script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AirCalc Pro - Landing</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AirCalc Pro: جرّب تقدير حمل التكييف، وقارن بين الحساب اليدوي وجداول Excel ومسار مشروع متصل للحساب والتقرير وعرض السعر.">
+  <title>AirCalc Pro | حسابات التكييف وعروض الأسعار</title>
+  <link rel="icon" href="./assets/icons/favicon.ico">
   <link rel="stylesheet" href="./landing.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FZ87Q1V31"></script>
+  <script src="./data.bootstrap.js" defer></script>
+  <script src="./js/core/engineering-calculation-engine.js" defer></script>
+  <script src="./js/landing-estimator.js" defer></script>
+  <script src="./landing.js" defer></script>
 </head>
 <body>
-  <div class="landing-shell">
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="AirCalc Pro">
-        <img src="./assets/logo/logo-header.png" alt="AirCalc Pro" class="brand-logo">
-        <div class="brand-copy">
-          <div class="brand-title">AirCalc Pro <span class="pro-badge">PRO</span></div>
-          <div class="brand-subtitle" data-i18n="subtitle">منصة حسابات وعروض أسعار التكييف</div>
-        </div>
-      </a>
-
-      <nav class="site-nav">
-        <a href="#top" data-i18n="nav_home">الرئيسية</a>
-        <a href="#features" data-i18n="nav_features">الميزات</a>
-        <a href="#problem-solution" data-i18n="nav_solution">الحل</a>
-        <a href="#workflow" data-i18n="nav_workflow">طريقة العمل</a>
-        <a href="#contact" data-i18n="nav_contact">تواصل</a>
-      </nav>
-
-      <button class="lang-toggle" id="langToggle" type="button">EN</button>
-    </header>
-
-    <main>
-      <section class="hero" id="top">
-        <div class="hero-copy">
-          <div class="eyebrow" data-i18n="hero_eyebrow">منصة HVAC احترافية</div>
-          <h1>AirCalc Pro</h1>
-          <p class="hero-subtitle" data-i18n="subtitle">منصة حسابات وعروض أسعار التكييف</p>
-          <p class="hero-text" data-i18n="hero_desc">
-            احسب أحمال التكييف واصدر عرض سعر خلال دقائق — بدون إكسل وبدون تعقيد.
-          </p>
-          <p class="hero-support" data-i18n="hero_support">أداة للتقدير المبدئي مسترشدة بالمراجع الهندسية، وتتطلب مراجعة التصميم النهائي.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-large" href="./app/index.html" data-i18n="hero_primary">ابدأ الحساب الآن</a>
-            <a class="btn btn-secondary btn-large" href="#features" data-i18n="hero_secondary">شاهد الميزات</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="AirCalc Pro"><img src="./assets/logo/logo-header.png" width="44" height="44" alt=""><strong>AirCalc Pro</strong></a>
+    <nav aria-label="التنقل" id="main-nav"><a href="#comparison" data-i18n="navCompare">المقارنة</a><a href="#workflow" data-i18n="navWorkflow">مسار المشروع</a><a href="./pricing.html" data-i18n="navPlans">الوصول والباقات</a></nav>
+    <div class="header-actions"><button type="button" id="langToggle" aria-label="English">EN</button><a class="button primary" href="./app/index.html" data-i18n="tryNow">جرّب الآن</a></div>
+  </header>
+  <main id="top">
+    <section class="intro content-width">
+      <p class="eyebrow" data-i18n="eyebrow">حسابات التكييف، من الفكرة إلى عرض السعر</p>
+      <h1>AirCalc Pro</h1>
+      <p class="intro-text" data-i18n="intro">بدل التنقل بين الحاسبة وجداول Excel وملفات العرض، اجمع دراسة التكييف في مسار واحد.</p>
+      <p class="access-note" data-i18n="access">الأدوات مجانية؛ مشروع واحد للزائر ومشاريع متعددة بحساب مجاني.</p>
+    </section>
+    <section class="estimator content-width" id="try" aria-labelledby="try-title">
+      <div class="section-heading"><div><span class="section-index">01 / LIVE</span><h2 id="try-title" data-i18n="tryTitle">كم تحتاج غرفتك من التكييف؟</h2></div><span class="status" data-i18n="quickEstimate">تقدير أولي مباشر</span></div>
+      <div class="estimator-layout">
+        <form id="quick-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="quick-room" data-i18n="room">استخدام المساحة</label><select id="quick-room"><option value="r_residential" data-i18n="residential">سكني</option><option value="r_office" data-i18n="office">مكتب</option><option value="r_retail" data-i18n="retail">محل تجاري</option></select></div>
+            <div class="field"><label for="quick-install" data-i18n="installation">طريقة التركيب المرغوبة</label><select id="quick-install"><option value="split" data-i18n="wall">جداري ظاهر</option><option value="cassette" data-i18n="ceiling">كاسيت سقفي</option><option value="ducted" data-i18n="concealed">مخفي مع دكت</option></select></div>
+            <div class="field"><label for="quick-area" data-i18n="area">المساحة (م²)</label><input id="quick-area" type="number" inputmode="decimal" min="4" max="500" step="any" value="20" required></div>
+            <div class="field"><label for="quick-height" data-i18n="height">ارتفاع السقف (م)</label><input id="quick-height" type="number" inputmode="decimal" min="2" max="6" step="any" value="2.8" required></div>
+            <div class="field"><label for="quick-people" data-i18n="people">عدد الأشخاص</label><input id="quick-people" type="number" inputmode="numeric" min="0" max="100" step="1" value="2" required></div>
+            <div class="field"><label for="quick-watts" data-i18n="watts">أحمال أجهزة إضافية (واط)</label><input id="quick-watts" type="number" inputmode="decimal" min="0" max="20000" step="any" value="0" required></div>
           </div>
-          <div class="hero-urgency" data-i18n="hero_urgency">الأدوات متاحة مجانًا؛ الحساب يتيح مزامنة المشاريع</div>
+          <p class="form-error" id="quick-error" role="alert" hidden></p>
+          <button type="submit" class="button secondary" data-i18n="recalculate">احسب التقدير</button>
+          <p class="field-note" data-i18n="auto">تتحدث النتيجة عند تغيير المدخلات الصحيحة.</p>
+        </form>
+        <div class="estimate-result" id="quick-result" aria-live="polite" aria-atomic="true">
+          <p class="result-caption" data-i18n="required">الحمل التقديري المطلوب</p><div class="main-value"><output id="quick-load">—</output><span>BTU/h</span></div>
+          <div class="result-measures"><span><output id="quick-tr">—</output> TR</span><span><output id="quick-cfm">—</output> CFM</span></div>
+          <div class="unit-suggestion"><img id="quick-image" src="./assets/equipment-types/split.png" width="140" height="90" alt="وحدة سبليت جدارية"><div><p class="result-caption" data-i18n="suggestion">اقتراح حسب طريقة التركيب</p><strong id="quick-type">—</strong><p id="quick-size">—</p></div></div>
+          <p id="quick-type-note" class="field-note"></p><a class="button primary" href="./app/index.html" data-i18n="detailed">افتح تصميم المشروع التفصيلي</a>
+          <p class="field-note" data-i18n="notTransferred">هذه تجربة مستقلة؛ أدخل بيانات مشروعك داخل المنصة لإكمال الدراسة.</p>
         </div>
-
-        <div class="hero-side-grid" aria-label="AirCalc Pro Highlights">
-          <article class="hero-highlight">
-            <div class="hero-highlight-icon">❄</div>
-            <h3 data-i18n="hero_h1_title">نتائج فورية وواضحة</h3>
-            <p data-i18n="hero_h1_text">اعرف BTU وTR وCFM والسعة المناسبة خلال خطوات قليلة.</p>
-          </article>
-          <article class="hero-highlight">
-            <div class="hero-highlight-icon">🏥</div>
-            <h3 data-i18n="hero_h2_title">منطق ASHRAE حقيقي</h3>
-            <p data-i18n="hero_h2_text">ACH والهواء الخارجي والعادم والضغط ضمن نفس مسار العمل.</p>
-          </article>
-          <article class="hero-highlight">
-            <div class="hero-highlight-icon">💼</div>
-            <h3 data-i18n="hero_h3_title">من الحساب إلى العرض</h3>
-            <p data-i18n="hero_h3_text">احفظ المشاريع وجهّز التقرير وعرض السعر من أداة واحدة.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="problem-solution">
-        <div class="split-grid">
-          <article class="info-panel problem-panel">
-            <div class="section-head compact">
-              <div class="eyebrow" data-i18n="problem_eyebrow">المشكلة</div>
-              <h2 data-i18n="problem_title">لماذا تتأخر الحسابات وعروض السعر؟</h2>
-            </div>
-            <div class="bullet-list">
-              <div class="bullet-item"><span class="bullet-icon bad">✕</span><span data-i18n="problem_1">الحساب اليدوي يأخذ وقت</span></div>
-              <div class="bullet-item"><span class="bullet-icon bad">✕</span><span data-i18n="problem_2">الاعتماد على إكسل معقد</span></div>
-              <div class="bullet-item"><span class="bullet-icon bad">✕</span><span data-i18n="problem_3">أخطاء في تقدير الأحمال</span></div>
-              <div class="bullet-item"><span class="bullet-icon bad">✕</span><span data-i18n="problem_4">صعوبة تجهيز عرض سعر سريع</span></div>
-            </div>
-          </article>
-
-          <article class="info-panel solution-panel">
-            <div class="section-head compact">
-              <div class="eyebrow" data-i18n="solution_eyebrow">الحل</div>
-              <h2 data-i18n="solution_title">أداة واحدة تجمع المسار كاملًا</h2>
-            </div>
-            <div class="bullet-list">
-              <div class="bullet-item"><span class="bullet-icon good">✓</span><span data-i18n="solution_1">AirCalc Pro يجمع كل شيء في أداة واحدة</span></div>
-              <div class="bullet-item"><span class="bullet-icon good">✓</span><span data-i18n="solution_2">حساب + تدفق هواء + عرض سعر</span></div>
-              <div class="bullet-item"><span class="bullet-icon good">✓</span><span data-i18n="solution_3">نتائج فورية</span></div>
-              <div class="bullet-item"><span class="bullet-icon good">✓</span><span data-i18n="solution_4">بدون تعقيد</span></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="features">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="features_eyebrow">الميزات</div>
-          <h2 data-i18n="features_title">مزايا تترجم إلى وقت أقل وقرار أسرع</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon">❄</div>
-            <h3 data-i18n="f1_title">حساب أحمال التبريد</h3>
-            <p data-i18n="f1_text">قدّر الحمل الحراري مبدئيًا مع عرض TR وBTU والسعة المناسبة تلقائيًا.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🌬</div>
-            <h3 data-i18n="f2_title">حساب تدفق الهواء</h3>
-            <p data-i18n="f2_text">راجع CFM وتدفق الإمداد بسرعة لدعم اختيار النظام والمقاس المناسب.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🏥</div>
-            <h3 data-i18n="f3_title">دعم ASHRAE للمنشآت الصحية</h3>
-            <p data-i18n="f3_text">تدفقات مبدئية للغرف الصحية؛ يلزم التحقق من إصدار المرجع والفلترة والضغط والرطوبة.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">💰</div>
-            <h3 data-i18n="f4_title">نظام عرض السعر</h3>
-            <p data-i18n="f4_text">إنشاء عرض سعر كامل خلال ثواني مع الضريبة والتركيب.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">📁</div>
-            <h3 data-i18n="f5_title">لوحة إدارة المشاريع</h3>
-            <p data-i18n="f5_text">إدارة مشاريعك ومراجعة النتائج بسرعة مع حفظ السجلات والتقارير.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">💨</div>
-            <h3 data-i18n="f6_title">وضع الهواء النقي 100%</h3>
-            <p data-i18n="f6_text">قارن بين ASHRAE mixed air ووضع 100% fresh air للغرف الصحية.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="trust_eyebrow">الثقة</div>
-          <h2 data-i18n="trust_title">المنشآت الصحية والمستشفيات</h2>
-        </div>
-        <div class="trust-grid">
-          <article class="trust-card">
-            <div class="feature-icon">🏥</div>
-            <h3 data-i18n="trust_1_title">دعم غرف العمليات</h3>
-            <p data-i18n="trust_1_text">منطق واضح للغرف الصحية الحرجة ومسارات تهوية أكثر مهنية.</p>
-          </article>
-          <article class="trust-card">
-            <div class="feature-icon">📐</div>
-            <h3 data-i18n="trust_2_title">حساب ACH والضغط</h3>
-            <p data-i18n="trust_2_text">مراجعة ACH والهواء الخارجي والعادم والضغط ضمن نفس الأداة.</p>
-          </article>
-          <article class="trust-card">
-            <div class="feature-icon">👷</div>
-            <h3 data-i18n="trust_3_title">مناسب للمهندسين والمقاولين</h3>
-            <p data-i18n="trust_3_text">نتائج سريعة تساعد في الدراسة والتسعير واتخاذ القرار.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="workflow">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="workflow_eyebrow">طريقة العمل</div>
-          <h2 data-i18n="workflow_title">كيف يعمل AirCalc Pro</h2>
-        </div>
-        <div class="workflow-grid">
-          <article class="workflow-step">
-            <span class="workflow-index">1</span>
-            <h3 data-i18n="w1_title">أدخل أبعاد الغرفة</h3>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-index">2</span>
-            <h3 data-i18n="w2_title">اختر نوع الغرفة ومعامل الحمل</h3>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-index">3</span>
-            <h3 data-i18n="w3_title">أضف أحمال الأجهزة</h3>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-index">4</span>
-            <h3 data-i18n="w4_title">راجع النتائج</h3>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-index">5</span>
-            <h3 data-i18n="w5_title">صدّر التقرير أو عرض السعر</h3>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="compare_eyebrow">قبل وبعد</div>
-          <h2 data-i18n="compare_title">فرّق بين الأسلوب التقليدي وأسلوب AirCalc Pro</h2>
-        </div>
-        <div class="compare-grid">
-          <article class="compare-card compare-before">
-            <h3 data-i18n="before_title">قبل</h3>
-            <div class="bullet-list">
-              <div class="bullet-item"><span class="bullet-icon bad">✕</span><span data-i18n="before_1">Excel</span></div>
-              <div class="bullet-item"><span class="bullet-icon bad">✕</span><span data-i18n="before_2">حساب يدوي</span></div>
-              <div class="bullet-item"><span class="bullet-icon bad">✕</span><span data-i18n="before_3">وقت طويل</span></div>
-            </div>
-          </article>
-          <article class="compare-card compare-after">
-            <h3 data-i18n="after_title">بعد</h3>
-            <div class="bullet-list">
-              <div class="bullet-item"><span class="bullet-icon good">✓</span><span data-i18n="after_1">AirCalc Pro</span></div>
-              <div class="bullet-item"><span class="bullet-icon good">✓</span><span data-i18n="after_2">نتائج فورية</span></div>
-              <div class="bullet-item"><span class="bullet-icon good">✓</span><span data-i18n="after_3">عرض سعر جاهز</span></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="early-access-card">
-          <div class="early-access-title" data-i18n="early_title">الخطة الحالية</div>
-          <div class="early-access-text" data-i18n="early_access">
-            جميع الأدوات مجانية. الحساب يتيح حفظ مشاريع متعددة ومزامنتها.
-          </div>
-          <div class="pricing-list">
-            <span class="pricing-pill" data-i18n="plan_1">وصول كامل</span>
-            <span class="pricing-pill" data-i18n="plan_2">بدون قيود</span>
-            <span class="pricing-pill" data-i18n="plan_3">مجاني</span>
-          </div>
-          <div class="early-access-note" data-i18n="plan_note">حساب مجاني لمزامنة المشاريع</div>
-        </div>
-      </section>
-
-      <section class="cta-band">
-        <div>
-          <div class="eyebrow">AirCalc Pro</div>
-          <h2 data-i18n="cta_title">ابدأ الآن وجرّب بنفسك</h2>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary btn-large" href="./app/index.html" data-i18n="cta_button">افتح AirCalc Pro</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer" id="contact">
-      <div class="footer-brand">
-        <div class="brand-title">AirCalc Pro</div>
-        <div class="footer-note" data-i18n="footer_note">منصة حسابات وعروض أسعار التكييف</div>
       </div>
-      <div class="footer-links">
-        <a href="#top" data-i18n="nav_home">الرئيسية</a>
-        <a href="./app/index.html" data-i18n="nav_app">التطبيق</a>
-        <a href="#contact" data-i18n="nav_contact">تواصل</a>
+      <div class="estimate-basis"><strong data-i18n="basisTitle">كيف حُسب هذا التقدير؟</strong><p id="quick-basis"></p><p data-i18n="limits">للتقدير المبدئي فقط، وليس حساب حمل تفصيليًا أو اختيار موديل معتمد. المناخ والعزل والزجاج واتجاه الواجهات والتهوية وظروف المعدات قد تغيّر النتيجة. لا تستخدم هذه التجربة لتصميم المنشآت الصحية.</p></div>
+      <noscript><p>تحتاج الحاسبة إلى JavaScript. <a href="./app/index.html">افتح المنصة</a>.</p></noscript>
+    </section>
+    <section class="comparison-band" id="comparison">
+      <div class="content-width"><div class="section-heading"><div><span class="section-index">02 / COMPARE</span><h2 data-i18n="compareTitle">نفس المشروع. خطوات أقل تشتتًا.</h2></div></div><p class="section-description" data-i18n="compareIntro">Excel أداة قوية عندما تكون المعادلات والملفات مضبوطة. الفرق هنا في ربط الحساب بالمعدات والتقرير وعرض السعر داخل نفس المشروع.</p>
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="مقارنة طرق العمل" id="compare-region"><table><thead><tr><th scope="col" data-i18n="task">خطوة العمل</th><th scope="col" data-i18n="manual">الطريقة اليدوية</th><th scope="col" data-i18n="excel">جداول Excel</th><th scope="col">AirCalc Pro</th></tr></thead><tbody>
+          <tr><th scope="row" data-i18n="data">إدخال بيانات الغرف</th><td data-i18n="manualData">تدوين الأبعاد والافتراضات في أوراق أو ملفات متفرقة</td><td data-i18n="excelData">قالب تعدّه وتحدّثه بنفسك</td><td data-i18n="appData">مدخلات الغرف والنتائج ضمن مشروع واحد</td></tr>
+          <tr><th scope="row" data-i18n="changes">عند تغيير المقاس أو الحمل</th><td data-i18n="manualChanges">إعادة الحساب ومراجعة القيم المنقولة</td><td data-i18n="excelChanges">التحديث يعتمد على صيغ القالب وروابطه</td><td data-i18n="appChanges">إعادة حساب النتائج المرتبطة بالمدخلات</td></tr>
+          <tr><th scope="row" data-i18n="equipment">مقارنة المعدات</th><td data-i18n="manualEquipment">الرجوع للكتالوجات وتسجيل الخيارات</td><td data-i18n="excelEquipment">تحتاج قاعدة معدات وصيانة بياناتها</td><td data-i18n="appEquipment">قاعدة وحدات بمصادرها، مع توضيح البيانات الناقصة</td></tr>
+          <tr><th scope="row" data-i18n="quote">التقرير وعرض السعر</th><td data-i18n="manualQuote">نقل النتائج وإعداد مستند منفصل</td><td data-i18n="excelQuote">تنسيق وربط قوالب التقرير والعرض</td><td data-i18n="appQuote">نتائج المشروع ضمن التقرير وبنود التسعير</td></tr>
+          <tr><th scope="row" data-i18n="review">المراجعة الهندسية</th><td data-i18n="manualReview">قائمة مراجعة يعدّها المهندس</td><td data-i18n="excelReview">تنبيهات بحسب القواعد المضافة للقالب</td><td data-i18n="appReview">تنبيهات مرتبطة بالبيانات؛ الاعتماد النهائي للمهندس</td></tr>
+        </tbody></table></div>
+        <p class="field-note" data-i18n="fair">مقارنة لمسار العمل، وليست ضمانًا لتوفير وقت محدد أو تفوق في دقة المعادلات على قالب Excel مُراجع.</p>
       </div>
-      <div class="footer-contact">
-        <a href="tel:0560282701" data-i18n="footer_mobile">رقم الجوال: 0560282701</a>
-        <a href="mailto:yousef.alhammam@live.com" data-i18n="footer_email">البريد الإلكتروني: yousef.alhammam@live.com</a>
+    </section>
+    <section class="workflow content-width" id="workflow"><div class="section-heading"><div><span class="section-index">03 / WORKFLOW</span><h2 data-i18n="workflowTitle">من أبعاد الغرفة إلى قرار أوضح</h2></div><a href="./app/index.html" class="text-link" data-i18n="tryNow">جرّب الآن</a></div>
+      <ol class="steps"><li><span>01</span><h3 data-i18n="stepOne">صمّم المشروع</h3><p data-i18n="stepOneText">أضف الغرف والأبعاد والأشخاص والأحمال الإضافية.</p></li><li><span>02</span><h3 data-i18n="stepTwo">راجع واختَر</h3><p data-i18n="stepTwoText">راجع الحمل والسعة وتدفق الهواء والتنبيهات قبل اعتماد الاختيار.</p></li><li><span>03</span><h3 data-i18n="stepThree">جهّز عرض السعر</h3><p data-i18n="stepThreeText">اختر المعدة المناسبة وأدخل الأسعار، ثم راجع الإجماليات والضريبة.</p></li></ol>
+      <div class="product-gallery">
+        <figure class="product-view"><h3 data-i18n="summaryPreview">ملخص المشروع</h3><a href="./assets/screenshots/quotation-current-20261129.jpg" target="_blank" rel="noopener" id="summary-preview-link" aria-label="تكبير صورة ملخص المشروع"><img src="./assets/screenshots/quotation-current-20261129.jpg" width="1266" height="720" alt="واجهة عرض السعر داخل AirCalc Pro" loading="lazy" id="product-image"></a><figcaption data-i18n="preview">واجهة عرض السعر الحالية وملخص المشروع. الأسعار وبيانات المعدات تعتمد على مدخلات مشروعك.</figcaption></figure>
+        <figure class="product-view"><h3 data-i18n="pricingPreview">بنود عرض السعر</h3><a href="./assets/screenshots/quotation-pricing-20261129.jpg" target="_blank" rel="noopener" id="pricing-preview-link" aria-label="تكبير صورة بنود عرض السعر"><img src="./assets/screenshots/quotation-pricing-20261129.jpg" width="1920" height="1440" alt="حقول أسعار المعدات والتركيب والإكسسوارات في عرض السعر" loading="lazy" id="pricing-image"></a><figcaption data-i18n="pricingCaption">واجهة إدخال أسعار المعدات والتركيب والإكسسوارات. القيم المعروضة تجريبية وليست أسعار سوق.</figcaption></figure>
       </div>
-    </footer>
-  </div>
-
-  <script>
-    const T = {
-      ar: {
-        subtitle: 'منصة حسابات وعروض أسعار التكييف',
-        nav_home: 'الرئيسية',
-        nav_features: 'الميزات',
-        nav_solution: 'الحل',
-        nav_workflow: 'طريقة العمل',
-        nav_contact: 'تواصل',
-        nav_app: 'التطبيق',
-        hero_eyebrow: 'منصة HVAC احترافية',
-        hero_desc: 'احسب أحمال التكييف واصدر عرض سعر خلال دقائق — بدون إكسل وبدون تعقيد.',
-        hero_support: 'أداة للتقدير المبدئي مسترشدة بالمراجع الهندسية، وتتطلب مراجعة التصميم النهائي.',
-        hero_primary: 'ابدأ الحساب الآن',
-        hero_secondary: 'شاهد الميزات',
-        hero_urgency: 'الأدوات متاحة مجانًا؛ الحساب يتيح مزامنة المشاريع',
-        hero_h1_title: 'نتائج فورية وواضحة',
-        hero_h1_text: 'اعرف BTU وTR وCFM والسعة المناسبة خلال خطوات قليلة.',
-        hero_h2_title: 'منطق ASHRAE حقيقي',
-        hero_h2_text: 'ACH والهواء الخارجي والعادم والضغط ضمن نفس مسار العمل.',
-        hero_h3_title: 'من الحساب إلى العرض',
-        hero_h3_text: 'احفظ المشاريع وجهّز التقرير وعرض السعر من أداة واحدة.',
-        problem_eyebrow: 'المشكلة',
-        problem_title: 'لماذا تتأخر الحسابات وعروض السعر؟',
-        problem_1: 'الحساب اليدوي يأخذ وقت',
-        problem_2: 'الاعتماد على إكسل معقد',
-        problem_3: 'أخطاء في تقدير الأحمال',
-        problem_4: 'صعوبة تجهيز عرض سعر سريع',
-        solution_eyebrow: 'الحل',
-        solution_title: 'أداة واحدة تجمع المسار كاملًا',
-        solution_1: 'AirCalc Pro يجمع كل شيء في أداة واحدة',
-        solution_2: 'حساب + تدفق هواء + عرض سعر',
-        solution_3: 'نتائج فورية',
-        solution_4: 'بدون تعقيد',
-        features_eyebrow: 'الميزات',
-        features_title: 'مزايا تترجم إلى وقت أقل وقرار أسرع',
-        f1_title: 'حساب أحمال التبريد',
-        f1_text: 'قدّر الحمل الحراري مبدئيًا مع عرض TR وBTU والسعة المناسبة تلقائيًا.',
-        f2_title: 'حساب تدفق الهواء',
-        f2_text: 'راجع CFM وتدفق الإمداد بسرعة لدعم اختيار النظام والمقاس المناسب.',
-        f3_title: 'دعم ASHRAE للمنشآت الصحية',
-        f3_text: 'تدفقات مبدئية للغرف الصحية؛ يلزم التحقق من إصدار المرجع والفلترة والضغط والرطوبة.',
-        f4_title: 'نظام عرض السعر',
-        f4_text: 'إنشاء عرض سعر كامل خلال ثواني مع الضريبة والتركيب.',
-        f5_title: 'لوحة إدارة المشاريع',
-        f5_text: 'إدارة مشاريعك ومراجعة النتائج بسرعة مع حفظ السجلات والتقارير.',
-        f6_title: 'وضع الهواء النقي 100%',
-        f6_text: 'قارن بين ASHRAE mixed air ووضع 100% fresh air للغرف الصحية.',
-        trust_eyebrow: 'الثقة',
-        trust_title: 'المنشآت الصحية والمستشفيات',
-        trust_1_title: 'دعم غرف العمليات',
-        trust_1_text: 'منطق واضح للغرف الصحية الحرجة ومسارات تهوية أكثر مهنية.',
-        trust_2_title: 'حساب ACH والضغط',
-        trust_2_text: 'مراجعة ACH والهواء الخارجي والعادم والضغط ضمن نفس الأداة.',
-        trust_3_title: 'مناسب للمهندسين والمقاولين',
-        trust_3_text: 'نتائج سريعة تساعد في الدراسة والتسعير واتخاذ القرار.',
-        workflow_eyebrow: 'طريقة العمل',
-        workflow_title: 'كيف يعمل AirCalc Pro',
-        w1_title: 'أدخل أبعاد الغرفة',
-        w2_title: 'اختر نوع الغرفة ومعامل الحمل',
-        w3_title: 'أضف أحمال الأجهزة',
-        w4_title: 'راجع النتائج',
-        w5_title: 'صدّر التقرير أو عرض السعر',
-        compare_eyebrow: 'قبل وبعد',
-        compare_title: 'فرّق بين الأسلوب التقليدي وأسلوب AirCalc Pro',
-        before_title: 'قبل',
-        before_1: 'Excel',
-        before_2: 'حساب يدوي',
-        before_3: 'وقت طويل',
-        after_title: 'بعد',
-        after_1: 'AirCalc Pro',
-        after_2: 'نتائج فورية',
-        after_3: 'عرض سعر جاهز',
-        early_title: 'الخطة الحالية',
-        early_access: 'جميع الأدوات مجانية. الحساب يتيح حفظ مشاريع متعددة ومزامنتها.',
-        plan_1: 'وصول كامل',
-        plan_2: 'بدون قيود',
-        plan_3: 'مجاني',
-        plan_note: 'حساب مجاني لمزامنة المشاريع',
-        cta_title: 'ابدأ الآن وجرّب بنفسك',
-        cta_button: 'افتح AirCalc Pro',
-        footer_note: 'منصة حسابات وعروض أسعار التكييف',
-        footer_mobile: 'رقم الجوال: 0560282701',
-        footer_email: 'البريد الإلكتروني: yousef.alhammam@live.com'
-      },
-      en: {
-        subtitle: 'HVAC Calculation & Quotation Suite',
-        nav_home: 'Home',
-        nav_features: 'Features',
-        nav_solution: 'Solution',
-        nav_workflow: 'How it Works',
-        nav_contact: 'Contact',
-        nav_app: 'App',
-        hero_eyebrow: 'Professional HVAC Platform',
-        hero_desc: 'Calculate HVAC loads and generate quotations in minutes — no Excel, no guesswork.',
-        hero_support: 'Preliminary sizing guided by engineering references; final design requires professional review.',
-        hero_primary: 'Start Calculating',
-        hero_secondary: 'Explore Features',
-        hero_urgency: 'Tools are free; an account enables project synchronization',
-        hero_h1_title: 'Fast, readable results',
-        hero_h1_text: 'See BTU, TR, CFM, and suggested capacity in a few steps.',
-        hero_h2_title: 'Real ASHRAE logic',
-        hero_h2_text: 'ACH, outdoor air, exhaust, and pressure in one workflow.',
-        hero_h3_title: 'From load to quotation',
-        hero_h3_text: 'Save projects and prepare reports and quotations in one tool.',
-        problem_eyebrow: 'Problem',
-        problem_title: 'Why do load studies and quotations slow teams down?',
-        problem_1: 'Manual calculations take time',
-        problem_2: 'Excel-based workflows are messy',
-        problem_3: 'Load estimates are easy to miss',
-        problem_4: 'Fast quotations are hard to prepare',
-        solution_eyebrow: 'Solution',
-        solution_title: 'One tool for the full workflow',
-        solution_1: 'AirCalc Pro brings everything together',
-        solution_2: 'Load + airflow + quotation',
-        solution_3: 'Instant results',
-        solution_4: 'No unnecessary complexity',
-        features_eyebrow: 'Features',
-        features_title: 'Features that turn into faster delivery and clearer decisions',
-        f1_title: 'Cooling Load Calculation',
-        f1_text: 'Estimate preliminary cooling loads with TR, BTU and indicative market capacity.',
-        f2_title: 'Airflow & CFM',
-        f2_text: 'Review supply airflow and CFM values quickly to support HVAC sizing.',
-        f3_title: 'ASHRAE Healthcare Support',
-        f3_text: 'Review preliminary healthcare airflow; verify the governing edition, filtration, pressure and humidity.',
-        f4_title: 'Quotation System',
-        f4_text: 'Generate complete HVAC quotations in seconds with VAT and installation costs.',
-        f5_title: 'Project Dashboard',
-        f5_text: 'Manage projects and review results quickly with saved records and exports.',
-        f6_title: '100% Fresh Air Mode',
-        f6_text: 'Compare ASHRAE mixed air against 100% fresh air for healthcare rooms.',
-        trust_eyebrow: 'Trust',
-        trust_title: 'Built on real healthcare facility project experience',
-        trust_1_title: 'Operating room support',
-        trust_1_text: 'Practical logic for critical healthcare spaces and ventilation paths.',
-        trust_2_title: 'ACH and pressure review',
-        trust_2_text: 'Review ACH, outdoor air, exhaust, and pressure in the same tool.',
-        trust_3_title: 'Built for engineers and contractors',
-        trust_3_text: 'Fast outputs that support study, pricing, and decision-making.',
-        workflow_eyebrow: 'Workflow',
-        workflow_title: 'How it works',
-        w1_title: 'Enter room dimensions',
-        w2_title: 'Select room type and load factor',
-        w3_title: 'Add equipment loads',
-        w4_title: 'Review results',
-        w5_title: 'Export report or quotation',
-        compare_eyebrow: 'Before / After',
-        compare_title: 'See the difference between the old workflow and AirCalc Pro',
-        before_title: 'Before',
-        before_1: 'Excel',
-        before_2: 'Manual calculations',
-        before_3: 'Long turnaround',
-        after_title: 'After',
-        after_1: 'AirCalc Pro',
-        after_2: 'Instant results',
-        after_3: 'Ready quotation',
-        early_title: 'Current Plan',
-        early_access: 'All tools are free. An account enables multiple saved projects and cloud synchronization.',
-        plan_1: 'Full access',
-        plan_2: 'No restrictions',
-        plan_3: 'Free access',
-        plan_note: 'Free account for project synchronization',
-        cta_title: 'Start now and try it yourself',
-        cta_button: 'Open AirCalc Pro',
-        footer_note: 'HVAC Calculation & Quotation Suite',
-        footer_mobile: 'Mobile: 0560282701',
-        footer_email: 'Email: yousef.alhammam@live.com'
-      }
-    };
-
-    let lang = 'ar';
-
-    function applyLang(next) {
-      lang = next === 'en' ? 'en' : 'ar';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.body.classList.toggle('ltr', lang === 'en');
-      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'ع';
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (T[lang][key]) el.textContent = T[lang][key];
-      });
-    }
-
-    document.getElementById('langToggle').addEventListener('click', () => {
-      applyLang(lang === 'ar' ? 'en' : 'ar');
-    });
-
-    applyLang('ar');
-    trackEvent('landing_page_view', { language: lang, page: 'root_landing' });
-
-    document.querySelectorAll('a[href*="app/index.html"]').forEach((link) => {
-      link.addEventListener('click', () => {
-        trackEvent('start_calculating_click', {
-          language: lang,
-          page: 'root_landing',
-          target: 'app/index.html'
-        });
-      });
-    });
-  </script>
+    </section>
+    <section class="closing-band"><div class="content-width"><div><h2 data-i18n="closing">ابدأ بتقدير، وأكمل مشروعك في مكان واحد.</h2><p data-i18n="closingText">الحساب والتقرير والتصدير متاحة مجانًا. التسجيل المجاني يتيح حفظ مشاريع متعددة.</p></div><a class="button primary" href="./app/index.html" data-i18n="tryNow">جرّب الآن</a></div></section>
+  </main>
+  <footer class="site-footer content-width" id="contact"><div><strong>AirCalc Pro</strong><p data-i18n="footer">أداة للمساعدة في الدراسة والتسعير، وليست بديلًا عن اعتماد المهندس.</p></div><div class="footer-links"><a href="./pricing.html" data-i18n="navPlans">الوصول والباقات</a><a href="mailto:yousef.alhammam@live.com" data-i18n="contact">تواصل معنا</a></div></footer>
 </body>
 </html>

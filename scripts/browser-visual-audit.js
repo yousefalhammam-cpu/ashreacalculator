@@ -10,7 +10,8 @@ const { createAirCalcServer } = require('../local-static-server');
 const APP_PORT = 5511;
 const DEBUG_PORT = 9224;
 const HOST = '127.0.0.1';
-const APP_URL = `http://${HOST}:${APP_PORT}/app/index.html`;
+const PRICING_MODE = process.argv.includes('--pricing');
+const APP_URL = `http://${HOST}:${APP_PORT}/${PRICING_MODE ? 'pricing.html' : 'app/index.html'}`;
 const OUT_DIR = path.join(process.cwd(), 'dist', 'browser-audit');
 const QUOTE_MODE = process.argv.includes('--quotation');
 const REPORT_MODE = process.argv.includes('--technical-report') || QUOTE_MODE;
@@ -118,6 +119,20 @@ async function auditViewport(client, name, width, height) {
   });
   await client.call('Page.navigate', { url: APP_URL });
   await new Promise((resolve) => setTimeout(resolve, 4500));
+
+  if (PRICING_MODE) {
+    const failures = [];
+    for (const language of ['ar', 'en']) {
+      await client.call('Runtime.evaluate', {expression: `document.documentElement.lang !== '${language}' && document.getElementById('language').click()`});
+      const result = await client.call('Runtime.evaluate', {expression: `(() => ({lang:document.documentElement.lang, overflow:document.documentElement.scrollWidth-innerWidth, text:document.body.innerText, logo:Array.from(document.images).every(img=>img.complete&&img.naturalWidth>0), invalid:Array.from(document.querySelectorAll('[data-copy]')).some(node=>!node.textContent||node.textContent==='undefined')}))()`, returnByValue:true});
+      const value = result.result.value;
+      if (value.lang !== language || value.overflow > 2 || !value.logo || value.invalid) failures.push(language + ': invalid language, overflow, image or text');
+      if (!value.text.includes(language === 'ar' ? 'ليست معروضة للبيع' : 'Not for sale')) failures.push('Future plan availability missing');
+      const shot = await client.call('Page.captureScreenshot', {format:'png', captureBeyondViewport:false});
+      fs.writeFileSync(path.join(OUT_DIR, `pricing-${name}-${language}.png`), Buffer.from(shot.data,'base64'));
+    }
+    return {viewport:name,width,height,failures,screenshot:`dist/browser-audit/pricing-${name}-ar.png`};
+  }
 
   if(REPORT_MODE){
     const readyDeadline=Date.now()+30000;

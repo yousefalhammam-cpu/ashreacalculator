@@ -2,6 +2,8 @@ $ErrorActionPreference = "Stop"
 
 $files = @(
   "app.js",
+  "landing.js",
+  "js\landing-estimator.js",
   "modules\hvac-design-copilot.js",
   "modules\equipment-selector.js",
   "modules\equipment-database.js",

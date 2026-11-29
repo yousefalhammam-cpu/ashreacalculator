@@ -11810,6 +11810,7 @@ function buildPage1(c){
       +'<div class="tot-row"><span class="tot-lbl">'+(c.isAr?'الإجمالي النهائي':'Grand Total')+'</span><span class="tot-val">'+c.cur+' '+money(c.grand)+'</span></div>'
     +'</div>'
     +notesHtml
+    +'<p class="preliminary-notice" style="font-size:11px;line-height:1.8">'+(c.isAr?'للتقدير المبدئي فقط. لا يمثل هذا المستند اعتمادًا نهائيًا للتصميم؛ راجع بيانات المشروع والمعدات مع المهندس المختص.':'For preliminary estimation only. This document is not final design approval; review project and equipment data with a qualified engineer.')+'</p>'
     +'<div class="footer">AirCalc Pro — HVAC Engineering Suite &copy; '+new Date().getFullYear()+' &nbsp;|&nbsp; '+(c.isAr?'هذا العرض صالح لمدة':'Valid for')+' '+c.validLabel+'</div>'
     +'</div>';
 }
@@ -14004,12 +14005,13 @@ function updatePlanUI(){
     var settingsPlan=G('plan-test-group');
     if(settingsPlan) settingsPlan.innerHTML='<h2>'+(openAr?'AirCalc Pro مجانية':'AirCalc Pro is free')+'</h2><p>'+(openAr?'جميع أدوات الحساب والتقرير والتصدير مجانية، ولا توجد خطط مدفوعة. الفرق بين الضيف والحساب المجاني هو عدد المشاريع المحفوظة وإمكانية المزامنة السحابية.':'All calculation, report and export tools are free, with no paid plans. A free account adds multiple saved projects and cloud sync.')+'</p><dl class="settings-access-summary"><div><dt>'+(openAr?'بدون حساب':'Without an account')+'</dt><dd>'+(openAr?'استخدم جميع الأدوات واحفظ مشروعًا واحدًا على هذا المتصفح مع إمكانية تحديثه.':'All tools + save and update one project')+'</dd></div><div><dt>'+(openAr?'بحساب مجاني':'With a free account')+'</dt><dd>'+(openAr?'استخدم جميع الأدوات واحفظ مشاريع متعددة، مع مزامنتها عند الاتصال بالإنترنت.':'Multiple saved projects and cloud sync')+'</dd></div></dl>';
     if(G('plan-section-title')) G('plan-section-title').textContent=openAr?'المميزات المجانية':'Free features';
+    if(settingsPlan){var plansLink=document.createElement('a');plansLink.href='../pricing.html?lang='+(openAr?'ar':'en');plansLink.textContent=openAr?'الوصول والباقات المستقبلية (غير متاحة للشراء)':'Access and future plans (not for sale)';settingsPlan.appendChild(plansLink);}
     if(G('settings-section-title')) G('settings-section-title').textContent=openAr?'الإعدادات':'Settings';
     if(G('account-section-title')) G('account-section-title').textContent=openAr?'الحساب المجاني':'Free account';
     if(G('sl-lang')) G('sl-lang').textContent=openAr?'لغة المنصة':'Platform language';
     if(G('sl-sub')) G('sl-sub').textContent=openAr?'العربية / English':'English / العربية';
     ['header-plan-badge','plan-status-pill','ptg-live-badge','sl-upgrade-lbl','ptg-title'].forEach(function(id){var el=G(id);if(el)el.textContent=openAr?'مجانية':'Free';});
-    ['sl-upgrade-sub','ptg-sub','ptg-desc'].forEach(function(id){var el=G(id);if(el)el.textContent=openAr?'المنصة متاحة دون اشتراك. تسجيل الدخول مطلوب فقط لخدمات الحساب والبيانات السحابية.':'No subscription required. Sign in only for account and cloud data services.';});
+    ['sl-upgrade-sub','ptg-sub','ptg-desc'].forEach(function(id){var el=G(id);if(el)el.textContent=openAr?'الأدوات مجانية. يحفظ الزائر مشروعًا واحدًا؛ الحساب المجاني يتيح مشاريع متعددة والمزامنة عند الاتصال.':'Tools are free. Guests save one project; a free account enables multiple projects and online sync.';});
     ['ea-monthly-name','ea-monthly-price','ea-yearly-name','ea-yearly-price','ea-soon-monthly','ea-soon-yearly'].forEach(function(id){var el=G(id);if(el && el.parentElement)el.parentElement.hidden=true;});
     document.querySelectorAll('.desktop-pro-badge,.desktop-sidebar-pill').forEach(function(el){el.textContent=openAr?'متاح':'Open';});
     window.AppPlan.syncLockedUI(document);
