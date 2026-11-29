@@ -1,0 +1,70 @@
+/* Mindful Palettes 206 inspired surfaces; status colors retain semantic meaning. */
+:root{
+  --palette-ink:#002233;--palette-ocean:#11425d;--palette-sky:#c0d6ea;
+  --palette-lime:#ddff55;--palette-mist:#c5c0c9;--palette-cheviot:#f6f2e8;
+}
+body:not(.public-page){
+  --bg:#002233;--s1:#0b3043;--s2:#11425d;--s3:#1b506b;
+  --b:#476476;--bb:#c0d6ea;--t:#d8e6ef;--tb:#f6f2e8;--tm:#b2cbdc;
+  --a:#ddff55;--a2:#c0d6ea;--ag:#ddff5533;--ad:#ddff5514;
+  --g:#66d49b;--gd:#164c3d;--r:#ff9b9b;--rd:#582f3a;--am:#ffd179;--amd:#51462c;
+  --workspace-panel-border:1px solid #476476;
+  background:var(--bg);color:var(--t);color-scheme:dark;
+}
+body.light-theme{
+  --bg:#edf3f7;--s1:#fff;--s2:#f3f7fa;--s3:#e0ebf3;
+  --b:#d0d9e2;--bb:#849fb2;--t:#244354;--tb:#002233;--tm:#536b7c;
+  --a:#11425d;--a2:#11425d;--ag:#c0d6ea80;--ad:#c0d6ea55;
+  --g:#21734c;--gd:#e9f5ed;--r:#b92d40;--rd:#fff0f2;--am:#915b00;--amd:#fff5de;
+  --workspace-panel-border:1px solid #aab9c7;color-scheme:light;
+}
+body:not(.public-page)::before,body:not(.public-page)::after{display:none}
+.desktop-shell .desktop-sidebar{background:#002233!important;color:#f6f2e8;border-color:#476476}
+.desktop-shell .desktop-sidebar .desktop-nav-item{color:#c0d6ea}
+.desktop-shell .desktop-sidebar .desktop-nav-item.active,.desktop-shell .desktop-sidebar .desktop-nav-item.on{background:#ddff55;color:#002233;border-color:#ddff55}
+.desktop-shell .desktop-sidebar .desktop-nav-item .desktop-nav-ico{color:#c0d6ea;background:transparent;border-color:#476476}
+.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active):is(:hover,:focus-visible),.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active){color:#002233;background:#ddff55;box-shadow:none}
+.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active) .desktop-nav-ico{color:#002233;background:transparent;border-color:#7c943b}
+.desktop-shell .desktop-sidebar .desktop-nav-item .desktop-nav-ico svg{stroke:currentColor;opacity:1;stroke-width:2.2}
+body .app-mobile-nav button[aria-current=page] svg{color:#002233;stroke:#002233;opacity:1;stroke-width:2.4}
+.desktop-shell .desktop-topbar,.desktop-shell .set-group,.desktop-shell .quote-card,.desktop-shell .auto-quotation-card,.desktop-shell .copilot-card,.desktop-shell .tech-doc-section,.desktop-shell .report-dashboard-section,.desktop-shell .report-dashboard-health,.desktop-shell .report-duct-panel,.desktop-shell .room-card,.desktop-shell .calc-workflow-card{background:var(--s1)!important;color:var(--t)}
+.desktop-shell .panel :is(.input-head,.workflow-zone-head,.calc-step-title){background:transparent!important}
+.desktop-shell .panel :is(.input-head h2,.input-head h3,.workflow-zone-head h2,.calc-workflow-title){background:transparent!important;color:var(--tb)!important;box-shadow:none}
+.desktop-shell :is(.input-title,.results-kicker){background:none!important;box-shadow:none!important;color:var(--tb)!important}
+.desktop-shell input::placeholder,.desktop-shell textarea::placeholder{color:var(--tm)!important;opacity:1}
+.desktop-shell :is(#results-mode-last,#results-mode-total){background:var(--s2)!important;color:var(--tb)!important}
+body.light-theme .desktop-shell .met.g{background:#e9f5ed!important}
+body.light-theme .desktop-shell .met.g .met-val{color:#21734c!important}
+body.light-theme .desktop-shell .met.p{background:#e0ebf3!important}
+body.light-theme .desktop-shell .met.p .met-val{color:#11425d!important}
+body.light-theme .desktop-shell .met.am{background:#fff5de!important}
+body.light-theme .desktop-shell .met.am .met-val{color:#915b00!important}
+.desktop-shell :is(.project-context-summary,.selected-room-card,.assignment-summary-panel-compact){background:var(--s2)!important;color:var(--t);border-color:var(--bb)!important}
+.desktop-shell .project-context-summary .project-counter{background:var(--s1)}
+.desktop-shell .project-context-summary .project-counter-required strong{color:var(--a2)}
+.desktop-shell .project-context-summary .project-counter-selected strong{color:var(--g)}
+.desktop-shell .desktop-topbar .desktop-topbar-btn.primary,
+.desktop-shell :is(.btn-primary,.btn-main,.proj-mgr-save-btn,#workflow-calc-btn),
+#auth-primary-btn{background:#ddff55!important;background-image:none!important;color:#002233!important;border-color:#c5df45!important;box-shadow:none!important}
+.desktop-shell .app-mobile-nav button[aria-current=page]{background:#ddff55;color:#002233}
+body .app-mobile-nav button[aria-current=page]{background:#ddff55;color:#002233}
+.desktop-shell :is(input,select,textarea){color:var(--tb)}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.quote-readonly-card,.equip-model-card,.copilot-executive,.assignment-room-card,.auto-quote-line,.auto-quote-meta-item,.auto-quote-totals,.proj-system-card){background:var(--s1)!important;color:var(--t);border-color:var(--b)}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.auto-quote-commercial-title,.auto-quote-meta-item,.project-context-facts>div){background:var(--s2)!important;color:var(--t)}
+body:not(.light-theme):not(.public-page) .copilot-tone-green{background:#164c3d!important;color:#cff4de}
+body:not(.light-theme):not(.public-page) .copilot-tone-blue{background:#11425d!important;color:#e0ecf4}
+body:not(.light-theme):not(.public-page) .copilot-tone-red{background:#582f3a!important;color:#ffe3e7}
+body:not(.light-theme):not(.public-page) .copilot-tone-amber{background:#51462c!important;color:#ffebc2}
+body:not(.light-theme):not(.public-page) .copilot-metric :is(span,strong,small){color:inherit}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.copilot-note,.copilot-source,.field-note,.project-counter-note){color:var(--tm)}
+.public-page{--blue:#11425d;--green:#11425d;--muted:#536b7c;--line:#c5c0c9;background:#edf3f7;color:#002233}
+.public-page .site-header,.public-page .estimator,.public-page .access-grid article{background:#fff;border-color:#c5c0c9}
+.public-page .button.primary{background:#ddff55;color:#002233;border-color:#c5df45}
+.public-page .button.secondary{color:#11425d;border-color:#849fb2}
+.public-page .comparison-band,.public-page .closing-band{background:#e0ebf3;border-color:#b6c9d8}
+.public-page .estimate-result{background:transparent}
+.public-page :is(.main-value output,.main-value strong){color:#11425d}
+.public-page :is(thead th:last-child){background:#11425d;color:#f6f2e8}
+.public-page :is(td:last-child,tbody th:last-child){background:#c0d6ea55;color:#002233}
+.public-page .engineering-note{background:#f6f2e8;border-color:#c5c0c9}
+@media print{body:not(.public-page){color-scheme:light;background:#fff;color:#002233}}
