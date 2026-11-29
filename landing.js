@@ -101,6 +101,9 @@
   var preferred=new URLSearchParams(location.search).get('lang');
   try{preferred=preferred||localStorage.getItem('aircalc-landing-language');}catch(_){}
   applyLanguage(preferred);
+  if (typeof navigator !== 'undefined' && navigator.serviceWorker && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+  }
   track('event','landing_page_view',{language:language,page:'root_landing'});
   document.querySelectorAll('a[href*="app/index.html"]').forEach(function(link){link.addEventListener('click',function(){track('event','start_calculating_click',{language:language,page:'root_landing'});});});
 }());

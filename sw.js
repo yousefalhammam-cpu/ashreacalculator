@@ -3,7 +3,7 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v31-quotation-preview-gallery';
+const CACHE_NAME = 'aircalcpro-v32-consistent-landing-assets';
 
 const PRECACHE_ASSETS = [
   './',
@@ -153,7 +153,7 @@ self.addEventListener('fetch', function (event) {
   }
 
   async function fromNetwork() {
-    var response = await fetch(event.request);
+    var response = await fetch(event.request, { cache: 'no-cache' });
     if (response && response.status === 200) {
       var copy = response.clone();
       event.waitUntil(caches.open(CACHE_NAME).then(function(cache){ return cache.put(event.request, copy); }));
