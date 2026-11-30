@@ -640,21 +640,7 @@ function initApp(){
   bindUnifiedQtySteppers();
 
   // Service Worker registration
-  if('serviceWorker' in navigator){
-    var _host = (location && location.hostname ? location.hostname : '').toLowerCase();
-    var _isLocalPreview = _host === '127.0.0.1' || _host === 'localhost' || _host === '::1';
-    if(_isLocalPreview){
-      navigator.serviceWorker.getRegistrations().then(function(registrations){
-        registrations.forEach(function(reg){ reg.unregister(); });
-      }).catch(function(e){
-        console.warn('SW unregister failed:', e);
-      });
-    } else {
-      navigator.serviceWorker.register('./sw.js').catch(function(e){
-        console.warn('SW reg failed:', e);
-      });
-    }
-  }
+  if(window.AppPwa) window.AppPwa.start();
 }
 
 // ── BOOTSTRAP ────────────────────────────────────────────────────────────
@@ -11530,7 +11516,7 @@ function ensureXlsxForHap(callback){
   }
   xlsxLoadPending = true;
   var script = document.createElement('script');
-  script.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+  script.src = './assets/vendor/xlsx-0.18.5.full.min.js';
   script.async = true;
   script.onload = function(){
     xlsxLoadPending = false;
@@ -12170,8 +12156,8 @@ function exportPDF(){
     s.onload=onLoad; s.onerror=function(){ onErr(name); };
     document.body.appendChild(s);
   }
-  loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','html2canvas',h2cReady);
-  loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jsPDF',jspdfReady);
+  loadLib('./assets/vendor/html2canvas-1.4.1.min.js','html2canvas',h2cReady);
+  loadLib('./assets/vendor/jspdf-2.5.1.umd.min.js','jsPDF',jspdfReady);
 }
 function _doExportPDF(){
   var btn=G('btn-pdf');
@@ -12293,8 +12279,8 @@ function exportTechPDF(){
     s.onload=onLoad; s.onerror=function(){ onErr(name); };
     document.body.appendChild(s);
   }
-  loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','html2canvas',h2cReady);
-  loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jsPDF',jspdfReady);
+  loadLib('./assets/vendor/html2canvas-1.4.1.min.js','html2canvas',h2cReady);
+  loadLib('./assets/vendor/jspdf-2.5.1.umd.min.js','jsPDF',jspdfReady);
 }
 function _doExportTechPDF(){
   var btn=G('btn-techpdf-panel') || G('btn-techpdf');

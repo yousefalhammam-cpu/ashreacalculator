@@ -2,6 +2,9 @@ $ErrorActionPreference = "Stop"
 
 $files = @(
   "app.js",
+  "sw.js",
+  "main.js",
+  "js\pwa-ui.js",
   "landing.js",
   "js\mobile-workspace.js",
   "js\landing-estimator.js",

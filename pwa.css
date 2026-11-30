@@ -1,0 +1,13 @@
+.pwa-settings{margin-block:16px;padding:20px;border-block:1px solid var(--bb,#849fb2);background:var(--s1,#fff);color:var(--t,#244354);width:100%;min-width:0}
+.pwa-settings h2{font-size:19px;margin:0 0 16px;color:var(--tb,#002233)}
+.pwa-settings dl{margin:0;display:grid;gap:12px}
+.pwa-settings dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--b,#d0d9e2);padding-bottom:10px}
+.pwa-settings dt{font-size:13px;font-weight:600}.pwa-settings dd{margin:0;font-size:13px;text-align:end}
+.pwa-settings p{font-size:12px;line-height:1.8;margin-top:12px;color:var(--tm,#536b7c)}
+.pwa-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pwa-actions button{min-height:44px;padding:10px 14px;border:1px solid var(--bb,#849fb2);border-radius:6px;color:var(--tb,#002233);background:var(--s2,#f3f7fa);font:inherit;font-size:13px;cursor:pointer}
+.pwa-actions button:first-child{color:#002233;background:#ddff55;border-color:#a1b843}
+.pwa-actions button:focus-visible{outline:3px solid var(--a2,#11425d);outline-offset:3px}
+.pwa-actions button[hidden],.pwa-settings p[hidden]{display:none}
+@media(max-width:600px){.pwa-settings{padding:14px}.pwa-settings dl>div{flex-direction:column;align-items:flex-start;gap:4px}.pwa-settings dd{text-align:start}.pwa-actions button{flex:1 1 140px}}
+@media print{.pwa-settings{display:none!important}}

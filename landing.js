@@ -5,18 +5,36 @@
   track('js', new Date());
   track('config', 'G-3FZ87Q1V31');
   var translations = {
+    visualTitle:'From separate files to one connected project',
+    visualTry:'Try the calculator yourself ↓',
+    traditionalKicker:'Traditional workflow',
+    traditionalTitle:'Excel sheets, calculations and separate files',
+    traditionalPointOne:'Enter room data, build template formulas and review them.',
+    traditionalPointTwo:'Compare equipment in catalogues, then transfer the results.',
+    traditionalPointThree:'Prepare reports and quotations and maintain links across files.',
+    traditionalCaption:'Illustrative example data, not an approved Excel template.',
+    platformKicker:'With AirCalc Pro',
+    platformTitle:'Calculations, review and quotations in one workflow',
+    platformPointOne:'Add rooms and dimensions; see required load and selected capacity.',
+    platformPointTwo:'Review airflow, ducts and alerts within the project.',
+    platformPointThree:'Select equipment, price line items, then prepare reports and quotations.',
+    platformCaption:'Actual platform screenshot. Final design approval remains with a qualified engineer.',
     navCompare:'Compare', navWorkflow:'Project workflow', navPlans:'Access and plans', tryNow:'Try now',
     eyebrow:'HVAC calculations, from the first estimate to a quotation',
     intro:'Bring your HVAC study into one workflow instead of switching between calculators, Excel sheets and quotation files.',
     access:'Tools are free. One guest project; multiple projects with a free account.',
-    tryTitle:'How much cooling does your room need?', quickEstimate:'Live preliminary estimate',
+    tryTitle:'Quick estimate of AC type and unit capacity', quickEstimate:'Preliminary estimate only',
+    tryIntro:'Enter your space details and installation preference for an estimate of cooling demand, unit type and suggested capacity.',
+    quickScope:'A quick calculator, not a detailed design study or a final equipment selection.',
+    nextTitle:'For detailed design and a project quotation',
+    nextDescription:'Open AirCalc Pro to add project rooms, review loads and ducts, compare equipment, and prepare technical reports and quotations.',
     room:'Space use', residential:'Residential', office:'Office', retail:'Retail', installation:'Preferred installation',
     wall:'Wall mounted', ceiling:'Ceiling cassette', concealed:'Ducted concealed',
     area:'Floor area (m²)', height:'Ceiling height (m)', people:'Number of people', watts:'Additional equipment loads (W)',
     recalculate:'Calculate estimate', auto:'Results update when valid inputs change.', required:'Estimated required cooling load',
-    suggestion:'Suggestion based on installation preference', detailed:'Open detailed project design',
+    suggestion:'Suggestion based on installation preference', detailed:'Try the platform now',
     notTransferred:'This is a standalone trial. Enter your project data in the platform to complete the study.',
-    basisTitle:'How is this estimate calculated?',
+    basisTitle:'Estimate basis and limitations',
     limits:'For preliminary estimation only, not a detailed load calculation or an approved model selection. Climate, insulation, glazing, orientation, ventilation and equipment conditions can change the result. Do not use this trial for healthcare design.',
     compareTitle:'Same project. A more connected workflow.',
     compareIntro:'Excel is powerful when formulas and files are maintained. The difference here is connecting calculations, equipment, reports and quotations in the same project.',
@@ -102,7 +120,7 @@
   try{preferred=preferred||localStorage.getItem('aircalc-landing-language');}catch(_){}
   applyLanguage(preferred);
   if (typeof navigator !== 'undefined' && navigator.serviceWorker && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+    if(window.AppPwa) window.AppPwa.start();
   }
   track('event','landing_page_view',{language:language,page:'root_landing'});
   document.querySelectorAll('a[href*="app/index.html"]').forEach(function(link){link.addEventListener('click',function(){track('event','start_calculating_click',{language:language,page:'root_landing'});});});

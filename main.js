@@ -112,13 +112,7 @@
       console.warn('[AirCalc] Service workers not supported');
       return;
     }
-    navigator.serviceWorker.register('./sw.js')
-      .then(function(reg) {
-        console.log('[AirCalc] SW registered, scope:', reg.scope);
-      })
-      .catch(function(err) {
-        console.warn('[AirCalc] SW registration failed:', err);
-      });
+    if(window.AppPwa) window.AppPwa.start();
   }
 
   function loadBootstrapScriptData() {

@@ -86,11 +86,11 @@
     function err(name)  { console.warn(name + ' failed'); failed++; done(); }
 
     loadLib(
-      'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+      './assets/vendor/html2canvas-1.4.1.min.js',
       'html2canvas', h2cReady, ok, err
     );
     loadLib(
-      'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+      './assets/vendor/jspdf-2.5.1.umd.min.js',
       'jsPDF', jspdfReady, ok, err
     );
   }

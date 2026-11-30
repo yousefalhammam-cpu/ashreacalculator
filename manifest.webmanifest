@@ -3,27 +3,29 @@
   "name": "AirCalc Pro",
   "short_name": "AirCalc",
   "description": "HVAC Engineering Suite for cooling load, airflow, quotation, duct sizing, and technical reports.",
-  "start_url": "./app/index.html",
+  "start_url": "./app/index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0a0e17",
-  "theme_color": "#0a0e17",
+  "orientation": "any",
+  "background_color": "#edf3f7",
+  "theme_color": "#002233",
   "lang": "ar",
   "dir": "rtl",
   "categories": ["utilities", "productivity"],
   "screenshots": [
     {
-      "src": "./home.png",
-      "sizes": "1260x2507",
-      "type": "image/png",
-      "form_factor": "narrow"
+      "src": "./assets/screenshots/pwa-mobile.jpg",
+      "sizes": "375x812",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "AirCalc Pro mobile workspace"
     },
     {
-      "src": "./quotation.png",
-      "sizes": "1260x2532",
-      "type": "image/png",
-      "form_factor": "narrow"
+      "src": "./assets/screenshots/pwa-desktop.jpg",
+      "sizes": "1425x891",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "AirCalc Pro desktop workspace"
     }
   ],
   "icons": [
@@ -85,7 +87,7 @@
       "src": "./assets/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./assets/icons/icon-256.png",
@@ -103,13 +105,13 @@
       "src": "./assets/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./assets/icons/icon-1024.png",
       "sizes": "1024x1024",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

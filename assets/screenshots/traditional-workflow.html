@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Illustrative HVAC spreadsheet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px Tahoma,Arial,sans-serif;color:#253b36;background:#f1f3f2;letter-spacing:0}
+header{background:#236449;color:white;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+header small{font-size:12px;color:#e4efea}.ribbon{padding:10px 24px;background:#fff;border-bottom:1px solid #ccd4cf;color:#55685f;word-spacing:24px;font-size:13px}
+.formula{margin:12px 18px;background:white;border:1px solid #c5d0ca;padding:10px 14px;display:flex;gap:24px;direction:ltr}.formula strong{color:#236449}.formula code{font-size:14px}
+main{padding:0 18px}table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}td,th{height:38px;border:1px solid #d4dbd6;padding:8px;text-align:center;white-space:nowrap}thead th{background:#e9eeeb;color:#60736a;font-weight:400;height:28px}
+tbody th{background:#f1f5f2;font-weight:400;width:30px;color:#718278}.labels td{background:#e3eee7;font-weight:700;color:#254c3c}
+.selected{outline:2px solid #258052;outline-offset:-2px;background:#eef7ee;font-weight:700}.total td{background:#f5f7f3;font-weight:700}
+.files{display:flex;gap:10px;padding:15px 18px;direction:rtl}.files span{background:#fff;border:1px solid #ced8d1;padding:9px 12px;font-size:12px;color:#52675c}
+footer{padding:12px 18px;border-top:1px solid #cdd7d0;background:#e6ede8;display:flex;justify-content:space-between;font-size:12px;color:#425e4d}
+</style>
+<header><strong>حساب أحمال التكييف.xlsx</strong><small>جدول توضيحي · بيانات تجريبية</small></header>
+<div class="ribbon">ملف الرئيسية إدراج صيغ بيانات مراجعة</div>
+<div class="formula"><strong>F3</strong><span>ƒx</span><code>= B3 * C3 * D3 * 350</code></div>
+<main><table dir="rtl">
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+<tbody>
+<tr class="labels"><th>1</th><td>الغرفة</td><td>الطول m</td><td>العرض m</td><td>الارتفاع m</td><td>الحجم m³</td><td>الحمل BTU/h</td></tr>
+<tr><th>2</th><td>المكتب 01</td><td>5</td><td>4</td><td>2.8</td><td>56</td><td>19,600</td></tr>
+<tr><th>3</th><td>المكتب 02</td><td>6</td><td>4</td><td>2.8</td><td>67.2</td><td class="selected">23,520</td></tr>
+<tr><th>4</th><td>الاجتماعات</td><td>7</td><td>5</td><td>3</td><td>105</td><td>36,750</td></tr>
+<tr class="total"><th>5</th><td>المجموع</td><td></td><td></td><td></td><td>228.2</td><td>79,870</td></tr>
+</tbody></table></main>
+<div class="files"><span>الأحمال.xlsx</span><span>كتالوج المعدات.pdf</span><span>عرض السعر.docx</span></div>
+<footer><span>نموذج مبسّط للمقارنة، وليس حساب حمل تصميمي</span><span dir="ltr">HVAC / WORKSHEET</span></footer>
+</html>

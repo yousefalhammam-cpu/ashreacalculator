@@ -6,6 +6,10 @@
   <meta name="description" content="AirCalc Pro: جرّب تقدير حمل التكييف، وقارن بين الحساب اليدوي وجداول Excel ومسار مشروع متصل للحساب والتقرير وعرض السعر.">
   <title>AirCalc Pro | حسابات التكييف وعروض الأسعار</title>
   <link rel="icon" href="./assets/icons/favicon.ico">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#002233">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <script src="./js/pwa-ui.js?v=20261129pwa" defer></script>
   <link rel="stylesheet" href="./landing.css?v=20261129-layout2">
   <link rel="stylesheet" href="./theme-palette.css?v=20261129a">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FZ87Q1V31"></script>
@@ -27,8 +31,28 @@
       <p class="intro-text" data-i18n="intro">بدل التنقل بين الحاسبة وجداول Excel وملفات العرض، اجمع دراسة التكييف في مسار واحد.</p>
       <p class="access-note" data-i18n="access">الأدوات مجانية؛ مشروع واحد للزائر ومشاريع متعددة بحساب مجاني.</p>
     </section>
+    <section class="visual-comparison" aria-labelledby="visual-title">
+      <div class="content-width">
+        <div class="visual-heading"><h2 id="visual-title" data-i18n="visualTitle">من ملفات متفرقة إلى مشروع مترابط</h2><a class="text-link" href="#try" data-i18n="visualTry">جرّب الحساب بنفسك ↓</a></div>
+        <div class="visual-columns">
+          <figure class="workflow-example traditional-example">
+            <figcaption><span class="visual-kicker" data-i18n="traditionalKicker">الطريقة التقليدية</span><h3 data-i18n="traditionalTitle">جداول Excel وحسابات وملفات منفصلة</h3></figcaption>
+            <a class="comparison-image" href="./assets/screenshots/traditional-workflow.jpg" target="_blank" rel="noopener"><img src="./assets/screenshots/traditional-workflow.jpg" alt="نموذج توضيحي لجدول أحمال تكييف وملفات منفصلة للمعدات وعرض السعر" width="1266" height="712" fetchpriority="high"></a>
+            <ul class="comparison-points"><li data-i18n="traditionalPointOne">إدخال بيانات الغرف وبناء معادلات القالب ومراجعتها.</li><li data-i18n="traditionalPointTwo">مقارنة المعدات من الكتالوجات ثم نقل النتائج.</li><li data-i18n="traditionalPointThree">تجهيز التقرير وعرض السعر وربط التعديلات بين الملفات.</li></ul>
+            <p class="visual-caption" data-i18n="traditionalCaption">صورة توضيحية ببيانات تجريبية، وليست قالب Excel معتمدًا.</p>
+          </figure>
+          <figure class="workflow-example platform-example">
+            <figcaption><span class="visual-kicker" data-i18n="platformKicker">مع AirCalc Pro</span><h3 data-i18n="platformTitle">الحساب والمراجعة وعرض السعر في مسار واحد</h3></figcaption>
+            <a class="comparison-image" href="./assets/screenshots/quotation-current-20261129.jpg" target="_blank" rel="noopener"><img src="./assets/screenshots/quotation-current-20261129.jpg" alt="لقطة فعلية من AirCalc Pro تعرض ملخص المشروع وبيانات عرض السعر" width="1266" height="720" fetchpriority="high"></a>
+            <ul class="comparison-points"><li data-i18n="platformPointOne">أضف الغرف والأبعاد وشاهد الحمل المطلوب والسعة المختارة.</li><li data-i18n="platformPointTwo">راجع تدفق الهواء والدكت والتنبيهات داخل المشروع.</li><li data-i18n="platformPointThree">اختر المعدة وسعّر البنود ثم جهّز التقرير وعرض السعر.</li></ul>
+            <p class="visual-caption" data-i18n="platformCaption">لقطة فعلية من المنصة. يبقى اعتماد التصميم للمهندس المختص.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
     <section class="estimator content-width" id="try" aria-labelledby="try-title">
-      <div class="section-heading"><div><span class="section-index">01 / LIVE</span><h2 id="try-title" data-i18n="tryTitle">كم تحتاج غرفتك من التكييف؟</h2></div><span class="status" data-i18n="quickEstimate">تقدير أولي مباشر</span></div>
+      <div class="section-heading estimator-heading"><div><span class="section-index">01 / QUICK CALC</span><h2 id="try-title" data-i18n="tryTitle">حساب سريع لنوع التكييف وسعة الوحدة</h2><p class="estimator-intro" data-i18n="tryIntro">أدخل بيانات المساحة وحدّد طريقة التركيب للحصول على تقدير لاحتياج التبريد ونوع الوحدة وسعتها المقترحة.</p></div><span class="status" data-i18n="quickEstimate">تقدير مبدئي فقط</span></div>
+      <p class="estimate-scope" data-i18n="quickScope">هذه حاسبة سريعة، وليست دراسة تصميم تفصيلية أو اختيارًا نهائيًا للمعدة.</p>
       <div class="estimator-layout">
         <form id="quick-form" novalidate>
           <div class="form-grid">
@@ -47,11 +71,14 @@
           <p class="result-caption" data-i18n="required">الحمل التقديري المطلوب</p><div class="main-value"><output id="quick-load">—</output><span>BTU/h</span></div>
           <div class="result-measures"><span><output id="quick-tr">—</output> TR</span><span><output id="quick-cfm">—</output> CFM</span></div>
           <div class="unit-suggestion"><img id="quick-image" src="./assets/equipment-types/split.png" width="140" height="90" alt="وحدة سبليت جدارية"><div><p class="result-caption" data-i18n="suggestion">اقتراح حسب طريقة التركيب</p><strong id="quick-type">—</strong><p id="quick-size">—</p></div></div>
-          <p id="quick-type-note" class="field-note"></p><a class="button primary" href="./app/index.html" data-i18n="detailed">افتح تصميم المشروع التفصيلي</a>
-          <p class="field-note" data-i18n="notTransferred">هذه تجربة مستقلة؛ أدخل بيانات مشروعك داخل المنصة لإكمال الدراسة.</p>
+          <p id="quick-type-note" class="field-note"></p>
         </div>
       </div>
-      <div class="estimate-basis"><strong data-i18n="basisTitle">كيف حُسب هذا التقدير؟</strong><p id="quick-basis"></p><p data-i18n="limits">للتقدير المبدئي فقط، وليس حساب حمل تفصيليًا أو اختيار موديل معتمد. المناخ والعزل والزجاج واتجاه الواجهات والتهوية وظروف المعدات قد تغيّر النتيجة. لا تستخدم هذه التجربة لتصميم المنشآت الصحية.</p></div>
+      <div class="estimator-next">
+        <div><h3 data-i18n="nextTitle">للدراسة التفصيلية وإعداد عرض السعر</h3><p data-i18n="nextDescription">انتقل إلى AirCalc Pro لإضافة غرف المشروع، ومراجعة الأحمال والدكت، ومقارنة المعدات، وتجهيز التقرير الفني وعرض السعر.</p><p class="field-note" data-i18n="notTransferred">هذه تجربة مستقلة؛ أدخل بيانات مشروعك داخل المنصة لاستكمال الدراسة.</p></div>
+        <a class="button primary" href="./app/index.html" data-i18n="detailed">جرّب المنصة الآن</a>
+      </div>
+      <div class="estimate-basis"><strong data-i18n="basisTitle">أساس التقدير وحدوده</strong><p id="quick-basis"></p><p data-i18n="limits">للتقدير المبدئي فقط، وليس حساب حمل تفصيليًا أو اختيار موديل معتمد. المناخ والعزل والزجاج واتجاه الواجهات والتهوية وظروف المعدات قد تغيّر النتيجة. لا تستخدم هذه التجربة لتصميم المنشآت الصحية.</p></div>
       <noscript><p>تحتاج الحاسبة إلى JavaScript. <a href="./app/index.html">افتح المنصة</a>.</p></noscript>
     </section>
     <section class="comparison-band" id="comparison">

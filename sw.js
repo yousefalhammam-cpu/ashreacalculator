@@ -3,9 +3,28 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v34-mobile-reference-palette';
+const CACHE_NAME = 'aircalcpro-v38-quick-estimate-copy';
 
 const PRECACHE_ASSETS = [
+  './assets/screenshots/traditional-workflow.jpg',
+  './assets/icons/plan-pro.svg',
+  './assets/icons/plan-team.svg',
+  './assets/manufacturers/carrier.png',
+  './assets/manufacturers/daikin.svg',
+  './assets/manufacturers/haier.png',
+  './assets/manufacturers/lg.svg',
+  './assets/manufacturers/midea.webp',
+  './assets/manufacturers/samsung.svg',
+  './assets/manufacturers/skm.png',
+  './assets/manufacturers/trane.png',
+  './assets/manufacturers/zamil.svg',
+  './pwa.css',
+  './js/pwa-ui.js',
+  './assets/vendor/html2canvas-1.4.1.min.js',
+  './assets/vendor/jspdf-2.5.1.umd.min.js',
+  './assets/vendor/xlsx-0.18.5.full.min.js',
+  './assets/screenshots/pwa-mobile.jpg',
+  './assets/screenshots/pwa-desktop.jpg',
   './',
   './index.html',
   './landing.css',
@@ -108,6 +127,15 @@ const PRECACHE_ASSETS = [
   './quotation.png'
 ];
 
+self.addEventListener('message', function(event) {
+  if (!event.data || event.data.type !== 'PWA_STATUS' || !event.ports[0]) return;
+  event.waitUntil(caches.open(CACHE_NAME).then(async function(cache) {
+    var required = ['./app/index.html', './js/core/engineering-calculation-engine.js', './assets/vendor/html2canvas-1.4.1.min.js', './assets/vendor/jspdf-2.5.1.umd.min.js', './assets/vendor/xlsx-0.18.5.full.min.js'];
+    var found = await Promise.all(required.map(function(path) { return cache.match(path); }));
+    event.ports[0].postMessage({ready:found.every(Boolean),version:CACHE_NAME});
+  }));
+});
+
 // Install
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -127,7 +155,7 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (cacheNames) {
       return Promise.all(
         cacheNames
-          .filter(function (name) { return name !== CACHE_NAME; })
+          .filter(function (name) { return name.startsWith('aircalcpro-') && name !== CACHE_NAME; })
           .map(function (name) { return caches.delete(name); })
       );
     }).then(function () {
@@ -142,6 +170,7 @@ self.addEventListener('fetch', function (event) {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   const pathname = url.pathname;
+  if (pathname.includes('/api/') || (event.request.headers && event.request.headers.has('Authorization'))) return;
   const isHTML = event.request.mode === 'navigate' || event.request.destination === 'document' ||
     pathname.endsWith('.html') || pathname.endsWith('/') || pathname.endsWith('/app');
   const isCodeOrData = /\.(?:js|css|json|webmanifest)$/.test(pathname);
