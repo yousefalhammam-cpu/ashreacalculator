@@ -3,7 +3,7 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v39-quote-no-installation';
+const CACHE_NAME = 'aircalcpro-v40-report-power-clarity';
 
 const PRECACHE_ASSETS = [
   './assets/screenshots/traditional-workflow.jpg',

@@ -2740,12 +2740,30 @@ function getCentralizedReportSummary(){
     }
   };
 }
+// Presentation-only conversion: thermal capacity, not electrical input.
+function reportCoolingKw(btuH){
+  var n = Number(btuH);
+  return Number.isFinite(n) && n > 0 ? (n * 0.00029307107).toFixed(2) + ' kW' : '—';
+}
+function reportPowerDistinctionNote(isAr){
+  return '<p data-report-power-note style="font-size:12px;line-height:1.65;margin:8px 0">'+
+    (isAr
+      ? 'كيلوواط التبريد يقيس القدرة على إزالة الحرارة، وليس القدرة الكهربائية. مثال: 24,000 BTU/h = 7.03 kW تبريد. القدرة الكهربائية المدخلة تُعرض فقط من بيانات الموديل المحفوظة؛ لا تمثل استهلاك الطاقة بالكيلوواط ساعة.'
+      : 'Cooling kW measures heat removal, not electrical input. Example: 24,000 BTU/h = 7.03 kW cooling. Electrical input is shown only from saved model data; it is not energy consumption in kWh.')+'</p>';
+}
+function reportElectricalInputValue(record, quantity, isAr){
+  var n = Number(record && record.inputPowerKw);
+  if(!record || record.sampleData || !record.exactModelNumber || !(record.sourceReference || record.sourceDocumentName) || !Number.isFinite(n) || n <= 0){
+    return isAr ? 'غير موثقة؛ راجع كتالوج الموديل' : 'Not documented; check model catalogue';
+  }
+  return (n * quantity).toFixed(2)+' kW';
+}
 function renderTechReportDashboardSummarySection(){
   var m = getTechReportSummaryMetrics();
   var tone = m.projectStatus.key === 'matched' ? 'pass' : (m.projectStatus.key === 'undersized' ? 'fail' : 'review');
   var cards = [
-    { label: lang==='ar' ? 'إجمالي حمل التبريد' : 'Total Cooling Load', value: Number(m.totalLoadBtu||0).toLocaleString() + ' BTU/h' },
-    { label: lang==='ar' ? 'إجمالي السعة المختارة' : 'Total Selected Capacity', value: Number(m.selectedBtu||0).toLocaleString() + ' BTU' },
+    { label: lang==='ar' ? 'إجمالي حمل التبريد' : 'Total Cooling Load', value: Number(m.totalLoadBtu||0).toLocaleString() + ' BTU/h · ' + reportCoolingKw(m.totalLoadBtu) },
+    { label: lang==='ar' ? 'إجمالي سعة التبريد المختارة' : 'Total Selected Cooling Capacity', value: Number(m.selectedBtu||0).toLocaleString() + ' BTU/h · ' + reportCoolingKw(m.selectedBtu) },
     { label: lang==='ar' ? 'إجمالي CFM' : 'Total CFM', value: Number(m.totalRequiredCfm||0).toLocaleString() + ' CFM' },
     { label: lang==='ar' ? 'إجمالي TR' : 'Total TR', value: m.totalLoadTr.toFixed(2) + ' TR' },
     { label: lang==='ar' ? 'عدد الغرف' : 'Number of Rooms', value: String(m.roomCount) },
@@ -2759,7 +2777,7 @@ function renderTechReportDashboardSummarySection(){
       cards.map(function(card){
         return '<div class="tech-report-summary-card'+(card.tone ? (' is-'+card.tone) : '')+(String(card.value).length>35?' is-text-value':'')+'"><span>'+esc(card.label)+'</span><strong>'+esc(card.value)+'</strong></div>';
       }).join('')+
-    '</div>'+
+    '</div>'+reportPowerDistinctionNote(lang==='ar')+
   '</section>';
 }
 function renderTechReportChartsSection(){
@@ -4562,6 +4580,8 @@ function renderTechReportSelectedEquipmentSnapshotSection(forceIsAr){
       voltage: reportSnapshot.voltage,
       phase: reportSnapshot.phase,
       frequencyHz: reportSnapshot.frequencyHz,
+      inputPowerKw: reportSnapshot.inputPowerKw,
+      sampleData: reportSnapshot.sampleData,
       coolingCapacityStatus: reportSnapshot.coolingCapacityStatus,
       sensibleCapacityBtuH: reportSnapshot.sensibleCapacityBtuH,
       maxOutdoorTemperatureC: reportSnapshot.maxOutdoorTemperatureC
@@ -4580,7 +4600,7 @@ function renderTechReportSelectedEquipmentSnapshotSection(forceIsAr){
   if(!snap || (!snap.record && !(snap.selectionOption && snap.selectionOption.record))){
     return '<section class="tech-doc-section"><div class="tech-doc-section-head">'+title+'</div><div class="tech-doc-empty">'+
       (isAr ? 'لا توجد وحدة كتالوج مربوطة بالمشروع بعد.' : 'No catalogue equipment snapshot is linked to this project yet.')+
-      '</div></section>';
+      '</div>'+reportPowerDistinctionNote(isAr)+'</section>';
   }
   var option = snap.selectionOption || {};
   var record = snap.record || option.record || {};
@@ -4621,7 +4641,9 @@ function renderTechReportSelectedEquipmentSnapshotSection(forceIsAr){
       '<div class="tech-doc-cell"><span>'+(isAr?'الموديل':'Model')+'</span><strong>'+esc(record.exactModelNumber || '—')+'</strong></div>'+
       '<div class="tech-doc-cell"><span>'+(isAr?'نوع الوحدة':'Equipment Type')+'</span><strong>'+esc(record.equipmentType || '—')+'</strong></div>'+
       '<div class="tech-doc-cell"><span>'+(isAr?'الكمية':'Quantity')+'</span><strong>'+esc(String(qty))+'</strong></div>'+
-      '<div class="tech-doc-cell"><span>'+(isAr?'إجمالي السعة':'Total Capacity')+'</span><strong>'+esc(isAirflowOnlyAhuSnapshot ? (isAr ? 'اعتماد الكويل مطلوب' : 'Coil submittal required') : reportEquipmentValue(totalBtu, 'BTU/h'))+'</strong></div>'+
+      '<div class="tech-doc-cell"><span>'+(isAr?'إجمالي سعة التبريد لهذه المعدات':'Total cooling capacity for these units')+'</span><strong>'+esc(isAirflowOnlyAhuSnapshot ? (isAr ? 'اعتماد الكويل مطلوب' : 'Coil submittal required') : reportEquipmentValue(totalBtu, 'BTU/h')+' · '+reportCoolingKw(totalBtu))+'</strong></div>'+
+      '<div class="tech-doc-cell"><span>'+(isAr?'القدرة الكهربائية المدخلة للوحدة (حسب الكتالوج)':'Electrical input per unit (catalogue data)')+'</span><strong>'+esc(reportElectricalInputValue(record,1,isAr))+'</strong></div>'+
+      '<div class="tech-doc-cell"><span>'+(isAr?'إجمالي القدرة الكهربائية لهذه المعدات فقط':'Total electrical input for these units only')+'</span><strong>'+esc(reportElectricalInputValue(record,qty,isAr))+'</strong></div>'+
       '<div class="tech-doc-cell"><span>'+(isAr?'إجمالي الهواء':'Total Airflow')+'</span><strong>'+esc(reportEquipmentValue(totalCfm, 'CFM'))+'</strong></div>'+
       '<div class="tech-doc-cell"><span>ESP</span><strong>'+esc(reportEquipmentValue(availableEsp, 'Pa'))+'</strong></div>'+
       '<div class="tech-doc-cell"><span>'+(isAr?'الكهرباء':'Electrical')+'</span><strong>'+esc([record.voltage ? record.voltage + 'V' : '', record.phase ? record.phase + 'Ph' : '', record.frequencyHz ? record.frequencyHz + 'Hz' : ''].filter(Boolean).join(' / ') || '—')+'</strong></div>'+
@@ -4636,6 +4658,7 @@ function renderTechReportSelectedEquipmentSnapshotSection(forceIsAr){
       '<div class="tech-doc-cell"><span>'+(isAr?'وقت الربط':'Snapshot Time')+'</span><strong>'+esc(selectedAt)+'</strong></div>'+
       '<div class="tech-doc-cell"><span>'+(isAr?'مصدر البيانات':'Data Source')+'</span><strong>'+esc(record.sourceDocumentName || record.sourceReference || snap.source || '—')+'</strong></div>'+
     '</div>'+
+    reportPowerDistinctionNote(isAr)+
     '<div class="tech-doc-reasoning" style="margin-top:10px">'+
       notes.slice(0, 6).map(function(note){ return '<div class="tech-doc-reason"><span>'+esc(note)+'</span></div>'; }).join('')+
     '</div>'+

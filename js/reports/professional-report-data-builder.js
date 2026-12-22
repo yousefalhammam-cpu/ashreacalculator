@@ -196,6 +196,7 @@
       voltage: text(record.voltage || ''),
       phase: text(record.phase || ''),
       frequencyHz: text(record.frequencyHz || ''),
+      inputPowerKw: Number.isFinite(Number(record.inputPowerKw)) && Number(record.inputPowerKw) > 0 ? Number(record.inputPowerKw) : null,
       sensibleCapacityBtuH: record.sensibleCapacityBtuH == null ? null : number(record.sensibleCapacityBtuH, 0),
       maxOutdoorTemperatureC: record.maxOutdoorTemperatureC == null ? null : number(record.maxOutdoorTemperatureC, 0),
       requirements: clone(option.selectionRequirements || {}) || {},

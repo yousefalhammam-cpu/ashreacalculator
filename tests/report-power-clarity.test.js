@@ -1,0 +1,50 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const source = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const builder = require(path.join(root, 'js/reports/professional-report-data-builder.js'));
+const record = {manufacturerName:'Example', exactModelNumber:'TEST-24', equipmentType:'split', coolingCapacityBtuH:24000, inputPowerKw:1.85, sourceReference:'Synthetic catalogue fixture', verificationStatus:'verified'};
+let snapshot = {record, selectionOption:{quantity:2,totalCapacityBtuH:48000}};
+global.localStorage = {getItem(key){return key === 'aircalc_last_selected_equipment_snapshot' ? JSON.stringify(snapshot) : null;}};
+const getData = () => builder.buildProfessionalReportData({language:'en'});
+assert.equal(getData().equipmentSnapshot.inputPowerKw, 1.85);
+assert.equal(getData().equipmentSnapshot.totalCapacityBtuH, 48000);
+const ctx = {lang:'en', esc:x=>String(x), window:{}, localStorage:global.localStorage, refreshProfessionalReportDataCache:getData};
+vm.createContext(ctx);
+for (const name of ['reportCoolingKw','reportPowerDistinctionNote','reportElectricalInputValue','reportEquipmentValue','readSelectedEquipmentSnapshotForReport','renderTechReportSelectedEquipmentSnapshotSection']) {
+  const fn = source.match(new RegExp('function '+name+'\\([^]*?\\n\\}'));
+  assert.ok(fn,name);
+  vm.runInContext(fn[0],ctx);
+}
+assert.equal(ctx.reportCoolingKw(24000),'7.03 kW');
+assert.equal(ctx.reportCoolingKw(null),'—');
+assert.equal(ctx.reportElectricalInputValue(record,1,false),'1.85 kW');
+assert.equal(ctx.reportElectricalInputValue(record,2,false),'3.70 kW');
+for (const inputPowerKw of [null,undefined,0,-2,'',Infinity,'unknown']) {
+  snapshot.record = {...record,inputPowerKw};
+  assert.equal(getData().equipmentSnapshot.inputPowerKw,null);
+  assert.match(ctx.reportElectricalInputValue(snapshot.record,1,false),/Not documented/);
+}
+for (const r of [{...record,sampleData:true},{...record,sourceReference:''},{...record,exactModelNumber:''}]) assert.match(ctx.reportElectricalInputValue(r,1,false),/Not documented/);
+snapshot.record=record;
+let html=ctx.renderTechReportSelectedEquipmentSnapshotSection(false);
+assert.match(html,/48,000 BTU\/h · 14\.07 kW/);
+assert.match(html,/Electrical input per unit \(catalogue data\).*1\.85 kW/);
+assert.match(html,/Total electrical input for these units only.*3\.70 kW/);
+assert.match(html,/not energy consumption in kWh/);
+html=ctx.renderTechReportSelectedEquipmentSnapshotSection(true);
+assert.match(html,/القدرة الكهربائية المدخلة للوحدة/);
+assert.match(html,/7\.03 kW تبريد/);
+snapshot.record={...record,inputPowerKw:null};
+html=ctx.renderTechReportSelectedEquipmentSnapshotSection(true);
+assert.match(html,/غير موثقة؛ راجع كتالوج الموديل/);
+assert.doesNotMatch(html,/0\.00 kW/);
+snapshot={record:{...record,equipmentType:'ahu',coolingCapacityBtuH:null,inputPowerKw:null},selectionOption:{quantity:1,totalCapacityBtuH:null}};
+html=ctx.renderTechReportSelectedEquipmentSnapshotSection(false);
+assert.match(html,/Coil submittal required/);
+assert.match(html,/Not documented/);
+assert.match(source,/\+renderTechReportSelectedEquipmentSnapshotSection\(c\.isAr\)/);
+console.log('Report power clarity checks passed');
