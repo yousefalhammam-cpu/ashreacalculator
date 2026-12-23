@@ -3,7 +3,7 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v42-report-quote-preservation';
+const CACHE_NAME = 'aircalcpro-v43-equipment-workspace';
 
 const PRECACHE_ASSETS = [
   './assets/screenshots/traditional-workflow.jpg',

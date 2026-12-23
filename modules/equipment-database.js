@@ -561,8 +561,8 @@
     var conflictButtons = '';
     if(isFamilyRecord(record)) selectDisabled=' disabled';
     return '<div class="equip-actions">' +
-      '<button type="button" onclick="AppEquipmentDatabase.openDetails(\'' + esc(record.id) + '\')">' + t('\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644', 'Details') + '</button>' +
-      '<button type="button"' + selectDisabled + ' onclick="AppEquipmentDatabase.selectForProject(\'' + esc(record.id) + '\')">' + t('\u0627\u062e\u062a\u064a\u0627\u0631 \u0644\u0644\u0645\u0634\u0631\u0648\u0639', 'Use for project') + '</button>' +
+      '<button class="equip-action-details" type="button" onclick="AppEquipmentDatabase.openDetails(\'' + esc(record.id) + '\')">' + t('\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644', 'Details') + '</button>' +
+      '<button class="equip-action-select" type="button"' + selectDisabled + ' onclick="AppEquipmentDatabase.selectForProject(\'' + esc(record.id) + '\')">' + t('\u0627\u062e\u062a\u064a\u0627\u0631 \u0644\u0644\u0645\u0634\u0631\u0648\u0639', 'Use for project') + '</button>' +
       workflowButtons +
       conflictButtons +
       '<label class="equip-compare-toggle"><input type="checkbox"' + checked + ' onchange="AppEquipmentDatabase.toggleCompare(\'' + esc(record.id) + '\', this.checked)"> ' + t('\u0642\u0627\u0631\u0646', 'Compare') + '</label>' +
@@ -692,7 +692,7 @@
   }
   function renderTable(records) {
     if (!records.length) {
-      return '<div class="equip-empty">' + t('لا توجد موديلات مطابقة. البيانات الموثقة لم تتم إضافتها بعد.', 'No matching models. Verified catalogue records have not been added yet.') + '</div>';
+      return '<div class="equip-empty">' + t('لا توجد نتائج مطابقة. جرّب تغيير البحث أو الفلاتر.', 'No matching records. Try a different search or filter.') + '</div>';
     }
     return '<div class="equip-table-wrap"><table class="equip-table"><thead><tr>' +
       '<th>' + t('الشركة', 'Manufacturer') + '</th>' +
@@ -725,7 +725,7 @@
     if (!records.length) return renderTable(records);
     return '<div class="equip-card-grid">' + records.map(function (r) {
       return '<div class="equip-model-card">' +
-        '<div class="equip-model-visual"><img src="'+imageForType(r.equipmentType)+'" alt="" width="160" height="90"><span>'+esc(typeLabel(r.equipmentType))+'</span></div>'+
+        '<div class="equip-model-visual"><img src="'+imageForType(r.equipmentType)+'" alt="" width="160" height="90" loading="lazy" decoding="async"><span>'+esc(t('صورة توضيحية للنوع','Type illustration'))+'</span></div>'+
         '<div class="equip-model-head"><div>' + (window.AirCalcManufacturerLogo?window.AirCalcManufacturerLogo(r.manufacturerName):'') + '<strong>' + fmtText(r.exactModelNumber) + '</strong><span>' + fmtText(r.manufacturerName) + '</span></div><span class="equip-status ' + statusClass(r.verificationStatus) + '">' + esc(isFamilyRecord(r)?t('عائلة منتجات','Product family'):statusLabel(r.verificationStatus)) + '</span></div>' +
         '<p class="equip-model-description">'+esc(recordDescription(r))+'</p>'+
         (isFamilyRecord(r)?'<p class="equip-family-note">'+t('عائلة منتجات / اختيار حسب المشروع، وليست موديلًا نهائيًا.','Product family / project selection, not a final model.')+'</p>':'')+
@@ -818,6 +818,29 @@
       ['equip-sample-toggle','equip-cloud-sync-btn','equip-cloud-import-btn','equip-catalogue-sync-status'].forEach(function(id){var node=G(id);if(node)actions.appendChild(node);});
       management.insertBefore(actions,management.children[1] || null);
     }
+    var resultHost=G('equip-results'), resultTitle=G('equip-results-title');
+    if(resultHost && resultTitle && !G('equip-results-toolbar')){
+      var toolbar=document.createElement('div');toolbar.id='equip-results-toolbar';
+      toolbar.className='equip-results-toolbar';
+      resultHost.parentNode.insertBefore(toolbar,resultTitle);
+      toolbar.appendChild(resultTitle);
+      var view=document.createElement('div');view.className='equip-view-switch';view.setAttribute('role','group');view.id='equip-view-switch';
+      ['equip-view-table','equip-view-cards'].forEach(function(id){var button=G(id);if(button)view.appendChild(button);});
+      toolbar.appendChild(view);
+    }
+    var viewGroup=G('equip-view-switch');
+    if(viewGroup)viewGroup.setAttribute('aria-label',t('طريقة عرض النتائج','Results view'));
+    var reset=G('equip-clear-filters');
+    if(!reset && resultHost){
+      reset=document.createElement('button');reset.id='equip-clear-filters';reset.type='button';reset.className='equip-clear-filters';
+      reset.onclick=function(){
+        ['equip-search','equip-filter-capacity-min','equip-filter-cfm-min','equip-filter-esp-min'].forEach(function(id){var field=G(id);if(field)field.value='';});
+        ['equip-filter-manufacturer','equip-filter-type','equip-filter-electrical','equip-filter-status'].forEach(function(id){var field=G(id);if(field)field.value='all';});
+        renderRecords();var search=G('equip-search');if(search)search.focus();
+      };
+      var tools=G('equip-results-toolbar');if(tools)tools.insertBefore(reset,viewGroup);
+    }
+    if(reset){var f=currentFilters();reset.textContent=t('مسح الفلاتر','Clear filters');reset.hidden=!(f.query || f.equipmentType!=='all' || f.manufacturerId!=='all' || f.minCapacity || f.minCfm || f.minEsp || f.voltagePhase!=='all' || f.verificationStatus!=='all');}
     management.firstElementChild.textContent=t('إدارة بيانات الكتالوج','Catalogue data management');
     var compare=G('equip-compare');
     if(compare && compare.parentNode){compare.parentNode.hidden=selectedCompareIds.length===0;compare.parentNode.classList.add('equip-comparison-section');}
@@ -845,15 +868,17 @@
     }
     var records=allRecords(),selected=currentFilters().equipmentType;
     var counts={};records.forEach(function(r){counts[r.equipmentType]=(counts[r.equipmentType]||0)+1;});
-    host.innerHTML='<button type="button" class="equip-all-types" data-type="all" aria-pressed="'+(selected==='all')+'">'+t('جميع الوحدات','All equipment')+' <b>'+records.length+'</b></button><div class="equip-type-grid">'+Object.keys(typeDescriptions).map(function(type){
+    host.setAttribute('aria-label',t('أنواع وحدات التكييف','Equipment categories'));
+    var focusedType=document.activeElement && host.contains(document.activeElement) ? document.activeElement.dataset.type : '';
+    host.innerHTML='<h3 class="equip-category-heading">'+t('أنواع الوحدات','Equipment types')+'</h3><button type="button" class="equip-all-types" data-type="all" aria-pressed="'+(selected==='all')+'">'+t('جميع الوحدات','All equipment')+' <b>'+records.length+'</b></button><div class="equip-type-grid">'+Object.keys(typeDescriptions).map(function(type){
       var ext=type==='window'?'jpg':type==='floor'?'webp':'png';
       return '<button type="button" data-type="'+type+'" aria-pressed="'+(selected===type)+'"><img src="./assets/equipment-types/'+type+'.'+ext+'" alt="" width="80" height="48"><span><strong>'+esc(typeLabel(type))+'</strong></span><b>'+Number(counts[type]||0)+'</b></button>';
     }).join('')+'</div>';
-    host.querySelectorAll('[data-type]').forEach(function(button){button.onclick=function(){var field=G('equip-filter-type');if(field)field.value=button.dataset.type;renderRecords();};});
+    host.querySelectorAll('[data-type]').forEach(function(button){button.onclick=function(){var field=G('equip-filter-type');if(field)field.value=button.dataset.type;renderRecords();};if(focusedType===button.dataset.type)button.focus({preventScroll:true});});
     var select=G('equip-filter-type');
     if(select){select.innerHTML='<option value="all">'+t('جميع الأنواع','All types')+'</option>'+Object.keys(typeDescriptions).map(function(type){return '<option value="'+type+'"'+(selected===type?' selected':'')+'>'+esc(typeLabel(type))+'</option>';}).join('');}
     var description=document.createElement('p');description.className='equip-category-description';
-    description.textContent=selected==='all'?t('كتالوج الوحدات والمواصفات المنشورة حسب الشركة والنوع.','Equipment catalogue and published specifications by manufacturer and type.'):typeDescriptions[selected][isAr()?0:1];
+    description.textContent=selected==='all'?t('اختر نوعًا لتضييق نتائج البحث.','Choose a type to narrow the results.'):(typeDescriptions[selected] || ['', ''])[isAr()?0:1];
     host.appendChild(description);
   }
   function renderGroupedRecords(records){
@@ -872,7 +897,7 @@
     cataloguePage=Math.min(cataloguePage,pageCount);
     renderStats(records);
     var host = G('equip-results');
-    if (host) host.innerHTML = '<p class="equip-result-count" role="status">'+records.length+' '+t('نتيجة مطابقة','matching records')+'</p>'+renderGroupedRecords(records.slice((cataloguePage-1)*cataloguePageSize,cataloguePage*cataloguePageSize))+
+    if (host) host.innerHTML = '<p class="equip-result-count" role="status">'+records.length+' '+t('نتيجة مطابقة','matching records')+(records.length?' · '+((cataloguePage-1)*cataloguePageSize+1)+'–'+Math.min(cataloguePage*cataloguePageSize,records.length):'')+'</p>'+renderGroupedRecords(records.slice((cataloguePage-1)*cataloguePageSize,cataloguePage*cataloguePageSize))+
       '<nav class="equip-pagination" aria-label="'+t('صفحات النتائج','Result pages')+'"><button type="button" '+(cataloguePage===1?'disabled':'')+' onclick="AppEquipmentDatabase.changePage(-1)">'+t('السابق','Previous')+'</button><span>'+cataloguePage+' / '+pageCount+'</span><button type="button" '+(cataloguePage===pageCount?'disabled':'')+' onclick="AppEquipmentDatabase.changePage(1)">'+t('التالي','Next')+'</button></nav>';
     renderTypeBrowser();
     renderReviewQueue(allRecords());
@@ -883,9 +908,9 @@
     renderCatalogueSyncStatus();
     updateLabels();
     organizeCatalogueTools();
-    ['cards','table'].forEach(function(mode){var button=G('equip-view-'+mode);if(button&&button.classList)button.classList.toggle('on',mode===viewMode);});
+    ['cards','table'].forEach(function(mode){var button=G('equip-view-'+mode);if(button&&button.classList){button.classList.toggle('on',mode===viewMode);button.setAttribute('aria-pressed',String(mode===viewMode));}});
   }
-  function changePage(delta){cataloguePage=Math.max(1,cataloguePage+delta);renderRecords();var host=G('equip-results');if(host&&host.scrollIntoView)host.scrollIntoView({behavior:'smooth',block:'start'});}
+  function changePage(delta){cataloguePage=Math.max(1,cataloguePage+delta);renderRecords();var host=G('equip-results');if(host&&host.scrollIntoView)host.scrollIntoView({behavior:'auto',block:'start'});}
 
   function renderCatalogueSyncStatus() {
     var host = G('equip-catalogue-sync-status');
@@ -1460,7 +1485,9 @@
       'nl-equipment': [ 'الوحدات', 'Equipment' ],
       'equip-title': [ 'قاعدة بيانات الوحدات', 'Equipment Database' ],
       'equip-subtitle': [ 'سجل منظم لموديلات التكييف. البيانات التجريبية لا تدخل الاختيار الهندسي.', 'Structured HVAC unit catalogue. Sample data is excluded from engineering selection.' ],
-      'equip-search-label': [ 'بحث', 'Search' ],
+      'equip-search-label': [ 'البحث في الكتالوج', 'Search catalogue' ],
+      'equip-view-table': [ 'جدول', 'Table' ],
+      'equip-view-cards': [ 'بطاقات', 'Cards' ],
       'equip-manufacturer-label': [ 'الشركة', 'Manufacturer' ],
       'equip-type-label': [ 'نوع الوحدة', 'Equipment type' ],
       'equip-capacity-label': [ 'أقل سعة BTU/h', 'Min capacity BTU/h' ],
@@ -1490,6 +1517,7 @@
     });
     var search = G('equip-search');
     if (search) search.placeholder = t('ابحث باسم الشركة أو رقم الموديل', 'Search by manufacturer or model number');
+    [['equip-search-label','equip-search'],['equip-manufacturer-label','equip-filter-manufacturer'],['equip-type-label','equip-filter-type'],['equip-capacity-label','equip-filter-capacity-min'],['equip-cfm-label','equip-filter-cfm-min'],['equip-esp-label','equip-filter-esp-min'],['equip-electrical-label','equip-filter-electrical'],['equip-status-label','equip-filter-status']].forEach(function(pair){var label=G(pair[0]);if(label)label.htmlFor=pair[1];});
     var sampleBtn = G('equip-sample-toggle');
     if (sampleBtn) {
       sampleBtn.textContent = showSampleData() ? t('إخفاء Sample Data', 'Hide Sample Data') : t('إظهار Sample Data للاختبار', 'Show Sample Data for testing');
