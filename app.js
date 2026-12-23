@@ -4056,7 +4056,7 @@ function buildDefaultQuotationLines(system, existingDraft){
       removable: key !== 'equipment'
     };
   }
-  return [
+  var defaults = [
     line('equipment', snap.quantity + ' × ' + [snap.manufacturer, utLabel(snap.systemType), snap.model].filter(Boolean).join(' ') + ' ' + Number(snap.actualCapacityBtuH || 0).toLocaleString() + ' BTU/h', snap.quantity + ' × ' + [snap.manufacturer, utLabel(snap.systemType), snap.model].filter(Boolean).join(' ') + ' ' + Number(snap.actualCapacityBtuH || 0).toLocaleString() + ' BTU/h', snap.quantity, true),
     line('installation', 'التركيب', 'Installation', 1, false),
     line('accessories', 'الإكسسوارات', 'Accessories', 1, false),
@@ -4069,6 +4069,15 @@ function buildDefaultQuotationLines(system, existingDraft){
     line('transportation', 'النقل', 'Transportation', 1, false),
     line('warranty', 'الضمان', 'Warranty', 1, false)
   ];
+  // Existing commercial rows are user-owned. Refresh only the equipment row;
+  // do not restore removed default items or discard custom charges.
+  if(!existingDraft || !Array.isArray(existingDraft.lines)) return defaults;
+  var equipment = defaults[0];
+  var refreshed = existingDraft.lines.filter(Boolean).map(function(oldLine){
+    return oldLine.key === 'equipment' ? equipment : Object.assign({}, oldLine);
+  });
+  if(!refreshed.some(function(row){ return row.key === 'equipment'; })) refreshed.unshift(equipment);
+  return refreshed;
 }
 function buildAutomaticQuotationDraft(system, existingDraft){
   var snap = getSystemQuotationEquipmentSnapshot(system);

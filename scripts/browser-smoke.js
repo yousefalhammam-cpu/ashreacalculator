@@ -135,8 +135,29 @@ const PDF_QA_EXPRESSION = String.raw`(async function(){
   AppEquipmentDatabase.selectForProject(record.id);
   var snap=getProfessionalReportDataForReport({language:'en'}).equipmentSnapshot;
   check(snap && snap.quantity===2 && snap.totalCapacityBtuH===48000 && snap.inputPowerKw===2.66,'Linked catalogue quantity or power mismatch');
+  // A catalogue-bound quantity change must not regenerate commercial items.
+  var system=getProjectSystem(projectSystems[0].id);
+  var systemId=system.id;
+  var draft=system.quotationDraft || syncQuotationDraftFromEquipment(system);
+  var equipmentLine=draft.lines.find(l=>l.key==='equipment');
+  equipmentLine.unitPrice=1000;
+  equipmentLine.notes='QA equipment note';
+  draft.lines=draft.lines.filter(l=>l.key!=='installation');
+  draft.lines.push({id:'qa-custom',key:'custom_qa',labelAr:'Custom QA',labelEn:'Custom QA',quantity:2,unitPrice:123,notes:'keep me',lockedTechnical:false,removable:true});
+  draft.discount=50;
+  draft.vatRate=15;
+  system.quotationDraft=draft;
+  var expectedCommercial=JSON.stringify(draft.lines.filter(l=>l.key!=='equipment'));
+  updateProjectSystem(systemId,'qty',3);
+  var changed=getProjectSystem(systemId).quotationDraft;
+  check(JSON.stringify(changed.lines.filter(l=>l.key!=='equipment'))===expectedCommercial,'Changing equipment quantity modified commercial items');
+  check(changed.lines.find(l=>l.key==='equipment').unitPrice===1000 && changed.lines.find(l=>l.key==='equipment').quantity===3,'Equipment price/quantity not preserved');
+  check(changed.discount===50&&changed.vatRate===15,'Quote discount or VAT changed');
+  check(getQuotationDraftTotals(changed).subtotal===3246,'Custom line or equipment count missing from subtotal');
+  updateProjectSystem(systemId,'qty',2);
+  check(getQuotationDraftTotals(getProjectSystem(systemId).quotationDraft).subtotal===2246,'Restoring quantity changed quote subtotal');
   var en=await exportAndCheck('en',true);
-  return JSON.stringify({ar,en});
+  return JSON.stringify({ar,en,quotationPreservation:true});
 })()`;
 
 async function run() {
