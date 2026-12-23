@@ -98,7 +98,7 @@ const PDF_QA_EXPRESSION = String.raw`(async function(){
   // Keep the PDF test independent of the external QR image service.
   getReportProjectLink=()=>({available:false,label:'QA local'});
   quoteMode='room'; projectSystems=[]; bundleOn=false;
-  hist=[1,2].map(i=>({id:'pdf-room-'+i,en:'Office',ar:'مكتب',roomType:'Office',btu:20411,requiredBtu:20411,mkt:27000,cfm:680,tr:1.7,area:20.25,vol:56.7,roomCount:1}));
+  hist=[1,2].map(i=>({id:'pdf-room-'+i,en:'Office',ar:'مكتب',roomType:'Office',btu:20411,requiredBtu:20411,mkt:27000,cfm:680,tr:1.7,area:20.25,vol:56.7,ppl:2,peopleCount:2,roomCount:1}));
   qlines=hist.map((r,i)=>({roomRecordId:r.id,unitType:'split',selectedBtu:22000,qty:1,systems:[normalizeQuoteSystem({id:'pdf-unit-'+i,unitType:'split',selectedBtu:24000,qty:1})],assignment:{mode:'independent'}}));
   G('tech-project').value='Synthetic PDF QA';
   G('tech-no').value='QA-PDF';
@@ -115,6 +115,8 @@ const PDF_QA_EXPRESSION = String.raw`(async function(){
     }else{
       check(doc.textContent.includes('2.66 kW')&&doc.textContent.includes('5.32 kW'),'PDF catalogue electrical data incorrect');
     }
+    var validation=AppEngineeringAgent.runEngineeringValidation();
+    check(validation.readiness.canReviewReport,'QA project blocked by engineering readiness: '+JSON.stringify({readiness:validation.readiness,actions:validation.actions}));
     G('btn-techpdf-panel').click();
     for(var i=0;i<600;i++){
       var link=G('tech-report-download-link');
