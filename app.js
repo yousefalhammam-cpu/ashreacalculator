@@ -155,6 +155,7 @@ function updateNormalizedSystemInCollection(collection, systemId, field, value){
       system.unitType = getAllowedSystemType(value);
       system.selectedBtu = getDefaultSystemCapacity(system.unitType);
       system.equipmentDatabaseId = '';
+      system.equipmentId = '';
       system.equipmentSnapshot = null;
       system.selectedEquipmentOption = null;
       system.manualCapacity = false;
@@ -180,12 +181,30 @@ function updateNormalizedSystemInCollection(collection, systemId, field, value){
       system.manualCapacityBtuH = system.selectedBtu;
       system.selectionMode = 'manual';
       system.equipmentReviewStatus = 'manual_capacity';
+      system.equipmentId = '';
+      system.selectedEquipmentId = '';
+      system.selectedManufacturer = '';
+      system.selectedModel = '';
+      system.selectedCapacityBtuH = system.selectedBtu;
+      system.selectedCapacityTr = system.selectedBtu / 12000;
+      system.selectedAirflowCfm = 0;
     } else if(field === 'qty'){
       system.qty = Math.max(1, parseInt(value,10) || 1);
       system.selectedQuantity = system.qty;
       var perf = getInstalledEquipmentPerformance(system);
       system.totalInstalledCapacityBtuH = perf.totalCapacityBtuH;
       system.totalInstalledAirflowCfm = perf.totalAirflowCfm;
+      if(system.equipmentSnapshot && system.equipmentSnapshot.record && system.selectionMode === 'database'){
+        var oldOption = system.selectedEquipmentOption || system.equipmentSnapshot.selectionOption || {};
+        var nextOption = Object.assign({},oldOption,{quantity:system.qty,activeQuantity:system.qty,
+          totalCapacityBtuH:perf.totalCapacityBtuH,totalAirflowCfm:perf.totalAirflowCfm});
+        system.selectedEquipmentOption = nextOption;
+        system.equipmentSnapshot = Object.assign({},system.equipmentSnapshot,{selectionOption:nextOption});
+        system.finalEquipmentCapacityBtuH = perf.totalCapacityBtuH;
+        if(typeof syncQuotationDraftFromEquipment === 'function' && system.quotationDraft){
+          syncQuotationDraftFromEquipment(system,{persist:false});
+        }
+      }
     }
     break;
   }
@@ -3438,7 +3457,7 @@ function renderTechReportEquipmentTable(){
     var state = getRoomSystemState(i);
     (state.systems || []).forEach(function(system, sIdx){
       rows.push({
-        name: ((lang === 'ar' ? (h.ar || h.en) : (h.en || h.ar)) || (lang === 'ar' ? 'غرفة' : 'Room')) + ' #' + (sIdx + 1),
+        name: ((lang === 'ar' ? (h.ar || h.en) : (h.en || h.ar)) || (lang === 'ar' ? 'غرفة' : 'Room')) + ' #' + (i + 1) + ((state.systems || []).length > 1 ? ' / ' + (sIdx + 1) : ''),
         type: utLabel(system.unitType || 'split'),
         capacity: Number(system.selectedBtu || 0).toLocaleString() + ' BTU',
         totalBtu: Number((system.selectedBtu || 0) * Math.max(1, parseInt(system.qty,10) || 1)).toLocaleString() + ' BTU',
@@ -3977,7 +3996,7 @@ function getSystemQuotationEquipmentSnapshot(system){
   system = system || {};
   var option = system.selectedEquipmentOption || (system.equipmentSnapshot && system.equipmentSnapshot.selectionOption) || {};
   var record = (system.equipmentSnapshot && system.equipmentSnapshot.record) || option.record || {};
-  var qty = Math.max(1, parseInt(option.quantity || system.qty, 10) || 1);
+  var qty = Math.max(1, parseInt(system.qty || option.quantity, 10) || 1);
   var standardCapacity = Number((system.conceptualScenarioSnapshot && system.conceptualScenarioSnapshot.standardUnitCapacityBtuH) || system.selectedBtu || 0) || 0;
   var actualCapacity = Number(system.selectedCapacityBtuH || record.coolingCapacityBtuH || option.unitCapacityBtuH || standardCapacity || 0) || 0;
   return {
@@ -4515,7 +4534,7 @@ function getReportSelectedEquipmentItems(){
     var manufacturer = system.selectedManufacturer || record.manufacturerName || record.brand || '';
     var model = system.selectedModel || record.exactModelNumber || record.series || '';
     if(!manufacturer && !model && !system.selectedEquipmentId) return null;
-    var qty = Math.max(1, parseInt(option.quantity || system.qty, 10) || 1);
+    var qty = Math.max(1, parseInt(system.qty || option.quantity, 10) || 1);
     var unitBtu = Number(system.selectedCapacityBtuH || record.coolingCapacityBtuH || system.selectedBtu || 0) || 0;
     return {
       system: system,
@@ -4549,6 +4568,27 @@ function renderTechReportSelectedEquipmentCompactSection(){
   '</section>';
 }
 
+function getActiveReportEquipmentSnapshots(){
+  var systems = isProjectHvacMode() ? ensureProjectSystems() : getSelectedReportScenarioSystems();
+  var seen = {};
+  return systems.filter(function(system){
+    if(!system || !system.equipmentSnapshot || !system.equipmentSnapshot.record || system.selectionMode !== 'database') return false;
+    if(system.id && seen[system.id]) return false;
+    if(system.id) seen[system.id] = true;
+    return true;
+  }).map(function(system){
+    var saved = system.equipmentSnapshot;
+    var record = saved.record;
+    var option = saved.selectionOption || system.selectedEquipmentOption || {};
+    var qty = Math.max(1, parseInt(system.qty,10)||1);
+    var oldQty = Math.max(1, parseInt(option.quantity||option.activeQuantity,10)||1);
+    var unitBtu = Number(record.coolingCapacityBtuH || option.unitCapacityBtuH || (Number(option.totalCapacityBtuH||0)/oldQty)) || 0;
+    var unitCfm = Number(record.airflowNominalCfm || record.airflowMaxCfm || record.airflowMinCfm || (Number(option.totalAirflowCfm||0)/oldQty)) || 0;
+    return Object.assign({}, saved, {systemId:system.id, selectionOption:Object.assign({},option,{
+      quantity:qty, activeQuantity:qty, totalCapacityBtuH:unitBtu*qty, totalAirflowCfm:unitCfm*qty
+    })});
+  });
+}
 function readSelectedEquipmentSnapshotForReport(){
   try{
     var raw = localStorage.getItem('aircalc_last_selected_equipment_snapshot');
@@ -4562,10 +4602,15 @@ function reportEquipmentValue(value, unit){
   if(!isFinite(n) || n <= 0) return '—';
   return Number(Math.round(n)).toLocaleString() + (unit ? ' ' + unit : '');
 }
-function renderTechReportSelectedEquipmentSnapshotSection(forceIsAr){
+function renderTechReportSelectedEquipmentSnapshotSection(forceIsAr, snapshotOverride){
   var isAr = typeof forceIsAr === 'boolean' ? forceIsAr : (lang === 'ar');
   var reportData = window._lastProfessionalReportData || refreshProfessionalReportDataCache({ language: isAr ? 'ar' : 'en' });
+  var hasActiveSnapshots = Array.isArray(reportData && reportData.equipmentSnapshots);
+  if(snapshotOverride === undefined && hasActiveSnapshots && reportData.equipmentSnapshots.length > 1){
+    return reportData.equipmentSnapshots.map(function(item){ return renderTechReportSelectedEquipmentSnapshotSection(isAr,item); }).join('');
+  }
   var reportSnapshot = reportData && reportData.equipmentSnapshot ? reportData.equipmentSnapshot : null;
+  if(snapshotOverride !== undefined) reportSnapshot = snapshotOverride;
   var snap = reportSnapshot ? {
     selectedAt: reportSnapshot.selectedAt || reportSnapshot.snapshotTime,
     source: reportSnapshot.sourceReference,
@@ -4595,7 +4640,7 @@ function renderTechReportSelectedEquipmentSnapshotSection(forceIsAr){
       preBindReview: reportSnapshot.preBindReview || null,
       engineerVerificationRequired: reportSnapshot.engineerVerificationRequired || []
     }
-  } : readSelectedEquipmentSnapshotForReport();
+  } : (hasActiveSnapshots ? null : readSelectedEquipmentSnapshotForReport());
   var title = isAr ? 'التفاصيل الفنية للمعدة المختارة' : 'Technical Details';
   if(!snap || (!snap.record && !(snap.selectionOption && snap.selectionOption.record))){
     return '<section class="tech-doc-section"><div class="tech-doc-section-head">'+title+'</div><div class="tech-doc-empty">'+
@@ -6786,6 +6831,44 @@ function promptProjectSystemManualCapacity(systemId){
   return applyProjectSystemManualCapacity(systemId, value);
 }
 
+function bindCatalogueEquipmentToActiveProject(record, selectionOption){
+  if(!record || record.sampleData) return false;
+  var option = selectionOption || {};
+  var systems = isProjectHvacMode() ? ensureProjectSystems() : [];
+  var compatible = systems.filter(function(system){ return isProjectSystemEquipmentRecordCompatible(system.unitType,record); });
+  var target = compatible.length === 1 ? compatible[0] : null;
+  if(!target && systems.length){
+    if(window.toast) window.toast(lang==='ar'?'حدد الوحدة المقصودة من اختيار المعدات في تصميم المشروع.':'Select the intended system using the equipment selector in Project Design.');
+    return true; // handled without overwriting an ambiguous system
+  }
+  var qty = Math.max(1,parseInt(option.quantity || (target && target.qty),10)||1);
+  var type = mapEquipmentTypeToProjectSystemType(record.equipmentType, target && target.unitType);
+  if(!target && !option.quantity && !isProjectHvacMode()){
+    var roomSystems = [];
+    hist.forEach(function(_h,i){ (getRoomSystemState(i).systems||[]).forEach(function(system){roomSystems.push(system);}); });
+    if(roomSystems.length && roomSystems.every(function(system){
+      return isProjectSystemEquipmentRecordCompatible(system.unitType,record) && Number(system.selectedBtu) === Number(record.coolingCapacityBtuH);
+    })){
+      qty = roomSystems.reduce(function(total,system){return total + Math.max(1,parseInt(system.qty,10)||1);},0);
+    }
+  }
+  if(!target){
+    if(!isProjectHvacMode() && projectSystems.length){
+      if(window.toast) window.toast(lang==='ar'?'انتقل إلى وضع وحدات المشروع وحدد الوحدة المقصودة أولاً.':'Switch to project systems and choose the intended unit first.');
+      return true;
+    }
+    projectSystems = addNormalizedSystemToCollection(projectSystems,{unitType:type,selectedBtu:record.coolingCapacityBtuH || getDefaultSystemCapacity(type),qty:qty}).map(normalizeProjectSystem);
+    target = projectSystems[projectSystems.length-1];
+  }
+  if(!isProjectHvacMode()) setQuoteMode('proj');
+  var unitCfm = Number(record.airflowNominalCfm || record.airflowMaxCfm || record.airflowMinCfm || 0);
+  return applyProjectSystemEquipmentSelection(target.id,record.id,Object.assign({},option,{
+    record:record, quantity:qty, activeQuantity:qty,
+    totalCapacityBtuH:Number(record.coolingCapacityBtuH||0)*qty,totalAirflowCfm:unitCfm*qty,
+    availableEspPa:record.availableEspPa,selectionMode:'catalogue_direct',
+    preBindReview:option.preBindReview || {status:'review',label:'Review',notes:[]}
+  }));
+}
 function applyProjectSystemEquipmentSelection(systemId, equipmentId, selectionOption){
   var system = getProjectSystem(systemId);
   var option = selectionOption || {};
@@ -11825,6 +11908,22 @@ function buildPage1(c){
     +'</div>';
 }
 
+function renderPdfSelectedCoolingSummary(isAr, summary){
+  summary = summary || {};
+  var required = Number(summary.coolingLoadBtuH || 0);
+  var selected = Number(summary.selectedCapacityBtuH || 0);
+  function cell(label, value){
+    return '<div class="tech-doc-cell"><span>'+esc(label)+'</span><strong dir="ltr">'+esc(value)+'</strong></div>';
+  }
+  function thermal(n){
+    return n > 0 ? n.toLocaleString()+' BTU/h · '+reportCoolingKw(n)+' '+(isAr?'تبريد':'cooling')+' · '+(n/12000).toFixed(2)+' TR' : '—';
+  }
+  return '<section class="tech-doc-section" data-report-cooling-summary><div class="tech-doc-section-head">'+
+    (isAr?'إجماليات سعة التبريد للمشروع':'Project cooling capacity totals')+'</div><div class="tech-doc-grid meta">'+
+    cell(isAr?'الحمل المطلوب':'Required cooling load',thermal(required))+
+    cell(isAr?'السعة المختارة':'Selected cooling capacity',thermal(selected))+
+    '</div></section>';
+}
 function buildPage2(c){
   // Technician Detail Page
   var professionalReportData = refreshProfessionalReportDataCache({ language: c.isAr ? 'ar' : 'en' });
@@ -11856,8 +11955,8 @@ function buildPage2(c){
       '</div>';
     // In project/bundle mode, per-room selBtu is irrelevant — use reqBtu to neutralise room warnings
     var _isBundleMode = (quoteMode==='proj') || bundleOn;
-    var selBtu = _isBundleMode ? acRoundBtu(reqBtu,'btu') : (getSelBtu(i)||acRoundBtu(reqBtu,'btu'));
-    var effCap = _isBundleMode ? reqBtu : (roomSystemsSelected>0 ? roomSystemsSelected : selBtu*getQty(i));
+    var selBtu = _isBundleMode ? reqBtu : roomSystemsSelected;
+    var effCap = _isBundleMode ? reqBtu : roomSystemsSelected;
     var marginPct=reqBtu>0?Math.round((effCap/reqBtu-1)*100):0;
     if(!_isBundleMode && reqBtu>0&&effCap<reqBtu){ anyUndersized=true; undersizedCount++; }
     var reqTR=(reqBtu/12000).toFixed(1), effTR=(effCap/12000).toFixed(1);
@@ -12047,11 +12146,13 @@ function buildPage2(c){
     }
     var _headCapLbl = _isBundleMode
       ? (c.isAr?'حمل الغرفة: ':'Room Load: ')+Number(reqBtu).toLocaleString()+' BTU ('+reqTR+' TR)'
-      : Number(selBtu).toLocaleString()+' BTU / '+selTR+' TR';
+      : roomSystemsSelected > 0
+        ? (c.isAr?'السعة المختارة: ':'Selected: ')+Number(roomSystemsSelected).toLocaleString()+' BTU/h / '+(roomSystemsSelected/12000).toFixed(2)+' TR'
+        : (c.isAr?'لم تُعيّن وحدات':'No units assigned');
     cards+='<div class="room-tech-card">'
       +'<div class="room-tech-head">'
         +'<span style="font-weight:700">#'+(i+1)+' '+name+'</span>'
-        +'<span style="font-size:11px;opacity:.8">'+(_isBundleMode?'':''+utLbl+' — ')+_headCapLbl+'</span>'
+        +'<span style="font-size:11px;opacity:.8">'+_headCapLbl+'</span>'
       +'</div>'
       +'<div class="room-tech-body">'
         +'<div class="stat-grid">'
@@ -12066,7 +12167,7 @@ function buildPage2(c){
         +warnHtml
         +'<span style="font-size:10px;color:#94a3b8;margin-'+( c.isAr?'right':'left')+':auto">'+(roomSystemsSelected>0
           ? (Number(roomSystemsSelected).toLocaleString()+' BTU/h')
-          : (Number(selBtu).toLocaleString()+' BTU × '+getQty(i)+(getQty(i)>1?' = '+Number(effCap).toLocaleString()+' BTU/h':'')))+' </span>'
+          : (c.isAr?'لا توجد سعة مختارة':'No selected capacity'))+' </span>'
         +'</div>')
         +roomLogicHtml+hcHtml+devHtml+equipmentHtml+roomSystemsTableHtml+roomValidationHtml+techDuctHtml
       +'</div>'
@@ -12078,7 +12179,7 @@ function buildPage2(c){
     // Project/Bundle mode: show project-level BTU + CFM summary instead of per-room warnings
     var _bmReqBtu=0, _bmReqCfm=0;
     for(var _bi=0;_bi<hist.length;_bi++){ _bmReqBtu+=parseInt(hist[_bi].btu)||0; _bmReqCfm+=parseInt(hist[_bi].cfm)||0; }
-    var _bmSelBtu=projState.selBtu*projState.qty;
+    var _bmSelBtu=getSelectedProjectEquipmentBtu();
     var _bmSelTr=(_bmSelBtu/12000).toFixed(2);
     var _bmReqTr=(_bmReqBtu/12000).toFixed(2);
     var _bmProjStatus = getProjectCapacityStatus(_bmReqBtu, _bmSelBtu);
@@ -12086,7 +12187,7 @@ function buildPage2(c){
     var _bmBtuBadge = _bmProjStatus.label + (_bmProjStatus.key!=='no_system_selected' ? ' ' + _bmProjStatus.percentText : '');
     // CFM comparison
     var _bmCfmPerTr=parseInt((typeof G==='function'&&G('duct-cfm-per-tr')?G('duct-cfm-per-tr').value:400))||400;
-    var _bmUnitCfm=getProjectDuctCfmFromSelection(projState.sysType, projState.selBtu, projState.qty, _bmCfmPerTr);
+    var _bmUnitCfm=getSelectedProjectEquipmentCfm();
     var _bmCfmDelta=_bmReqCfm>0&&_bmUnitCfm>0?Math.round((_bmUnitCfm-_bmReqCfm)/_bmReqCfm*1000)/10:0;
     var _bmCfmSign=_bmCfmDelta>=0?'+':'';
     var _bmCfmClr=_bmCfmDelta<0?'#dc2626':(_bmCfmDelta>0?'#059669':'#059669');
@@ -12140,6 +12241,7 @@ function buildPage2(c){
     +'<div class="page-title">'+(c.isAr?'ملخص التصميم والتحقق':'Design & Validation Summary')+'<span class="page-badge tech">'+(c.isAr?'تقرير فني':'TECHNICAL REPORT')+'</span></div>'
     +reportPrelude
     +assumptionsHtml
+    +renderPdfSelectedCoolingSummary(c.isAr, professionalReportData && professionalReportData.summary)
     +globalWarn
     +renderTechReportSelectedEquipmentSnapshotSection(c.isAr)
     +cards
@@ -12282,8 +12384,31 @@ function _doExportPDF(){
 
 
 // ── TECH REPORT PDF EXPORT ────────────────────────────────────────────────
+var lastTechnicalPdfUrl = '';
+function clearTechnicalPdfDownloadLink(){
+  var old = G('tech-report-download-link');
+  if(old && old.parentNode) old.parentNode.removeChild(old);
+  if(lastTechnicalPdfUrl && window.URL && window.URL.revokeObjectURL) window.URL.revokeObjectURL(lastTechnicalPdfUrl);
+  lastTechnicalPdfUrl = '';
+}
+function offerTechnicalPdfDownload(pdf, filename, btn, isAr){
+  clearTechnicalPdfDownloadLink();
+  if(!btn || !btn.parentNode || !window.URL || !window.URL.createObjectURL) return false;
+  var link = document.createElement('a');
+  lastTechnicalPdfUrl = window.URL.createObjectURL(pdf.output('blob'));
+  link.id = 'tech-report-download-link';
+  link.href = lastTechnicalPdfUrl;
+  link.download = filename;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = isAr ? 'فتح / تنزيل آخر PDF تم إنشاؤه' : 'Open / download last generated PDF';
+  link.style.cssText='display:block;margin-top:8px;font-size:12px;text-align:center;text-decoration:underline;color:inherit';
+  btn.insertAdjacentElement('afterend',link);
+  return true;
+}
 function exportTechPDF(){
   if(!hist.length){ toast(lang==='ar'?'⚠️ لا توجد غرف':'⚠️ No rooms'); return; }
+  clearTechnicalPdfDownloadLink();
   trackAppEvent('export_pdf', {
     language: currentAnalyticsLanguage(),
     report_type: 'technical',
@@ -12295,8 +12420,8 @@ function exportTechPDF(){
   var btn=G('btn-techpdf-panel') || G('btn-techpdf');
   if(btn){ btn.disabled=true; btn.textContent=lang==='ar'?'جارٍ تحميل المكتبات...':'Loading libraries...'; }
   var loaded=0, failed=0;
-  function onLoad(){ loaded++; if(loaded+failed>=2){ if(btn){btn.disabled=false;btn.innerHTML='<span id="lbl-export4">'+(lang==='ar'?'تقرير فني':'Tech Report')+'</span>';} if(failed===0) _doExportTechPDF(); else toast(lang==='ar'?'⚠️ فشل تحميل مكتبة PDF':'⚠️ PDF library failed to load'); } }
-  function onErr(name){ failed++; console.warn(name+' failed'); onLoad(); }
+  function onLoad(){ loaded++; if(loaded+failed===2){ if(btn){btn.disabled=false;btn.innerHTML='<span id="tech-export-lbl">'+(lang==='ar'?'تقرير فني PDF':'Technical Report PDF')+'</span>';} if(failed===0) _doExportTechPDF(); else toast(lang==='ar'?'⚠️ فشل تحميل مكتبة PDF':'⚠️ PDF library failed to load'); } }
+  function onErr(name){ failed++; console.warn(name+' failed'); if(loaded+failed===2){ if(btn){btn.disabled=false;btn.innerHTML='<span id="tech-export-lbl">'+(lang==='ar'?'تقرير فني PDF':'Technical Report PDF')+'</span>';} toast(lang==='ar'?'⚠️ فشل تحميل مكتبة PDF':'⚠️ PDF library failed to load'); } }
   function loadLib(url, name, ready){
     if(ready){ loaded++; return; }
     var s=document.createElement('script'); s.src=url; s.crossOrigin='anonymous';
@@ -12318,6 +12443,11 @@ function _doExportTechPDF(){
     c=invCommon();
     css=invSharedCss(c);
     page2Html=buildPage2(c);
+  } catch(err) {
+    console.error('TechPDF setup error:',err);
+    toast(originalLang==='ar'?'❌ فشل إعداد التقرير':'❌ Report preparation failed');
+    if(btn){btn.disabled=false;btn.innerHTML='<span id="tech-export-lbl">'+(originalLang==='ar'?'تقرير فني PDF':'Technical Report PDF')+'</span>';}
+    return;
   } finally {
     lang = originalLang;
   }
@@ -12344,12 +12474,12 @@ function _doExportTechPDF(){
   var pageEl=wrap.querySelector('#pdf-page2');
 
   var doCapture=function(){
-    html2canvas(pageEl,{
-      scale:SCALE, useCORS:true, allowTaint:true,
+    Promise.resolve().then(function(){return html2canvas(pageEl,{
+      scale:SCALE, useCORS:true, allowTaint:false,
       backgroundColor:'#ffffff', width:A4W, windowWidth:A4W,
       scrollX:0, scrollY:0, logging:false
-    }).then(function(canvas){
-      document.body.removeChild(wrap);
+    });}).then(function(canvas){
+      if(wrap.parentNode) wrap.parentNode.removeChild(wrap);
       var canvH_mm=(canvas.height/canvas.width)*pageW_mm;
       if(canvH_mm<=pageH_mm){
         pdf.addImage(canvas.toDataURL('image/jpeg',0.93),'JPEG',0,0,pageW_mm,canvH_mm);
@@ -12371,20 +12501,24 @@ function _doExportTechPDF(){
         }
       }
       var qno=(G('quote-no')||{value:''}).value.trim()||'';
-      var fname=qno ? 'TechReport_'+qno : 'TechReport_AirCalc';
-      pdf.save(fname+'.pdf');
-      toast(originalLang==='ar'?'📄 تم استخراج التقرير الفني':'📄 Technical report exported');
-      if(btn){ btn.disabled=false; btn.innerHTML='<span id="lbl-export4">'+(originalLang==='ar'?'تقرير فني':'Tech Report')+'</span>'; }
+      var fname=(qno ? 'TechReport_'+qno : 'TechReport_AirCalc')+'_'+reportLang;
+      var manualLinkReady = false;
+      try{ manualLinkReady = offerTechnicalPdfDownload(pdf,fname+'.pdf',btn,originalLang==='ar'); }
+      catch(linkError){ console.warn('TechPDF download link:',linkError); }
+      try{ pdf.save(fname+'.pdf'); }
+      catch(saveError){ if(!manualLinkReady) throw saveError; console.warn('TechPDF automatic download:',saveError); }
+      toast(originalLang==='ar'?'📄 تم إنشاء التقرير الفني':'📄 Technical report generated');
+      if(btn){ btn.disabled=false; btn.innerHTML='<span id="tech-export-lbl">'+(originalLang==='ar'?'تقرير فني PDF':'Technical Report PDF')+'</span>'; }
     }).catch(function(err){
-      document.body.removeChild(wrap);
+      if(wrap.parentNode) wrap.parentNode.removeChild(wrap);
       console.error('TechPDF error:',err);
       toast(originalLang==='ar'?'❌ فشل استخراج التقرير':'❌ Export failed');
-      if(btn){ btn.disabled=false; btn.innerHTML='<span id="lbl-export4">'+(originalLang==='ar'?'تقرير فني':'Tech Report')+'</span>'; }
+      if(btn){ btn.disabled=false; btn.innerHTML='<span id="tech-export-lbl">'+(originalLang==='ar'?'تقرير فني PDF':'Technical Report PDF')+'</span>'; }
     });
   };
 
   if(document.fonts&&document.fonts.ready){
-    document.fonts.ready.then(function(){
+    Promise.race([document.fonts.ready,new Promise(function(resolve){setTimeout(resolve,2500);})]).then(function(){
       waitForPdfImages(wrap, 2500).then(function(){
         setTimeout(doCapture, reportLang==='ar' ? 800 : 400);
       });

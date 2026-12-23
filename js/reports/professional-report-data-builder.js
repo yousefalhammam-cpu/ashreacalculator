@@ -168,8 +168,8 @@
     };
   }
 
-  function buildEquipmentSnapshot() {
-    var snap = readLocalStorageJson('aircalc_last_selected_equipment_snapshot');
+  function buildEquipmentSnapshot(snap) {
+    if (snap === undefined) snap = readLocalStorageJson('aircalc_last_selected_equipment_snapshot');
     if (!snap) return null;
     var option = snap.selectionOption || {};
     var record = snap.record || option.record || {};
@@ -178,6 +178,7 @@
     var hasCoolingCapacity = !!(option.totalCapacityBtuH || record.coolingCapacityBtuH);
     var isAirflowOnlyAhu = equipmentType.toLowerCase() === 'ahu' && !hasCoolingCapacity;
     return {
+      systemId: text(snap.systemId || ''),
       snapshotTime: text(snap.snapshotTime || snap.createdAt || ''),
       selectedAt: text(snap.selectedAt || snap.snapshotTime || snap.createdAt || ''),
       manufacturerName: text(record.manufacturerName || ''),
@@ -252,7 +253,8 @@
 
     var projectNo = text(options.projectNo || readElementValue('tech-no', '') || readElementValue('quote-no', ''), 'Q-001');
     var validation = buildValidationSummary();
-    var equipmentSnapshot = buildEquipmentSnapshot();
+    var equipmentSnapshots = typeof root.getActiveReportEquipmentSnapshots === 'function' ? (root.getActiveReportEquipmentSnapshots() || []).map(buildEquipmentSnapshot).filter(Boolean) : null;
+    var equipmentSnapshot = equipmentSnapshots ? (equipmentSnapshots[0] || null) : buildEquipmentSnapshot();
     var healthScore = root.AirCalcEngineeringAgent && typeof root.AirCalcEngineeringAgent.calculateHealthScore === 'function'
       ? number(root.AirCalcEngineeringAgent.calculateHealthScore(), 0)
       : Math.max(0, 100 - (validation.criticalCount * 25) - (validation.warningCount * 10));
@@ -291,6 +293,7 @@
       validation: validation,
       ductAndEsp: buildDuctAndEspSummary(),
       equipmentSnapshot: equipmentSnapshot,
+      equipmentSnapshots: equipmentSnapshots,
       engineeringNotes: validation.items.map(function (item) {
         return {
           status: text(item.status || item.priority || ''),

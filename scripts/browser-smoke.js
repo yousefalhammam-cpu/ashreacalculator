@@ -89,6 +89,56 @@ function closeBrowser(browser) {
   });
 }
 
+// Exercised in the fresh localhost browser profile, never on a real user project.
+const PDF_QA_EXPRESSION = String.raw`(async function(){
+  var pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  function check(ok,msg){if(!ok)throw Error(msg);}
+  var record=AppEquipmentDatabase.allRecords().find(r=>r.exactModelNumber==='HSU-30HQ13/R32(T3DB-B)');
+  check(record && Number(record.inputPowerKw)===2.66 && Number(record.coolingCapacityBtuH)===24000,'QA catalogue fixture missing');
+  // Keep the PDF test independent of the external QR image service.
+  getReportProjectLink=()=>({available:false,label:'QA local'});
+  quoteMode='room'; projectSystems=[]; bundleOn=false;
+  hist=[1,2].map(i=>({id:'pdf-room-'+i,en:'Office',ar:'مكتب',roomType:'Office',btu:20411,requiredBtu:20411,mkt:27000,cfm:680,tr:1.7,area:20.25,vol:56.7,ppl:2,peopleCount:2,roomCount:1}));
+  qlines=hist.map((r,i)=>({roomRecordId:r.id,unitType:'split',selectedBtu:22000,qty:1,systems:[normalizeQuoteSystem({id:'pdf-unit-'+i,unitType:'split',selectedBtu:24000,qty:1})],assignment:{mode:'independent'}}));
+  G('tech-project').value='Synthetic PDF QA';
+  G('tech-no').value='QA-PDF';
+  openDesktopView('tech');
+  async function exportAndCheck(language, catalogue){
+    G('report-language').value=language;
+    var prior=lang, doc=document.createElement('div');
+    try{lang=language;doc.innerHTML=buildPage2(invCommon());}finally{lang=prior;}
+    var summary=doc.querySelector('[data-report-cooling-summary]');
+    check(summary && summary.textContent.includes('48,000') && summary.textContent.includes('14.07 kW'),'PDF summary has wrong selected thermal capacity');
+    if(!catalogue){
+      var headers=[...doc.querySelectorAll('.room-tech-head')];
+      check(headers.length===2 && headers.every(n=>n.textContent.includes('24,000')&&!n.textContent.includes('22,000')),'Room header has stale selected capacity');
+    }else{
+      check(doc.textContent.includes('2.66 kW')&&doc.textContent.includes('5.32 kW'),'PDF catalogue electrical data incorrect');
+    }
+    var validation=AppEngineeringAgent.runEngineeringValidation();
+    check(validation.readiness.canReviewReport,'QA project blocked by engineering readiness: '+JSON.stringify({readiness:validation.readiness,actions:validation.actions}));
+    G('btn-techpdf-panel').click();
+    for(var i=0;i<600;i++){
+      var link=G('tech-report-download-link');
+      if(link && !G('btn-techpdf-panel').disabled){
+        var bytes=await (await fetch(link.href)).arrayBuffer();
+        var header=new TextDecoder().decode(bytes.slice(0,5));
+        check(header==='%PDF-'&&bytes.byteLength>5000,'Generated file is not a PDF');
+        check(link.download.endsWith('_'+language+'.pdf'),'PDF filename language mismatch');
+        return {language,bytes:bytes.byteLength,filename:link.download};
+      }
+      await pause(100);
+    }
+    throw Error('PDF export did not create a downloadable file: '+JSON.stringify({toast:G('toast')?.textContent,button:G('btn-techpdf-panel')?.textContent,disabled:G('btn-techpdf-panel')?.disabled,canvasReady:typeof html2canvas,pdfReady:typeof window.jspdf,downloadLink:!!G('tech-report-download-link'),fontStatus:document.fonts?.status}));
+  }
+  var ar=await exportAndCheck('ar',false);
+  AppEquipmentDatabase.selectForProject(record.id);
+  var snap=getProfessionalReportDataForReport({language:'en'}).equipmentSnapshot;
+  check(snap && snap.quantity===2 && snap.totalCapacityBtuH===48000 && snap.inputPowerKw===2.66,'Linked catalogue quantity or power mismatch');
+  var en=await exportAndCheck('en',true);
+  return JSON.stringify({ar,en});
+})()`;
+
 async function run() {
   if (typeof WebSocket === 'undefined') {
     throw new Error('Node WebSocket global is unavailable. Use Node 22 or newer.');
@@ -116,15 +166,16 @@ async function run() {
   const errors = [];
   const warnings = [];
   let status = 'failed';
+  let pdfChecks = null;
 
   try {
     const target = await waitForTarget();
-    await new Promise((resolve, reject) => {
+    pdfChecks = await new Promise((resolve, reject) => {
       const ws = new WebSocket(target.webSocketDebuggerUrl);
       const timeout = setTimeout(() => {
         ws.close();
         reject(new Error('Browser smoke test timed out.'));
-      }, 15000);
+      }, 180000);
 
       ws.onopen = () => {
         send(ws, 'Runtime.enable');
@@ -133,7 +184,8 @@ async function run() {
         send(ws, 'Page.reload', { ignoreCache: true });
         setTimeout(() => {
           send(ws, 'Runtime.evaluate', {
-            expression: 'document.body && document.body.innerText.slice(0, 300)',
+            expression: PDF_QA_EXPRESSION,
+            awaitPromise:true,
             returnByValue: true
           });
         }, 5000);
@@ -141,13 +193,22 @@ async function run() {
 
       ws.onmessage = (event) => {
         const msg = JSON.parse(event.data);
+        if (msg.method === 'Runtime.consoleAPICalled' && ['error','warning'].includes(msg.params.type)) {
+          const args = (msg.params.args || []).map(arg => arg.description || arg.value || arg.type);
+          console.error('Browser '+msg.params.type+':',args.join(' '));
+        }
         if (msg.method === 'Runtime.exceptionThrown') {
           errors.push(msg.params.exceptionDetails.text || 'Runtime exception');
         }
         if (msg.method === 'Log.entryAdded') {
           const entry = msg.params.entry || {};
-          if (entry.level === 'error' && isBlockingLogError(entry)) errors.push(entry.text || 'Log error');
+          if (entry.level === 'error' && isBlockingLogError(entry)) { errors.push(entry.text || 'Log error'); console.error('Browser resource error:',entry.text,entry.url); }
           if (entry.level === 'warning') warnings.push(entry.text || 'Log warning');
+        }
+        if(msg.result && msg.result.exceptionDetails){
+          clearTimeout(timeout); ws.close();
+          reject(new Error(msg.result.exceptionDetails.exception?.description || msg.result.exceptionDetails.text || 'PDF browser QA failed'));
+          return;
         }
         if (msg.result && msg.result.result && msg.result.result.type === 'string') {
           clearTimeout(timeout);
@@ -162,6 +223,7 @@ async function run() {
       };
     });
 
+    console.log('PDF browser smoke:',pdfChecks);
     if (errors.length) {
       console.error('Browser smoke test found errors:');
       errors.forEach((error) => console.error(`- ${error}`));
@@ -178,6 +240,7 @@ async function run() {
       generatedAt: new Date().toISOString(),
       url: APP_URL,
       status,
+      pdfChecks: pdfChecks ? JSON.parse(pdfChecks) : null,
       errors,
       warnings
     }, null, 2));
