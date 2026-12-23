@@ -157,7 +157,43 @@ const PDF_QA_EXPRESSION = String.raw`(async function(){
   updateProjectSystem(systemId,'qty',2);
   check(getQuotationDraftTotals(getProjectSystem(systemId).quotationDraft).subtotal===2246,'Restoring quantity changed quote subtotal');
   var en=await exportAndCheck('en',true);
-  return JSON.stringify({ar,en,quotationPreservation:true});
+  // Test the actual catalogue page without changing engineering or quote data.
+  var originalTotal=getQuotationDraftTotals(getProjectSystem(systemId).quotationDraft).subtotal;
+  openDesktopView('equipment');
+  AppEquipmentDatabase.setView('cards');
+  check(G('p-equipment').classList.contains('on'),'Catalogue page did not open');
+  check(G('equip-results-toolbar') && G('equip-view-switch').contains(G('equip-view-cards')),'Catalogue view switch is detached');
+  var category=G('equip-type-browser').querySelector('[data-type="split"]');
+  category.focus();category.click();
+  check(G('equip-filter-type').value==='split' && G('equip-type-browser').querySelector('[data-type="split"]').getAttribute('aria-pressed')==='true','Catalogue category filter failed');
+  check(document.activeElement.dataset.type==='split','Catalogue lost keyboard focus on category change');
+  var search=G('equip-search');
+  search.value='HSU-24HQ13/R32(T3DB-B)';search.dispatchEvent(new Event('input',{bubbles:true}));
+  check(G('equip-results').textContent.includes('HSU-24HQ13/R32(T3DB-B)'),'Exact model search failed');
+  check(G('equip-results').querySelectorAll('.equip-model-card').length===1,'Exact model filter did not narrow to one card');
+  G('equip-results').querySelector('.equip-action-details').click();
+  check(G('equip-detail-modal').classList.contains('on'),'Details modal failed');
+  AppEquipmentDatabase.closeDetails();
+  G('equip-view-table').click();
+  check(G('equip-results').querySelector('.equip-table') && G('equip-view-table').getAttribute('aria-pressed')==='true','Table switch failed');
+  G('equip-view-cards').click();
+  G('equip-clear-filters').click();
+  check(search.value==='' && G('equip-filter-type').value==='all','Clear filters failed');
+  G('equip-type-browser').querySelector('[data-type="split"]').click();
+  check(G('equip-results').querySelectorAll('.equip-model-card').length>1,'Expected multiple split cards');
+  var boxes=G('equip-results').querySelectorAll('.equip-compare-toggle input');
+  boxes[0].click();
+  boxes=G('equip-results').querySelectorAll('.equip-compare-toggle input');
+  boxes[1].click();
+  check(G('equip-compare').querySelector('table') && !G('equip-compare').parentNode.hidden,'Comparison failed');
+  // Reset comparison for preview; no project or equipment records changed.
+  boxes=G('equip-results').querySelectorAll('.equip-compare-toggle input:checked');
+  while(boxes.length){boxes[0].click();boxes=G('equip-results').querySelectorAll('.equip-compare-toggle input:checked');}
+  check(getQuotationDraftTotals(getProjectSystem(systemId).quotationDraft).subtotal===originalTotal,'Catalogue browsing altered quote');
+  var workspace=G('p-equipment').querySelector('.equipment-catalogue-workspace');
+  check(workspace && workspace.scrollWidth<=workspace.clientWidth+2,'Desktop catalogue overflow');
+  check(getComputedStyle(workspace).display==='grid','New catalogue workspace styles not loaded');
+  return JSON.stringify({ar,en,quotationPreservation:true,equipmentUi:{category:true,search:true,details:true,table:true,clear:true,comparison:true,desktopOverflow:false}});
 })()`;
 
 async function run() {
@@ -176,6 +212,7 @@ async function run() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'aircalc-browser-smoke-'));
   const browser = spawn(browserPath, [
     '--headless=new',
+    '--window-size=1440,1000',
     '--disable-gpu',
     '--no-first-run',
     '--no-default-browser-check',
@@ -188,11 +225,13 @@ async function run() {
   const warnings = [];
   let status = 'failed';
   let pdfChecks = null;
+  let previews = {};
 
   try {
     const target = await waitForTarget();
     pdfChecks = await new Promise((resolve, reject) => {
       const ws = new WebSocket(target.webSocketDebuggerUrl);
+      let resultValue=null, desktopId=0, mobileSetId=0, mobileCheckId=0, mobileShotId=0;
       const timeout = setTimeout(() => {
         ws.close();
         reject(new Error('Browser smoke test timed out.'));
@@ -231,10 +270,29 @@ async function run() {
           reject(new Error(msg.result.exceptionDetails.exception?.description || msg.result.exceptionDetails.text || 'PDF browser QA failed'));
           return;
         }
-        if (msg.result && msg.result.result && msg.result.result.type === 'string') {
-          clearTimeout(timeout);
-          ws.close();
-          resolve(msg.result.result.value);
+        if (msg.result && msg.result.result && msg.result.result.type === 'string' && !resultValue) {
+          resultValue=msg.result.result.value;
+          desktopId=send(ws,'Page.captureScreenshot',{format:'png',fromSurface:true});
+          return;
+        }
+        if(desktopId && msg.id===desktopId && msg.result && msg.result.data){
+          previews.desktop=msg.result.data;
+          mobileSetId=send(ws,'Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+          return;
+        }
+        if(mobileSetId && msg.id===mobileSetId){
+          setTimeout(()=>{mobileCheckId=send(ws,'Runtime.evaluate',{expression:"(function(){var p=document.getElementById('p-equipment').querySelector('.equipment-catalogue-workspace');return JSON.stringify({width:p.clientWidth,scroll:p.scrollWidth,viewport:innerWidth,columns:getComputedStyle(p).gridTemplateColumns});})()",returnByValue:true});},700);
+          return;
+        }
+        if(mobileCheckId && msg.id===mobileCheckId && msg.result && msg.result.result){
+          const mobile=JSON.parse(msg.result.result.value);
+          if(mobile.scroll>mobile.width+2 || mobile.width>mobile.viewport+2){clearTimeout(timeout);ws.close();reject(new Error('Mobile catalogue overflow: '+JSON.stringify(mobile)));return;}
+          const result=JSON.parse(resultValue);result.equipmentUi.mobile=mobile;resultValue=JSON.stringify(result);
+          mobileShotId=send(ws,'Page.captureScreenshot',{format:'png',fromSurface:true});
+          return;
+        }
+        if(mobileShotId && msg.id===mobileShotId && msg.result && msg.result.data){
+          previews.mobile=msg.result.data;clearTimeout(timeout);ws.close();resolve(resultValue);
         }
       };
 
@@ -262,6 +320,7 @@ async function run() {
       url: APP_URL,
       status,
       pdfChecks: pdfChecks ? JSON.parse(pdfChecks) : null,
+      equipmentPreviews: previews,
       errors,
       warnings
     }, null, 2));
