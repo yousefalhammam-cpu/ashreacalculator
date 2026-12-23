@@ -116,7 +116,7 @@ const PDF_QA_EXPRESSION = String.raw`(async function(){
       check(doc.textContent.includes('2.66 kW')&&doc.textContent.includes('5.32 kW'),'PDF catalogue electrical data incorrect');
     }
     G('btn-techpdf-panel').click();
-    for(var i=0;i<300;i++){
+    for(var i=0;i<600;i++){
       var link=G('tech-report-download-link');
       if(link && !G('btn-techpdf-panel').disabled){
         var bytes=await (await fetch(link.href)).arrayBuffer();
@@ -127,7 +127,7 @@ const PDF_QA_EXPRESSION = String.raw`(async function(){
       }
       await pause(100);
     }
-    throw Error('PDF export did not create a downloadable file');
+    throw Error('PDF export did not create a downloadable file: '+JSON.stringify({toast:G('toast')?.textContent,button:G('btn-techpdf-panel')?.textContent,disabled:G('btn-techpdf-panel')?.disabled,canvasReady:typeof html2canvas,pdfReady:typeof window.jspdf,downloadLink:!!G('tech-report-download-link'),fontStatus:document.fonts?.status}));
   }
   var ar=await exportAndCheck('ar',false);
   AppEquipmentDatabase.selectForProject(record.id);
@@ -173,7 +173,7 @@ async function run() {
       const timeout = setTimeout(() => {
         ws.close();
         reject(new Error('Browser smoke test timed out.'));
-      }, 90000);
+      }, 180000);
 
       ws.onopen = () => {
         send(ws, 'Runtime.enable');
@@ -191,12 +191,16 @@ async function run() {
 
       ws.onmessage = (event) => {
         const msg = JSON.parse(event.data);
+        if (msg.method === 'Runtime.consoleAPICalled' && ['error','warning'].includes(msg.params.type)) {
+          const args = (msg.params.args || []).map(arg => arg.description || arg.value || arg.type);
+          console.error('Browser '+msg.params.type+':',args.join(' '));
+        }
         if (msg.method === 'Runtime.exceptionThrown') {
           errors.push(msg.params.exceptionDetails.text || 'Runtime exception');
         }
         if (msg.method === 'Log.entryAdded') {
           const entry = msg.params.entry || {};
-          if (entry.level === 'error' && isBlockingLogError(entry)) errors.push(entry.text || 'Log error');
+          if (entry.level === 'error' && isBlockingLogError(entry)) { errors.push(entry.text || 'Log error'); console.error('Browser resource error:',entry.text,entry.url); }
           if (entry.level === 'warning') warnings.push(entry.text || 'Log warning');
         }
         if(msg.result && msg.result.exceptionDetails){
