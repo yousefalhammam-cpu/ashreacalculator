@@ -1413,6 +1413,7 @@
       if (window.toast) window.toast(t('لا يمكن اختيار Sample Data للمشروع', 'Sample data cannot be selected for a project'));
       return;
     }
+    if (typeof window.bindCatalogueEquipmentToActiveProject === 'function' && window.bindCatalogueEquipmentToActiveProject(record, selectionOption)) return;
     try {
       var catalogueRef = window.AirCalcEquipmentCatalogue && typeof window.AirCalcEquipmentCatalogue.snapshotVersionRef === 'function'
         ? window.AirCalcEquipmentCatalogue.snapshotVersionRef(record)
