@@ -10,13 +10,14 @@
   <meta name="theme-color" content="#002233">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
   <script src="./js/pwa-ui.js?v=20261129pwa" defer></script>
-  <link rel="stylesheet" href="./landing.css?v=20261129-layout2">
+  <link rel="stylesheet" href="./landing.css?v=20261225-motion">
   <link rel="stylesheet" href="./theme-palette.css?v=20261129a">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FZ87Q1V31"></script>
   <script src="./data.bootstrap.js?v=20261129-layout2" defer></script>
   <script src="./js/core/engineering-calculation-engine.js?v=20261129-layout2" defer></script>
   <script src="./js/landing-estimator.js?v=20261129-layout2" defer></script>
-  <script src="./landing.js?v=20261129-layout2" defer></script>
+  <script src="./landing.js?v=20261225-motion" defer></script>
+  <script src="./js/landing-workflow-demo.js?v=20261225-motion" defer></script>
 </head>
 <body class="public-page">
   <header class="site-header">
@@ -95,6 +96,36 @@
     </section>
     <section class="workflow content-width" id="workflow"><div class="section-heading"><div><span class="section-index">03 / WORKFLOW</span><h2 data-i18n="workflowTitle">من أبعاد الغرفة إلى قرار أوضح</h2></div><a href="./app/index.html" class="text-link" data-i18n="tryNow">جرّب الآن</a></div>
       <ol class="steps"><li><span>01</span><h3 data-i18n="stepOne">صمّم المشروع</h3><p data-i18n="stepOneText">أضف الغرف والأبعاد والأشخاص والأحمال الإضافية.</p></li><li><span>02</span><h3 data-i18n="stepTwo">راجع واختَر</h3><p data-i18n="stepTwoText">راجع الحمل والسعة وتدفق الهواء والتنبيهات قبل اعتماد الاختيار.</p></li><li><span>03</span><h3 data-i18n="stepThree">جهّز عرض السعر</h3><p data-i18n="stepThreeText">اختر المعدة المناسبة وأدخل الأسعار، ثم راجع الإجماليات والضريبة.</p></li></ol>
+      <div class="flow-demo" id="workflow-demo" aria-labelledby="flow-demo-title">
+        <div class="flow-demo-head">
+          <div><span class="flow-demo-kicker" data-i18n="flowDemoKicker">مثال تفاعلي · مكتب</span><h3 id="flow-demo-title" data-i18n="flowDemoTitle">غيّر المساحة، وشاهد أثرها في اختيار الوحدة</h3><p data-i18n="flowDemoIntro">ارتفاع السقف 2.8 م، شخصان، وأجهزة بقدرة 100 واط. غيّر مساحة المكتب فقط.</p></div>
+          <div class="flow-demo-control"><span data-i18n="flowAreaLabel">مساحة المكتب</span><div class="flow-segment" role="group" aria-labelledby="flow-demo-title">
+            <button type="button" data-flow-area="20" aria-pressed="true" disabled><bdi>20 m²</bdi></button>
+            <button type="button" data-flow-area="25" aria-pressed="false" disabled><bdi>25 m²</bdi></button>
+          </div></div>
+        </div>
+        <div class="flow-demo-grid">
+          <article class="flow-card flow-card-load">
+            <div class="flow-card-heading"><span class="flow-card-index">01</span><span data-i18n="flowLoad">حمل التبريد المبدئي</span></div>
+            <div class="flow-value"><strong id="flow-load">—</strong><span>BTU/h</span></div>
+            <div class="flow-meter" aria-hidden="true"><span id="flow-meter-fill"></span></div>
+            <p class="flow-detail"><span data-i18n="flowAir">تدفق الهواء التقديري</span><bdi><strong id="flow-cfm">—</strong> CFM</bdi></p>
+          </article>
+          <article class="flow-card flow-card-unit">
+            <div class="flow-card-heading"><span class="flow-card-index">02</span><span data-i18n="flowSelection">السعة الاسمية المقترحة</span></div>
+            <div class="flow-value"><strong id="flow-capacity">—</strong><span>BTU/h</span></div>
+            <div class="flow-unit"><img src="./assets/equipment-types/split.png" width="80" height="52" loading="lazy" alt=""><div><strong data-i18n="flowSplit">سبليت جداري</strong><p data-i18n="flowNominal">سعة مبدئية، وليست موديلًا معتمدًا</p></div></div>
+          </article>
+          <article class="flow-card flow-card-quote">
+            <div class="flow-card-heading"><span class="flow-card-index">03</span><span data-i18n="flowQuote">قبل عرض السعر</span></div>
+            <div class="flow-quote-row"><span data-i18n="flowQuoteUnit">مراجعة السعة</span><bdi id="flow-quote-unit">—</bdi></div>
+            <p class="flow-quote-note" data-i18n="flowQuoteNote">راجع اختيار المعدة والأسعار داخل المشروع. لا ينشئ هذا المثال عرض سعر فعليًا.</p>
+          </article>
+        </div>
+        <p class="flow-demo-note" data-i18n="flowDemoNote">مثال مستقل يستخدم محرك التقدير العام. النتائج اسمية ومبدئية، وليست حسابًا تفصيليًا أو موافقة هندسية.</p>
+        <p id="flow-demo-announcement" class="flow-visually-hidden" aria-live="polite" aria-atomic="true"></p>
+        <noscript><p data-i18n="flowNoScript">تحتاج التجربة إلى JavaScript.</p></noscript>
+      </div>
       <div class="product-gallery">
         <figure class="product-view"><h3 data-i18n="summaryPreview">ملخص المشروع</h3><a href="./assets/screenshots/quotation-current-20261129.jpg" target="_blank" rel="noopener" id="summary-preview-link" aria-label="تكبير صورة ملخص المشروع"><img src="./assets/screenshots/quotation-current-20261129.jpg" width="1266" height="720" alt="واجهة عرض السعر داخل AirCalc Pro" loading="lazy" id="product-image"></a><figcaption data-i18n="preview">واجهة عرض السعر الحالية وملخص المشروع. الأسعار وبيانات المعدات تعتمد على مدخلات مشروعك.</figcaption></figure>
         <figure class="product-view"><h3 data-i18n="pricingPreview">بنود عرض السعر</h3><a href="./assets/screenshots/quotation-pricing-20261129.jpg" target="_blank" rel="noopener" id="pricing-preview-link" aria-label="تكبير صورة بنود عرض السعر"><img src="./assets/screenshots/quotation-pricing-20261129.jpg" width="1920" height="1440" alt="حقول أسعار المعدات والتركيب والإكسسوارات في عرض السعر" loading="lazy" id="pricing-image"></a><figcaption data-i18n="pricingCaption">واجهة إدخال أسعار المعدات والتركيب والإكسسوارات. القيم المعروضة تجريبية وليست أسعار سوق.</figcaption></figure>
