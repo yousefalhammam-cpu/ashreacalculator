@@ -3,7 +3,7 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v43-equipment-workspace';
+const CACHE_NAME = 'aircalcpro-v44-motion-demo';
 
 const PRECACHE_ASSETS = [
   './assets/screenshots/traditional-workflow.jpg',
@@ -30,6 +30,7 @@ const PRECACHE_ASSETS = [
   './landing.css',
   './landing.js',
   './js/landing-estimator.js',
+  './js/landing-workflow-demo.js',
   './pricing.html',
   './pricing.css',
   './pricing.js',

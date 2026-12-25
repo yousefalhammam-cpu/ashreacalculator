@@ -196,6 +196,77 @@ const PDF_QA_EXPRESSION = String.raw`(async function(){
   return JSON.stringify({ar,en,quotationPreservation:true,equipmentUi:{category:true,search:true,details:true,table:true,clear:true,comparison:true,desktopOverflow:false}});
 })()`;
 
+// Responsive landing preview uses a synthetic example, not a saved customer project.
+async function verifyLandingMotion(target) {
+  const ws=new WebSocket(target.webSocketDebuggerUrl);
+  let id=0;
+  const pending=new Map(),exceptions=[];
+  await new Promise((resolve,reject)=>{ ws.onopen=resolve;ws.onerror=reject; });
+  ws.onmessage=(event)=>{
+    const m=JSON.parse(event.data);
+    if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text||'Runtime exception');
+    if(m.id&&pending.has(m.id)){
+      const {resolve,reject,timer}=pending.get(m.id);pending.delete(m.id);clearTimeout(timer);
+      if(m.error)reject(Error(m.error.message));else resolve(m.result);
+    }
+  };
+  function cmd(method,params={}) {return new Promise((resolve,reject)=>{const n=++id;const timer=setTimeout(()=>{pending.delete(n);reject(Error(method+' timed out'));},15000);pending.set(n,{resolve,reject,timer});ws.send(JSON.stringify({id:n,method,params}));});}
+  async function evaluate(expression) {
+    const r=await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+    if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);
+    return r.result.value;
+  }
+  const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  try{
+    await cmd('Runtime.enable');await cmd('Page.enable');
+    await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+    await cmd('Page.navigate',{url:'http://'+HOST+':'+APP_PORT+'/index.html?lang=ar#workflow'});
+    let ready=false;
+    for(let attempt=0;attempt<40;attempt++){
+      try{ready=await evaluate("document.querySelector('#flow-load')?.textContent==='17,271'");}catch(_){}
+      if(ready)break;await pause(250);
+    }
+    if(!ready)throw Error('Landing motion demo did not initialize');
+    const desktop=await evaluate(String.raw`(async()=>{
+      const p=document.getElementById('workflow-demo'),btns=[...p.querySelectorAll('[data-flow-area]')];
+      const value=id=>document.getElementById(id).textContent;
+      if(btns.some(b=>b.disabled))throw Error('Demo controls disabled');
+      if(value('flow-load')!=='17,271'||value('flow-capacity')!=='18,000')throw Error('Wrong base values');
+      const before=document.getElementById('quick-load').textContent;
+      btns[1].click();btns[0].click();btns[1].click();
+      if(value('flow-load')!=='21,275'||value('flow-capacity')!=='24,000'||value('flow-quote-unit')!=='1 × 24,000 BTU/h'||value('flow-cfm')!=='709')throw Error('Incorrect updated values');
+      if(btns[1].getAttribute('aria-pressed')!=='true'||btns[0].getAttribute('aria-pressed')!=='false')throw Error('Incorrect pressed states');
+      if(document.getElementById('quick-load').textContent!==before)throw Error('Demo changed independent quick calculator');
+      btns[0].focus();if(document.activeElement!==btns[0])throw Error('Control is not keyboard focusable');
+      document.getElementById('langToggle').click();
+      if(document.documentElement.lang!=='en'||!document.getElementById('flow-demo-title').textContent.includes('Change the floor area'))throw Error('English translation missing');
+      document.getElementById('langToggle').click();
+      if(document.documentElement.dir!=='rtl')throw Error('Arabic RTL not restored');
+      btns[0].blur();p.scrollIntoView({block:'center',behavior:'instant'});
+      return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,panelWidth:p.clientWidth,panelScroll:p.scrollWidth};
+    })()`);
+    if(desktop.documentWidth>desktop.viewport+2||desktop.panelScroll>desktop.panelWidth+2)throw Error('Landing desktop overflow '+JSON.stringify(desktop));
+    await pause(550);
+    const desktopImage=(await cmd('Page.captureScreenshot',{format:'png',fromSurface:true})).data;
+    await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+    await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    await pause(300);
+    const mobile=await evaluate(String.raw`(()=>{
+      const p=document.getElementById('workflow-demo'),btns=[...p.querySelectorAll('[data-flow-area]')];
+      btns[0].click();btns[1].click();p.scrollIntoView({block:'start',behavior:'instant'});
+      if(document.getElementById('flow-load').textContent!=='21,275')throw Error('Mobile value wrong');
+      if(getComputedStyle(document.getElementById('flow-meter-fill')).transitionDuration!=='0s')throw Error('Reduced motion transition not disabled');
+      if(p.getAnimations({subtree:true}).length)throw Error('Reduced motion animation active');
+      return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,panelWidth:p.clientWidth,panelScroll:p.scrollWidth,reducedMotion:true};
+    })()`);
+    if(mobile.documentWidth>mobile.viewport+2||mobile.panelScroll>mobile.panelWidth+2)throw Error('Landing mobile overflow '+JSON.stringify(mobile));
+    await pause(200);
+    const mobileImage=(await cmd('Page.captureScreenshot',{format:'png',fromSurface:true})).data;
+    if(exceptions.length)throw Error('Landing motion runtime error: '+exceptions.join('; '));
+    return {checks:{desktop,mobile,bilingual:true,rapidInput:true,quickCalculatorUnchanged:true},desktop:desktopImage,mobile:mobileImage};
+  }finally{ws.close();}
+}
+
 async function run() {
   if (typeof WebSocket === 'undefined') {
     throw new Error('Node WebSocket global is unavailable. Use Node 22 or newer.');
@@ -226,6 +297,7 @@ async function run() {
   let status = 'failed';
   let pdfChecks = null;
   let previews = {};
+  let landingMotion = null;
 
   try {
     const target = await waitForTarget();
@@ -302,6 +374,8 @@ async function run() {
       };
     });
 
+    landingMotion=await verifyLandingMotion(target);
+    console.log('Landing motion smoke:',JSON.stringify(landingMotion.checks));
     console.log('PDF browser smoke:',pdfChecks);
     if (errors.length) {
       console.error('Browser smoke test found errors:');
@@ -321,6 +395,7 @@ async function run() {
       status,
       pdfChecks: pdfChecks ? JSON.parse(pdfChecks) : null,
       equipmentPreviews: previews,
+      landingMotion: landingMotion,
       errors,
       warnings
     }, null, 2));

@@ -68,3 +68,17 @@ body:not(.light-theme):not(.public-page) .desktop-shell :is(.copilot-note,.copil
 .public-page :is(td:last-child,tbody th:last-child){background:#c0d6ea55;color:#002233}
 .public-page .engineering-note{background:#f6f2e8;border-color:#c5c0c9}
 @media print{body:not(.public-page){color-scheme:light;background:#fff;color:#002233}}
+
+/* D3 Motion-inspired local contact feedback; navigation and calculations stay unchanged. */
+.desktop-shell :is(.desktop-nav-item,.desktop-topbar-btn,.btn-primary,.btn-main,.proj-mgr-save-btn,#workflow-calc-btn),
+.app-mobile-nav button {
+  transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease,transform 120ms cubic-bezier(.22,.8,.2,1);
+}
+.desktop-shell :is(.desktop-nav-item,.desktop-topbar-btn,.btn-primary,.btn-main,.proj-mgr-save-btn,#workflow-calc-btn):not(:disabled):active,
+.app-mobile-nav button:not(:disabled):active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){
+  .desktop-shell :is(.desktop-nav-item,.desktop-topbar-btn,.btn-primary,.btn-main,.proj-mgr-save-btn,#workflow-calc-btn),
+  .app-mobile-nav button{transition:none!important}
+  .desktop-shell :is(.desktop-nav-item,.desktop-topbar-btn,.btn-primary,.btn-main,.proj-mgr-save-btn,#workflow-calc-btn):active,
+  .app-mobile-nav button:active{transform:none}
+}

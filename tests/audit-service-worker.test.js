@@ -28,8 +28,8 @@ async function dispatch(url,destination){
   assert.equal(await(await dispatch('https://aircalcpro.com/landing.css?v=20261129-layout2','style')).text(),'current-layout');
   assert(networkOptions.every(options=>options && options.cache==='no-cache'),'network-first requests must revalidate the HTTP cache');
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  assert(html.includes('./landing.css?v=20261129-layout2'));
-  assert(html.includes('./landing.js?v=20261129-layout2'));
+  assert(html.includes('./landing.css?v=20261225-motion'));
+  assert(html.includes('./landing.js?v=20261225-motion'));
   offline=true;
   assert.equal(await(await dispatch('https://aircalcpro.com/landing.css?v=20261129-layout2','style')).text(),'current-layout');
   entries.set('https://aircalcpro.com/app/index.html',new Response('application'));
