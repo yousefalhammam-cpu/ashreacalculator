@@ -229,6 +229,7 @@ async function verifyLandingMotion(target) {
     if(!ready)throw Error('Landing motion demo did not initialize');
     const desktop=await evaluate(String.raw`(async()=>{
       const p=document.getElementById('workflow-demo'),btns=[...p.querySelectorAll('[data-flow-area]')];
+      const details=document.getElementById('flow-details');if(details.open||document.getElementById('comparison').open||document.getElementById('pricing-details').open)throw Error('Details should start collapsed');details.open=true;
       const value=id=>document.getElementById(id).textContent;
       if(btns.some(b=>b.disabled))throw Error('Demo controls disabled');
       if(value('flow-load')!=='17,271'||value('flow-capacity')!=='18,000')throw Error('Wrong base values');
