@@ -13,7 +13,7 @@ assert(html.indexOf('id="workflow"')<html.indexOf('id="comparison"'));
 for(const id of ['flow-details','comparison','pricing-details']) assert(new RegExp('<details[^>]+id="'+id+'"').test(html));
 assert.equal((html.match(/<details class="more-panel"/g)||[]).length,3);
 assert.equal((html.match(/data-i18n="step(?:One|Two|Three|Four)"/g)||[]).length,4);
-for(const asset of ['quotation-current-20261129.jpg','quotation-pricing-20261129.jpg']){
+for(const asset of ['quotation-brand-20261226.jpg','quotation-pricing-brand-20261226.jpg']){
   assert(html.includes(asset));
   assert(fs.statSync(path.join(root,'assets/screenshots',asset)).size>10000);
 }
