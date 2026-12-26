@@ -5,63 +5,94 @@
   track('js', new Date());
   track('config', 'G-3FZ87Q1V31');
   var translations = {
-    visualTitle:'From separate files to one connected project',
-    visualTry:'Try the calculator yourself ↓',
-    traditionalKicker:'Traditional workflow',
-    traditionalTitle:'Excel sheets, calculations and separate files',
-    traditionalPointOne:'Enter room data, build template formulas and review them.',
-    traditionalPointTwo:'Compare equipment in catalogues, then transfer the results.',
-    traditionalPointThree:'Prepare reports and quotations and maintain links across files.',
-    traditionalCaption:'Illustrative example data, not an approved Excel template.',
-    platformKicker:'With AirCalc Pro',
-    platformTitle:'Calculations, review and quotations in one workflow',
-    platformPointOne:'Add rooms and dimensions; see required load and selected capacity.',
-    platformPointTwo:'Review airflow, ducts and alerts within the project.',
-    platformPointThree:'Select equipment, price line items, then prepare reports and quotations.',
-    platformCaption:'Actual platform screenshot. Final design approval remains with a qualified engineer.',
-    navCompare:'Compare', navWorkflow:'Project workflow', navPlans:'Access and plans', tryNow:'Try now',
-    eyebrow:'HVAC calculations, from the first estimate to a quotation',
-    intro:'Bring your HVAC study into one workflow instead of switching between calculators, Excel sheets and quotation files.',
-    access:'Tools are free. One guest project; multiple projects with a free account.',
-    tryTitle:'Quick estimate of AC type and unit capacity', quickEstimate:'Preliminary estimate only',
-    tryIntro:'Enter your space details and installation preference for an estimate of cooling demand, unit type and suggested capacity.',
-    quickScope:'A quick calculator, not a detailed design study or a final equipment selection.',
-    nextTitle:'For detailed design and a project quotation',
-    nextDescription:'Open AirCalc Pro to add project rooms, review loads and ducts, compare equipment, and prepare technical reports and quotations.',
-    room:'Space use', residential:'Residential', office:'Office', retail:'Retail', installation:'Preferred installation',
-    wall:'Wall mounted', ceiling:'Ceiling cassette', concealed:'Ducted concealed',
-    area:'Floor area (m²)', height:'Ceiling height (m)', people:'Number of people', watts:'Additional equipment loads (W)',
-    recalculate:'Calculate estimate', auto:'Results update when valid inputs change.', required:'Estimated required cooling load',
-    suggestion:'Suggestion based on installation preference', detailed:'Try the platform now',
-    notTransferred:'This is a standalone trial. Enter your project data in the platform to complete the study.',
+    flowSummary:'Try an office area example',
+    stepFourText:'Technical report, quotation and save.',
+    stepFour:'Export and price',
+    heroQuick:'Try the calculator',
+    heroTitle:'Size your HVAC. Prepare your quote.',
+    navCalculator:'Quick calculator',
+    navWorkflow:'How it works',
+    navPlans:'Access and plans',
+    tryNow:'Try now',
+    eyebrow:'HVAC engineering platform',
+    intro:'Cooling loads, ducts, equipment selection, engineering review and reports in one project.',
+    access:'One free guest project. Save multiple projects with a free account.',
+    tryTitle:'Quick HVAC calculator',
+    quickEstimate:'Preliminary estimate',
+    tryIntro:'Enter the room details for an estimated load and capacity.',
+    quickScope:'For preliminary estimation, not detailed or healthcare design.',
+    room:'Space use',
+    residential:'Residential',
+    office:'Office',
+    retail:'Retail',
+    installation:'Preferred installation',
+    wall:'Wall mounted',
+    ceiling:'Ceiling cassette',
+    concealed:'Ducted concealed',
+    area:'Floor area (m²)',
+    height:'Ceiling height (m)',
+    people:'Number of people',
+    watts:'Additional equipment loads (W)',
+    recalculate:'Calculate estimate',
+    auto:'Results update when valid inputs change.',
+    required:'Estimated required cooling load',
+    suggestion:'Suggestion based on installation preference',
+    detailed:'Open full project',
+    notTransferred:'Standalone trial. Enter your project details in the platform to complete the study.',
     basisTitle:'Estimate basis and limitations',
     limits:'For preliminary estimation only, not a detailed load calculation or an approved model selection. Climate, insulation, glazing, orientation, ventilation and equipment conditions can change the result. Do not use this trial for healthcare design.',
-    compareTitle:'Same project. A more connected workflow.',
+    compareTitle:'Compare workflows with Excel',
     compareIntro:'Excel is powerful when formulas and files are maintained. The difference here is connecting calculations, equipment, reports and quotations in the same project.',
-    task:'Project task', manual:'Manual workflow', excel:'Excel sheets', data:'Room data',
-    manualData:'Record dimensions and assumptions across notes or separate files', excelData:'Build and maintain your own template', appData:'Room inputs and results in one project',
-    changes:'A dimension or load changes', manualChanges:'Recalculate and check copied values', excelChanges:'Updates depend on template formulas and links', appChanges:'Recalculate results linked to the inputs',
-    equipment:'Equipment comparison', manualEquipment:'Consult catalogues and record alternatives', excelEquipment:'Needs an equipment dataset and ongoing maintenance', appEquipment:'A catalogue with sources and explicitly missing fields',
-    quote:'Reports and quotations', manualQuote:'Transfer results into a separate document', excelQuote:'Format and connect reporting templates', appQuote:'Project results feed the report and pricing items',
-    review:'Engineering review', manualReview:'Engineer-maintained checklist', excelReview:'Alerts depend on rules added to the template', appReview:'Data-based alerts; final approval stays with the engineer',
+    task:'Project task',
+    manual:'Manual workflow',
+    excel:'Excel sheets',
+    data:'Room data',
+    manualData:'Record dimensions and assumptions across notes or separate files',
+    excelData:'Build and maintain your own template',
+    appData:'Room inputs and results in one project',
+    changes:'A dimension or load changes',
+    manualChanges:'Recalculate and check copied values',
+    excelChanges:'Updates depend on template formulas and links',
+    appChanges:'Recalculate results linked to the inputs',
+    equipment:'Equipment comparison',
+    manualEquipment:'Consult catalogues and record alternatives',
+    excelEquipment:'Needs an equipment dataset and ongoing maintenance',
+    appEquipment:'A catalogue with sources and explicitly missing fields',
+    quote:'Reports and quotations',
+    manualQuote:'Transfer results into a separate document',
+    excelQuote:'Format and connect reporting templates',
+    appQuote:'Project results feed the report and pricing items',
+    review:'Engineering review',
+    manualReview:'Engineer-maintained checklist',
+    excelReview:'Alerts depend on rules added to the template',
+    appReview:'Data-based alerts; final approval stays with the engineer',
     fair:'A workflow comparison, not a guaranteed time saving or a claim of better formula accuracy than a reviewed Excel template.',
-    workflowTitle:'From room dimensions to a clearer decision', stepOne:'Design the project', stepOneText:'Add rooms, dimensions, occupants and equipment loads.',
-    stepTwo:'Review and select', stepTwoText:'Review load, capacity, airflow and alerts before approving a selection.',
-    stepThree:'Prepare the quotation', stepThreeText:'Select equipment, enter prices, then review totals and tax.',
-    flowDemoKicker:'Interactive example · Office',flowDemoTitle:'Change the floor area and see how unit sizing responds',
+    workflowTitle:'Four steps to complete your project',
+    stepOne:'Add rooms',
+    stepOneText:'Dimensions, use and loads.',
+    stepTwo:'Calculate and review',
+    stepTwoText:'Cooling load, airflow and ducts.',
+    stepThree:'Select equipment',
+    stepThreeText:'Compare capacities, specifications and alerts.',
+    flowDemoKicker:'Interactive example · Office',
+    flowDemoTitle:'Change the floor area and see how unit sizing responds',
     flowDemoIntro:'2.8 m ceiling, two occupants, and 100 W of equipment. Change only the office floor area.',
-    flowAreaLabel:'Office floor area',flowLoad:'Preliminary cooling load',flowAir:'Estimated supply airflow',
-    flowSelection:'Suggested nominal capacity',flowSplit:'Wall-mounted split',flowNominal:'Preliminary capacity, not an approved model',
-    flowQuote:'Before the quotation',flowQuoteUnit:'Review selected capacity',
+    flowAreaLabel:'Office floor area',
+    flowLoad:'Preliminary cooling load',
+    flowAir:'Estimated supply airflow',
+    flowSelection:'Suggested nominal capacity',
+    flowSplit:'Wall-mounted split',
+    flowNominal:'Preliminary capacity, not an approved model',
+    flowQuote:'Before the quotation',
+    flowQuoteUnit:'Review selected capacity',
     flowQuoteNote:'Review equipment selection and prices inside your project. This example does not create an actual quotation.',
     flowDemoNote:'Standalone example using the general estimation engine. Nominal, preliminary results; not a detailed calculation or engineering approval.',
     flowNoScript:'This example requires JavaScript.',
-    preview:'The current quotation interface and project summary. Prices and equipment data depend on your project inputs.',
-    summaryPreview:'Project summary', pricingPreview:'Quotation line items',
-    pricingCaption:'Equipment, installation and accessories pricing inputs. Displayed values are examples, not market prices.',
-    closing:'Start with an estimate. Complete your project in one place.',
-    closingText:'Calculations, reports and exports are free. A free account enables multiple saved projects.',
-    footer:'Supports study and pricing; does not replace qualified engineering approval.', contact:'Contact us'
+    preview:'Actual platform interface · Sample project',
+    pricingPreview:'Preview quotation line items',
+    pricingCaption:'Illustrative values, not market prices.',
+    footer:'Supports study and pricing; does not replace qualified engineering approval.',
+    contact:'Contact us'
   };
   var nodes = Array.from(document.querySelectorAll('[data-i18n]'));
   var arabic = {};
@@ -74,7 +105,9 @@
   function text(ar,en) { return language === 'ar' ? ar : en; }
   function write(id,value) { document.getElementById(id).textContent = value; }
   function format(value,decimals) { return value.toLocaleString('en-US',{maximumFractionDigits:decimals || 0}); }
-  function update() {
+  var quickMotion = null;
+  function update(event) {
+    var previousLoad=document.getElementById('quick-load').textContent;
     var input = {};
     Object.keys(ids).forEach(function (key) {
       var field = document.getElementById(ids[key]);
@@ -86,6 +119,7 @@
     var error = document.getElementById('quick-error');
     error.hidden = result.ok;
     if (!result.ok) {
+      if(quickMotion){quickMotion.cancel();quickMotion=null;}
       outputIds.forEach(function(id){write(id,'—');});
       write('quick-basis','');write('quick-type-note','');
       document.getElementById('quick-image').hidden = true;
@@ -97,7 +131,13 @@
     }
     write('quick-load',format(result.calculation.totalBtuh));write('quick-tr',format(result.calculation.tr,2));write('quick-cfm',format(result.calculation.supplyCfm));
     write('quick-type',names[result.type][language === 'ar' ? 0 : 1]);
-    write('quick-size',result.quantity+' × '+format(result.unitBtuh)+' BTU/h '+text('لكل وحدة','per unit'));
+    var size=result.quantity+' × '+format(result.unitBtuh)+' BTU/h';
+    write('quick-size',language==='ar'?'\u2066'+size+'\u2069 لكل وحدة':size+' per unit');
+    var loadElement=document.getElementById('quick-load');
+    if(quickMotion){quickMotion.cancel();quickMotion=null;}
+    if(event && previousLoad !== loadElement.textContent && typeof loadElement.animate==='function' && typeof window.matchMedia==='function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      quickMotion=loadElement.animate([{opacity:.72,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'cubic-bezier(.22,.8,.2,1)'});
+    }
     var img = document.getElementById('quick-image');
     img.hidden = false;img.src='./assets/equipment-types/'+result.type+'.png';img.alt=names[result.type][language === 'ar' ? 0 : 1];
     write('quick-type-note',text('سعة اسمية مقترحة وليست موديلًا من الكتالوج. راجع توزيع الوحدات ومساحة التركيب'+(result.type==='ducted'?' وتصميم الدكت والضغط الساكن.':'.'),
@@ -127,6 +167,16 @@
   var preferred=new URLSearchParams(location.search).get('lang');
   try{preferred=preferred||localStorage.getItem('aircalc-landing-language');}catch(_){}
   applyLanguage(preferred);
+  function revealLinkedPanel() {
+    if (location.hash === '#workflow-demo') {
+      document.getElementById('flow-details').open = true;
+      document.getElementById('workflow-demo').scrollIntoView({block:'start'});
+    } else if (location.hash === '#comparison') {
+      document.getElementById('comparison').open = true;
+    }
+  }
+  if (typeof window.addEventListener === 'function') window.addEventListener('hashchange', revealLinkedPanel);
+  revealLinkedPanel();
   if (typeof navigator !== 'undefined' && navigator.serviceWorker && location.protocol !== 'file:') {
     if(window.AppPwa) window.AppPwa.start();
   }

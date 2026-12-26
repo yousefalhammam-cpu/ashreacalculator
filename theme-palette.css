@@ -1,32 +1,32 @@
-/* Mindful Palettes 206 inspired surfaces; status colors retain semantic meaning. */
+/* AirCalc Pro logo palette: exact Sky #38B6FF and Lime #C0FF72. Semantic status colors remain distinct. */
 :root{
-  --palette-ink:#002233;--palette-ocean:#11425d;--palette-sky:#c0d6ea;
-  --palette-lime:#ddff55;--palette-mist:#c5c0c9;--palette-cheviot:#f6f2e8;
+  --palette-ink:#09283d;--palette-ocean:#0b5b86;--palette-sky:#38b6ff;
+  --palette-lime:#c0ff72;--palette-mist:#d0e3ee;--palette-cheviot:#f6fbff;
 }
 body:not(.public-page){
-  --bg:#002233;--s1:#0b3043;--s2:#11425d;--s3:#1b506b;
-  --b:#476476;--bb:#c0d6ea;--t:#d8e6ef;--tb:#f6f2e8;--tm:#b2cbdc;
-  --a:#ddff55;--a2:#c0d6ea;--ag:#ddff5533;--ad:#ddff5514;
+  --bg:#09283d;--s1:#10364e;--s2:#0b5b86;--s3:#164967;
+  --b:#3c6882;--bb:#b9e5ff;--t:#e1f0fa;--tb:#f6fbff;--tm:#b0d5ea;
+  --a:var(--palette-lime);--a2:var(--palette-sky);--ag:#c0ff7233;--ad:#c0ff7214;
   --g:#66d49b;--gd:#164c3d;--r:#ff9b9b;--rd:#582f3a;--am:#ffd179;--amd:#51462c;
-  --workspace-panel-border:1px solid #476476;
+  --workspace-panel-border:1px solid #3c6882;
   background:var(--bg);color:var(--t);color-scheme:dark;
 }
 body.light-theme{
-  --bg:#edf3f7;--s1:#fff;--s2:#f3f7fa;--s3:#e0ebf3;
-  --b:#d0d9e2;--bb:#849fb2;--t:#244354;--tb:#002233;--tm:#536b7c;
-  --a:#11425d;--a2:#11425d;--ag:#c0d6ea80;--ad:#c0d6ea55;
+  --bg:#eff8fd;--s1:#fff;--s2:#f7fbfe;--s3:#e1f3ff;
+  --b:#d1e2ed;--bb:#79b3d1;--t:#23465c;--tb:#09283d;--tm:#47687c;
+  --a:#0b5b86;--a2:#0b5b86;--ag:#38b6ff26;--ad:#38b6ff18;
   --g:#21734c;--gd:#e9f5ed;--r:#b92d40;--rd:#fff0f2;--am:#915b00;--amd:#fff5de;
-  --workspace-panel-border:1px solid #aab9c7;color-scheme:light;
+  --workspace-panel-border:1px solid #accadb;color-scheme:light;
 }
 body:not(.public-page)::before,body:not(.public-page)::after{display:none}
-.desktop-shell .desktop-sidebar{background:#002233!important;color:#f6f2e8;border-color:#476476}
-.desktop-shell .desktop-sidebar .desktop-nav-item{color:#c0d6ea}
-.desktop-shell .desktop-sidebar .desktop-nav-item.active,.desktop-shell .desktop-sidebar .desktop-nav-item.on{background:#ddff55;color:#002233;border-color:#ddff55}
-.desktop-shell .desktop-sidebar .desktop-nav-item .desktop-nav-ico{color:#c0d6ea;background:transparent;border-color:#476476}
-.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active):is(:hover,:focus-visible),.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active){color:#002233;background:#ddff55;box-shadow:none}
-.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active) .desktop-nav-ico{color:#002233;background:transparent;border-color:#7c943b}
+.desktop-shell .desktop-sidebar{background:#09283d!important;color:#f6fbff;border-color:#3c6882}
+.desktop-shell .desktop-sidebar .desktop-nav-item{color:#b9e5ff}
+.desktop-shell .desktop-sidebar .desktop-nav-item.active,.desktop-shell .desktop-sidebar .desktop-nav-item.on{background:var(--palette-sky);color:var(--palette-ink);border-color:var(--palette-sky)}
+.desktop-shell .desktop-sidebar .desktop-nav-item .desktop-nav-ico{color:#b9e5ff;background:transparent;border-color:#3c6882}
+.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active):is(:hover,:focus-visible),.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active){color:var(--palette-ink);background:var(--palette-sky);box-shadow:none}
+.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active) .desktop-nav-ico{color:#09283d;background:transparent;border-color:#20729d}
 .desktop-shell .desktop-sidebar .desktop-nav-item .desktop-nav-ico svg{stroke:currentColor;opacity:1;stroke-width:2.2}
-body .app-mobile-nav button[aria-current=page] svg{color:#002233;stroke:#002233;opacity:1;stroke-width:2.4}
+body .app-mobile-nav button[aria-current=page] svg{color:#09283d;stroke:#09283d;opacity:1;stroke-width:2.4}
 .desktop-shell .desktop-topbar,.desktop-shell .set-group,.desktop-shell .quote-card,.desktop-shell .auto-quotation-card,.desktop-shell .copilot-card,.desktop-shell .tech-doc-section,.desktop-shell .report-dashboard-section,.desktop-shell .report-dashboard-health,.desktop-shell .report-duct-panel,.desktop-shell .room-card,.desktop-shell .calc-workflow-card{background:var(--s1)!important;color:var(--t)}
 .desktop-shell .panel :is(.input-head,.workflow-zone-head,.calc-step-title){background:transparent!important}
 .desktop-shell .panel :is(.input-head h2,.input-head h3,.workflow-zone-head h2,.calc-workflow-title){background:transparent!important;color:var(--tb)!important;box-shadow:none}
@@ -35,8 +35,8 @@ body .app-mobile-nav button[aria-current=page] svg{color:#002233;stroke:#002233;
 .desktop-shell :is(#results-mode-last,#results-mode-total){background:var(--s2)!important;color:var(--tb)!important}
 body.light-theme .desktop-shell .met.g{background:#e9f5ed!important}
 body.light-theme .desktop-shell .met.g .met-val{color:#21734c!important}
-body.light-theme .desktop-shell .met.p{background:#e0ebf3!important}
-body.light-theme .desktop-shell .met.p .met-val{color:#11425d!important}
+body.light-theme .desktop-shell .met.p{background:#e1f3ff!important}
+body.light-theme .desktop-shell .met.p .met-val{color:#0b5b86!important}
 body.light-theme .desktop-shell .met.am{background:#fff5de!important}
 body.light-theme .desktop-shell .met.am .met-val{color:#915b00!important}
 .desktop-shell :is(.project-context-summary,.selected-room-card,.assignment-summary-panel-compact){background:var(--s2)!important;color:var(--t);border-color:var(--bb)!important}
@@ -45,29 +45,29 @@ body.light-theme .desktop-shell .met.am .met-val{color:#915b00!important}
 .desktop-shell .project-context-summary .project-counter-selected strong{color:var(--g)}
 .desktop-shell .desktop-topbar .desktop-topbar-btn.primary,
 .desktop-shell :is(.btn-primary,.btn-main,.proj-mgr-save-btn,#workflow-calc-btn),
-#auth-primary-btn{background:#ddff55!important;background-image:none!important;color:#002233!important;border-color:#c5df45!important;box-shadow:none!important}
-.desktop-shell .app-mobile-nav button[aria-current=page]{background:#ddff55;color:#002233}
-body .app-mobile-nav button[aria-current=page]{background:#ddff55;color:#002233}
+#auth-primary-btn{background:var(--palette-lime)!important;background-image:none!important;color:#09283d!important;border-color:#a2df56!important;box-shadow:none!important}
+.desktop-shell .app-mobile-nav button[aria-current=page]{background:var(--palette-sky);color:var(--palette-ink)}
+body .app-mobile-nav button[aria-current=page]{background:var(--palette-sky);color:var(--palette-ink)}
 .desktop-shell :is(input,select,textarea){color:var(--tb)}
 body:not(.light-theme):not(.public-page) .desktop-shell :is(.quote-readonly-card,.equip-model-card,.copilot-executive,.assignment-room-card,.auto-quote-line,.auto-quote-meta-item,.auto-quote-totals,.proj-system-card){background:var(--s1)!important;color:var(--t);border-color:var(--b)}
 body:not(.light-theme):not(.public-page) .desktop-shell :is(.auto-quote-commercial-title,.auto-quote-meta-item,.project-context-facts>div){background:var(--s2)!important;color:var(--t)}
 body:not(.light-theme):not(.public-page) .copilot-tone-green{background:#164c3d!important;color:#cff4de}
-body:not(.light-theme):not(.public-page) .copilot-tone-blue{background:#11425d!important;color:#e0ecf4}
+body:not(.light-theme):not(.public-page) .copilot-tone-blue{background:#0b5b86!important;color:#e4f5ff}
 body:not(.light-theme):not(.public-page) .copilot-tone-red{background:#582f3a!important;color:#ffe3e7}
 body:not(.light-theme):not(.public-page) .copilot-tone-amber{background:#51462c!important;color:#ffebc2}
 body:not(.light-theme):not(.public-page) .copilot-metric :is(span,strong,small){color:inherit}
 body:not(.light-theme):not(.public-page) .desktop-shell :is(.copilot-note,.copilot-source,.field-note,.project-counter-note){color:var(--tm)}
-.public-page{--blue:#11425d;--green:#11425d;--muted:#536b7c;--line:#c5c0c9;background:#edf3f7;color:#002233}
-.public-page .site-header,.public-page .estimator,.public-page .access-grid article{background:#fff;border-color:#c5c0c9}
-.public-page .button.primary{background:#ddff55;color:#002233;border-color:#c5df45}
-.public-page .button.secondary{color:#11425d;border-color:#849fb2}
-.public-page .comparison-band,.public-page .closing-band{background:#e0ebf3;border-color:#b6c9d8}
+.public-page{--blue:#0b5b86;--green:#0b5b86;--muted:#47687c;--line:#d0e3ee;background:#eff8fd;color:#09283d}
+.public-page .site-header,.public-page .estimator,.public-page .access-grid article{background:#fff;border-color:#d0e3ee}
+.public-page .button.primary{background:var(--palette-lime);color:var(--palette-ink);border-color:#a2df56}
+.public-page .button.secondary{color:#0b5b86;border-color:#79b3d1}
+.public-page .comparison-band,.public-page .closing-band{background:#e1f3ff;border-color:#abd8f1}
 .public-page .estimate-result{background:transparent}
-.public-page :is(.main-value output,.main-value strong){color:#11425d}
-.public-page :is(thead th:last-child){background:#11425d;color:#f6f2e8}
-.public-page :is(td:last-child,tbody th:last-child){background:#c0d6ea55;color:#002233}
-.public-page .engineering-note{background:#f6f2e8;border-color:#c5c0c9}
-@media print{body:not(.public-page){color-scheme:light;background:#fff;color:#002233}}
+.public-page :is(.main-value output,.main-value strong){color:#0b5b86}
+.public-page :is(thead th:last-child){background:#0b5b86;color:#f6fbff}
+.public-page :is(td:last-child,tbody th:last-child){background:#38b6ff18;color:#09283d}
+.public-page .engineering-note{background:#f6fbff;border-color:#d0e3ee}
+@media print{body:not(.public-page){color-scheme:light;background:#fff;color:#09283d}}
 
 /* D3 Motion-inspired local contact feedback; navigation and calculations stay unchanged. */
 .desktop-shell :is(.desktop-nav-item,.desktop-topbar-btn,.btn-primary,.btn-main,.proj-mgr-save-btn,#workflow-calc-btn),
@@ -82,3 +82,54 @@ body:not(.light-theme):not(.public-page) .desktop-shell :is(.copilot-note,.copil
   .desktop-shell :is(.desktop-nav-item,.desktop-topbar-btn,.btn-primary,.btn-main,.proj-mgr-save-btn,#workflow-calc-btn):active,
   .app-mobile-nav button:active{transform:none}
 }
+
+/* Match official blue and lime without using bright blue for low-contrast text. */
+.public-page{--blue:#0b5b86;--green:#0b5b86;--muted:#47687c;--line:#d0e3ee;background:#eff8fd;color:var(--palette-ink)}
+.public-page .button.primary{background:var(--palette-lime);color:var(--palette-ink);border-color:#a2df56}
+.public-page .button.primary:hover{background:#b3f563}
+.public-page .button.secondary{background:#e9f6ff;color:#0b5b86;border-color:#abd8f1}
+.public-page .button.secondary:hover{background:#d9f0ff}
+.public-page .flow-segment button[aria-pressed=true]{background:var(--palette-sky);color:var(--palette-ink);border-color:#268fd0}
+.public-page .flow-meter span{background:var(--palette-sky)}
+.public-page .flow-card-load{background:#e7f6ff;border-color:#b9e5ff}
+.public-page .flow-card-unit{background:#f2ffe4;border-color:#d4edb8}
+.public-page .flow-card-index{background:#d5efff;color:#0b5b86}
+.public-page.compact-landing .estimate-result{background:#e6f5ff;border-color:#b9e5ff}
+.public-page.compact-landing .site-header{border-color:#c5e5f7}
+.public-page.compact-landing .estimator{border-color:#abd8f1}
+.public-page.compact-landing .eyebrow{color:#0b5b86}
+.public-page.compact-landing .steps li{border-top:3px solid var(--palette-sky)}
+.public-page.compact-landing .steps li:last-child{border-top-color:var(--palette-lime)}
+.public-page.compact-landing .steps span{color:#0b5b86}
+.public-page.compact-landing .main-value output{color:#0b5b86}
+.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active){color:var(--palette-ink);background:var(--palette-sky);border-color:var(--palette-sky)}
+.desktop-shell .desktop-sidebar .desktop-nav-item:is(.on,.active) .desktop-nav-ico{color:#09283d;border-color:#227bab}
+body .app-mobile-nav button[aria-current=page]{background:var(--palette-sky);color:var(--palette-ink)}
+body .app-mobile-nav button[aria-current=page] svg{color:#09283d;stroke:#09283d}
+/* Keep dark workspace controls readable instead of inheriting light-theme fills.
+   Screen only: report/quotation print styling and status meanings stay intact. */
+@media screen{
+body:not(.light-theme):not(.public-page) :is(.desktop-shell,.desktop-shell>.app,.workspace-shell,.workspace-main){background:var(--bg);color:var(--t)}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.desktop-topbar-input,.ifield-wrap,.ninput,.qs-sel,.calc-room-unit-select,.proj-field-control,.proj-field-select,.dd-field,.dropdown-field,.dd-list,.desktop-topbar-btn:not(.primary),.calc-room-mini-stepper button){background:var(--s2)!important;color:var(--tb)!important;border-color:var(--b)!important;box-shadow:none}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.ifield-wrap .ninput,.ifield-wrap input,.ifield-wrap .qs-sel){background:transparent!important;color:var(--tb)!important}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.qbtn,.unit-chip){background:var(--s3)!important;color:var(--tb)!important;border-color:var(--b)!important}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.desktop-topbar-label,.lbl,.input-sub,.input-desc,.card-sub,.calc-workflow-subtitle,.calc-room-col.room span,.results-caption){color:var(--tm)!important}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.calc-workflow-room-panel,.assignment-groups-panel,.assignment-room-card,.calc-central-panel,.project-explorer-card,.quote-card,.quote-readonly-card,.proj-summary-card,.report-detail-panel){background:var(--s1)!important;color:var(--t)!important;border-color:var(--b)}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.calc-room-detail-stat,.calc-room-detail-grid>div,.calc-room-mini-stepper,.proj-summary-stat,.assignment-summary-panel,.assignment-summary-grid>div){background:var(--s2)!important;color:var(--tb)!important;border-color:var(--b)}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.calc-room-status-pill.is-pass){color:#a5efc0}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.calc-room-status-pill.is-review){color:#ffd179}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.calc-room-status-pill.is-fail){color:#ff9b9b}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.calc-room-status-pill.is-na,.calc-room-status-pill.is-central){color:var(--tm)}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.calc-room-col.room strong,.calc-workflow-room-panel h2,.calc-workflow-room-panel h3){color:var(--tb)}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.assignment-mode-btn.on,.assignment-mode-btn.active){background:var(--palette-sky)!important;color:var(--palette-ink)!important}
+}
+@media screen{
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.dd-btn,.ifield-wrap,.desktop-topbar-input,.desktop-topbar-btn:not(.primary)){background:var(--s2)!important;background-image:none!important;color:var(--tb)!important}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.input-kicker,.input-note,.assignment-rooms-panel p,.assignment-room-stat span,.assignment-room-head span){color:var(--tm)!important}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.assignment-rooms-panel,.assignment-room-stat){background:var(--s1)!important;border-color:var(--b)}
+body:not(.light-theme):not(.public-page) .desktop-shell :is(.assignment-rooms-panel h3,.assignment-rooms-panel h4,.assignment-rooms-panel strong,.assignment-room-stat strong){color:var(--tb)!important}
+body:not(.light-theme):not(.public-page) .desktop-shell .assignment-room-icon-btn:not(.danger){background:var(--s2)!important;color:var(--tb)!important;border-color:var(--b)}
+body:not(.light-theme):not(.public-page) .desktop-shell .assignment-room-icon-btn.danger{background:var(--rd)!important;color:var(--r)!important}
+body:not(.light-theme):not(.public-page) .desktop-shell .calc-mode-switch-btn.active{background:var(--palette-sky)!important;color:var(--palette-ink)!important}
+}
+.desktop-shell .mixed-systems-btn.primary{background:var(--palette-sky)!important;background-image:none!important;color:var(--palette-ink)!important;border-color:#268fd0!important}

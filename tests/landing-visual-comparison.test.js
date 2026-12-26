@@ -6,19 +6,20 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'landing.css'), 'utf8');
 const js = fs.readFileSync(path.join(root, 'landing.js'), 'utf8');
-assert(html.indexOf('class="visual-comparison"') < html.indexOf('id="try"'));
-assert.equal((html.match(/class="workflow-example /g)||[]).length,2);
-for(const asset of ['traditional-workflow.jpg','quotation-current-20261129.jpg']) {
+assert(html.includes('class="hero-layout content-width"'));
+assert(!html.includes('class="visual-comparison"'));
+assert(html.indexOf('id="try"')<html.indexOf('id="workflow"'));
+assert(html.indexOf('id="workflow"')<html.indexOf('id="comparison"'));
+for(const id of ['flow-details','comparison','pricing-details']) assert(new RegExp('<details[^>]+id="'+id+'"').test(html));
+assert.equal((html.match(/<details class="more-panel"/g)||[]).length,3);
+assert.equal((html.match(/data-i18n="step(?:One|Two|Three|Four)"/g)||[]).length,4);
+for(const asset of ['quotation-brand-20261226.jpg','quotation-pricing-brand-20261226.jpg']){
   assert(html.includes(asset));
   assert(fs.statSync(path.join(root,'assets/screenshots',asset)).size>10000);
 }
-for(const key of ['visualTitle','traditionalTitle','platformTitle','platformPointOne','traditionalCaption'])
-  assert(js.includes(key+':'),key+' must be translated');
-assert(css.includes('.visual-columns{grid-template-columns:1fr'));
+for(const key of ['heroTitle','navCalculator','heroQuick','stepFour','flowSummary','tryIntro','quickScope','detailed','notTransferred']) assert(js.includes(key+':'),key+' must be translated');
+assert(css.includes('.compact-landing .hero-layout'));
 assert(html.includes('target="_blank" rel="noopener"'));
 assert(html.includes('data-i18n="quickScope"'));
-assert(html.includes('class="estimator-next"'));
 assert(html.indexOf('class="estimator-next"') > html.indexOf('id="quick-type-note"'));
-for(const key of ['tryIntro','quickScope','nextTitle','nextDescription'])
-  assert(js.includes(key+':'),key+' must be translated');
-console.log('Landing comparison: above estimator, two real image assets, bilingual copy and mobile layout passed.');
+console.log('Compact landing: calculator-first, bilingual four-step flow, optional details, actual screenshots.');

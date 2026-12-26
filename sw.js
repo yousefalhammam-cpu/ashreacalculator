@@ -3,7 +3,7 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v44-motion-demo';
+const CACHE_NAME = 'aircalcpro-v45-logo-palette';
 
 const PRECACHE_ASSETS = [
   './assets/screenshots/traditional-workflow.jpg',
@@ -36,6 +36,8 @@ const PRECACHE_ASSETS = [
   './pricing.js',
   './assets/screenshots/quotation-current-20261129.jpg',
   './assets/screenshots/quotation-pricing-20261129.jpg',
+  './assets/screenshots/quotation-brand-20261226.jpg',
+  './assets/screenshots/quotation-pricing-brand-20261226.jpg',
   './app/',
   './app/index.html',
   './styles.css',
