@@ -1,5 +1,5 @@
 /* Mobile-only light workspace. Original desktop layout, data, exports and print remain unchanged. */
-.mobile-lite-header,.mobile-lite-calc-title,.mobile-lite-more,.mobile-lite-extra-menu {display:none}
+.mobile-lite-header,.mobile-lite-calc-title {display:none}
 @media screen and (max-width:819px) {
   .desktop-shell.mobile-lite-active>.app {padding-top:10px!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
   .mobile-lite-active .mobile-lite-header {display:block;margin:0 0 12px}
@@ -71,23 +71,13 @@
   .mobile-lite-active #p-projects .proj-mgr-title {font-size:20px!important}
   .mobile-lite-active #p-projects .proj-mgr-header {gap:6px!important}
   .mobile-lite-active #p-projects .proj-mgr-header>button {min-height:42px!important}
-  .app-mobile-nav:has(.mobile-lite-more) {grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom))!important;gap:5px!important}
-  .app-mobile-nav:has(.mobile-lite-more)>button {min-height:54px!important;border-radius:6px!important;gap:3px!important}
-  .app-mobile-nav:has(.mobile-lite-more) .mobile-nav-label {font-size:11px;min-height:18px;line-height:1.2}
-  .app-mobile-nav .mobile-lite-more {display:flex}
-  .app-mobile-nav .mobile-lite-more[data-current=true] {background:var(--palette-sky);color:var(--palette-ink);font-weight:700}
-  .mobile-lite-extra-menu[hidden] {display:none!important}
-  .mobile-lite-extra-menu:not([hidden]) {display:grid;position:absolute;inset-inline:10px;bottom:calc(100% + 7px);padding:10px;background:var(--s1);border:1px solid var(--b);border-radius:9px;box-shadow:0 4px 18px #061d3022;gap:5px}
-  .mobile-lite-menu-title {font-size:12px;font-weight:700;color:var(--tm);padding:3px 6px}
-  .mobile-lite-extra-menu>button {display:flex!important;flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:9px!important;min-height:44px!important;border-radius:6px!important}
-  .mobile-lite-extra-menu>button .mobile-nav-label {font-size:13px!important;min-height:0!important}
   @media(max-width:374px){
     .mobile-lite-active #p-calc .room-card .mobile-lite-options .devices-card-inline{grid-template-columns:minmax(0,1fr)}
     .mobile-lite-active #p-calc .room-card .mobile-lite-options .devices-card-inline>.add-btn{grid-row:2;grid-column:1}
     .mobile-lite-action{padding-inline:7px}
   }
 }
-@media print {.mobile-lite-header,.mobile-lite-calc-title,.mobile-lite-extra-menu,.mobile-lite-more{display:none!important}}
+@media print {.mobile-lite-header,.mobile-lite-calc-title{display:none!important}}
 
 .mobile-lite-manage-toggle {display:none}
 @media screen and (max-width:819px) {
@@ -111,3 +101,49 @@
   .mobile-lite-active #p-calc .calc-workflow-card .calc-workflow-chip {padding:6px!important}
 }
 @media print {.mobile-lite-manage-toggle{display:none!important}}
+
+/* Owner-requested iOS-inspired glass navigation, with six direct destinations. */
+@media screen and (max-width:819px) {
+  .desktop-shell.mobile-lite-active>.app {padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+  .app-mobile-nav.mobile-glass-nav {
+    display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    position:fixed;left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    width:auto;max-width:none;padding:5px 4px!important;gap:2px!important;
+    border:1px solid rgba(255,255,255,.86);border-radius:23px!important;
+    background:rgba(249,252,255,.80);-webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);
+    box-shadow:0 10px 26px rgba(9,40,61,.17),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  }
+  .app-mobile-nav.mobile-glass-nav>button {
+    display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;
+    min-width:0;min-height:55px!important;padding:5px 1px!important;border:1px solid transparent;border-radius:17px!important;
+    color:#405b69;background:transparent;box-shadow:none;transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease;
+  }
+  .app-mobile-nav.mobile-glass-nav>button svg {display:block;width:23px;height:23px;min-width:23px;flex:none;color:inherit;stroke:currentColor;stroke-width:1.65!important}
+  .app-mobile-nav.mobile-glass-nav>button .mobile-nav-label {font-size:10.5px!important;font-weight:650;line-height:1.2;min-height:15px;max-width:100%;overflow-wrap:normal;white-space:nowrap;text-align:center}
+  .app-mobile-nav.mobile-glass-nav>button[aria-current=page] {background:rgba(56,182,255,.22)!important;color:#07577e!important;border-color:rgba(56,182,255,.25);font-weight:800}
+  .app-mobile-nav.mobile-glass-nav>button[aria-current=page] svg {color:#07577e!important;stroke:#07577e!important;stroke-width:1.9!important}
+  .app-mobile-nav.mobile-glass-nav>button:focus-visible {outline:2px solid #197cb3;outline-offset:-2px}
+  body:not(.light-theme) .app-mobile-nav.mobile-glass-nav {
+    background:rgba(15,49,70,.84);border-color:rgba(180,218,240,.27);
+    box-shadow:0 10px 24px #0005,inset 0 1px 0 #ffffff1a!important;
+  }
+  body:not(.light-theme) .app-mobile-nav.mobile-glass-nav>button {color:#c8e1ee}
+  body:not(.light-theme) .app-mobile-nav.mobile-glass-nav>button[aria-current=page] {background:#38b6ff35!important;color:#c8edff!important;border-color:#38b6ff40}
+  body:not(.light-theme) .app-mobile-nav.mobile-glass-nav>button[aria-current=page] svg {color:#c8edff!important;stroke:#c8edff!important}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    .app-mobile-nav.mobile-glass-nav {background:#f9fcff!important}
+    body:not(.light-theme) .app-mobile-nav.mobile-glass-nav {background:#10364e!important}
+  }
+  @media(prefers-reduced-transparency:reduce){
+    .app-mobile-nav.mobile-glass-nav {background:#f9fcff!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+    body:not(.light-theme) .app-mobile-nav.mobile-glass-nav {background:#10364e!important}
+  }
+  @media(prefers-reduced-motion:reduce){.app-mobile-nav.mobile-glass-nav>button{transition:none!important}}
+  @media(max-width:374px){
+    .app-mobile-nav.mobile-glass-nav {left:6px;right:6px;padding:4px 3px!important;gap:1px!important;border-radius:20px!important}
+    .app-mobile-nav.mobile-glass-nav>button{min-height:53px!important;border-radius:14px!important}
+    .app-mobile-nav.mobile-glass-nav>button .mobile-nav-label{font-size:9px!important}
+  }
+}
+@media print {.app-mobile-nav.mobile-glass-nav{display:none!important}}
