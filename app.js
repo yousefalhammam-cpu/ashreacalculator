@@ -972,17 +972,29 @@ function setResultsMode(mode){
   resultsMode = mode === 'total' ? 'total' : 'last';
   var lastBtn = G('results-mode-last');
   var totalBtn = G('results-mode-total');
-  if(lastBtn) lastBtn.classList.toggle('on', resultsMode === 'last');
-  if(totalBtn) totalBtn.classList.toggle('on', resultsMode === 'total');
+  if(lastBtn){ lastBtn.classList.toggle('on', resultsMode === 'last'); lastBtn.setAttribute('aria-pressed', String(resultsMode === 'last')); }
+  if(totalBtn){ totalBtn.classList.toggle('on', resultsMode === 'total'); totalBtn.setAttribute('aria-pressed', String(resultsMode === 'total')); }
   updateDirectResults();
 }
 
+// Presentation only: the saved-room history and calculation engine remain unchanged.
+function renderClarityResultStatus(){
+  var panel=G('clarity-results-panel'), status=G('clarity-results-status');
+  if(!panel || !status) return;
+  var empty=!hist.length;
+  panel.setAttribute('data-empty',String(empty));
+  var label=empty ? (lang==='ar'?'لم يتم الحساب':'Not calculated yet')
+    : (resultsMode==='last'?(lang==='ar'?'نتائج آخر غرفة':'Last calculated room'):(lang==='ar'?'إجمالي الغرف المحسوبة':'Total calculated rooms'));
+  if(status.textContent!==label) status.textContent=label;
+}
+
 function updateDirectResults(){
+  renderClarityResultStatus();
   if(!hist.length){
-    flash('vtr','0.00');
-    flash('vcfm','0');
-    flash('vbtu','0');
-    flash('vmkt','0');
+    flash('vtr','—');
+    flash('vcfm','—');
+    flash('vbtu','—');
+    flash('vmkt','—');
     renderHomeProjectSummary();
     return;
   }
@@ -1083,7 +1095,9 @@ Object.assign(T.ar,{
   settingssec:'الإعدادات',
   accountsec:'الحساب',
   plansec:'الخطة',
-  rsk:'النتائج المباشرة',
+  clarityTitle:'تصميم المشروع',clarityNote:'أدخل بيانات الغرفة، احسب الحمل، ثم اختر الوحدة.',clarityPreliminary:'حساب أولي',
+  clarityRoom:'١ بيانات الغرفة',clarityLoad:'٢ حساب الأحمال',clarityEquipment:'٣ اختيار الوحدات',clarityReport:'٤ التقرير وعرض السعر',
+  rsk:'نتائج الحساب',
   rsc:'تظهر هنا أهم نتائج التكييف مباشرة بعد الحساب.',
   rmlast:'آخر غرفة',
   rmtotal:'إجمالي الغرف',
@@ -1190,7 +1204,9 @@ Object.assign(T.en,{
   settingssec:'Settings',
   accountsec:'Account',
   plansec:'Plan',
-  rsk:'Live Results',
+  clarityTitle:'Project Design',clarityNote:'Enter room data, calculate loads, then select equipment.',clarityPreliminary:'Preliminary sizing',
+  clarityRoom:'1 Room data',clarityLoad:'2 Calculate loads',clarityEquipment:'3 Select equipment',clarityReport:'4 Report and quotation',
+  rsk:'Calculation Results',
   rsc:'Your key HVAC sizing outputs update here after calculation.',
   rmlast:'Last Room',
   rmtotal:'All Rooms Total',
@@ -7303,8 +7319,15 @@ function applyLangHeaderUI(){
 }
 
 function applyLangStaticTexts(){
+  renderClarityResultStatus();
+  var steps=document.querySelector('.workspace-design-steps');
+  var resultScope=document.querySelector('.results-mode-toggle');
+  if(steps) steps.setAttribute('aria-label',lang==='ar'?'مراحل إعداد المشروع':'Project workflow');
+  if(resultScope) resultScope.setAttribute('aria-label',lang==='ar'?'نطاق النتائج':'Results scope');
   var m = {
     'lbl-calc':'calc','lbl-hclr':'hclr',
+    'clarity-project-title':'clarityTitle','clarity-project-note':'clarityNote','clarity-preliminary':'clarityPreliminary',
+    'clarity-step-room':'clarityRoom','clarity-step-load':'clarityLoad','clarity-step-equipment':'clarityEquipment','clarity-step-report':'clarityReport',
     'results-kicker':'rsk','results-caption':'rsc',
     'results-mode-last':'rmlast','results-mode-total':'rmtotal',
     'room-step-kicker':'step1','devices-step-kicker':'step2','calc-step-kicker':'step3',
@@ -7582,11 +7605,11 @@ function _applyTheme(){
 var currentDesktopView = 'dashboard';
 
 function setDesktopActive(view,name){
-  document.querySelectorAll('.desktop-nav-item').forEach(function(btn){ btn.classList.remove('on'); });
+  document.querySelectorAll('.desktop-nav-item').forEach(function(btn){ btn.classList.remove('on','active'); btn.removeAttribute('aria-current'); });
   var activeId = 'dni-' + (view || name || 'dashboard');
   var active = G(activeId);
   if(!active && name) active = G('dni-' + name);
-  if(active) active.classList.add('on');
+  if(active){ active.classList.add('on'); active.setAttribute('aria-current','page'); }
 }
 
 function updateDesktopProjectFields(){
@@ -7779,8 +7802,10 @@ function syncDesktopWorkflowPlacement(){
   var calcPanel = G('p-calc');
   var roomCard = calcPanel ? calcPanel.querySelector('.room-card') : null;
   if(!workflow || !calcPanel || !roomCard) return;
-  if(workflow.parentNode !== calcPanel || roomCard.nextElementSibling !== workflow){
-    roomCard.insertAdjacentElement('afterend', workflow);
+  var results=G('clarity-results-panel');
+  var anchor=results && results.parentNode===calcPanel ? results : roomCard;
+  if(workflow.parentNode !== calcPanel || anchor.nextElementSibling !== workflow){
+    anchor.insertAdjacentElement('afterend', workflow);
   }
 }
 
@@ -8236,10 +8261,11 @@ function openDesktopView(view){
   currentDesktopView = view || 'dashboard';
   if(view === 'dashboard'){
     goPanel('calc');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   }
   goPanel(view);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function goPanel(name){

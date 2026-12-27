@@ -1,0 +1,186 @@
+/* AirCalc Pro v46 — restrained workspace presentation; product and semantic status colors stay intact.
+   No Slop UI-inspired screen-only refinements. PDF/print styling and the landing page are unaffected. */
+@media screen {
+  body.light-theme .desktop-shell {background:#f4f7f9}
+  body.light-theme .desktop-shell>.app {background:#f4f7f9}
+  .desktop-shell .desktop-sidebar {box-shadow:none!important;background-image:none!important}
+  .desktop-shell .desktop-sidebar .desktop-nav-item {border-radius:6px!important;box-shadow:none!important;transform:none!important}
+  .desktop-shell .desktop-sidebar .desktop-nav-item .desktop-nav-ico {border:0!important;background:none!important;box-shadow:none!important}
+  .desktop-shell .desktop-sidebar .desktop-nav-item:is(.active,.on) {border-inline-start:3px solid var(--palette-sky)!important}
+  .desktop-shell .desktop-topbar {box-shadow:none!important;border-radius:8px!important;border-color:var(--b)!important}
+  .desktop-shell .desktop-topbar-btn {border-radius:6px!important;box-shadow:none!important}
+  .desktop-shell .panel :is(.card,.quote-card,.quote-readonly-card,.auto-quotation-card,.tech-doc-section,.report-dashboard-section,.report-dashboard-health,.report-duct-panel,.set-group,.pm-card,.proj-mgr-card,.equip-model-card,.assignment-room-card,.assignment-groups-panel,.assignment-rooms-panel,.assignment-summary-panel,.calc-central-panel,.proj-summary-card,.copilot-card,.equipment-section) {
+    border-radius:9px!important;box-shadow:none!important;background-image:none!important;border-color:var(--b)!important;
+  }
+  .desktop-shell .panel :is(.input-head,.workflow-zone-head,.calc-workflow-head,.copilot-section-head,.equipment-db-head,.proj-mgr-header,.settings-section-head) {
+    box-shadow:none!important;background-image:none!important;
+  }
+  .desktop-shell .panel :is(.input-title,.calc-workflow-title,.proj-mgr-title,.settings-section-head h2,.equipment-db-head h2) {
+    font-size:clamp(19px,2vw,24px)!important;line-height:1.45!important;letter-spacing:0!important;color:var(--tb)!important;
+  }
+  .desktop-shell .panel :is(.input-note,.results-caption,.field-note) {font-size:12px!important;line-height:1.6!important;color:var(--tm)!important}
+  .desktop-shell .panel :is(.ifield-wrap,.dd-btn,.ninput,.qs-sel,.proj-field-control,.proj-field-select,.desktop-topbar-input,#equip-search) {border-radius:6px!important;box-shadow:none!important}
+  .desktop-shell .panel :is(.calc-btn,.add-btn,.calc-add-room-btn,.proj-mgr-save-btn,.equipment-soft-btn,.equipment-primary-btn,.auto-quote-toolbar button,.report-topic-nav button,.calc-mode-switch-btn,.results-mode-btn) {
+    border-radius:6px!important;box-shadow:none!important;background-image:none!important;transition:color 150ms ease,background-color 150ms ease,border-color 150ms ease!important;
+  }
+  .desktop-shell .panel :is(.calc-btn,.add-btn,.calc-add-room-btn,.proj-mgr-save-btn,.equipment-soft-btn,.equipment-primary-btn,.auto-quote-toolbar button,.report-topic-nav button,.calc-mode-switch-btn,.results-mode-btn):hover {transform:none!important}
+  .desktop-shell :is(button,input,select,textarea,[tabindex]):focus-visible {outline:2px solid var(--palette-sky);outline-offset:2px}
+  .desktop-shell .panel :is(.equipment-db-kicker) {display:none!important}
+  .desktop-shell .panel :is(.equipment-stats .equip-stat,.report-dashboard-metric,.calc-workflow-stat,.calc-room-table,.calc-room-detail-stat,.assignment-room-stat) {
+    border-radius:7px!important;box-shadow:none!important;background-image:none!important;
+  }
+  .desktop-shell .panel :is(th,.calc-room-table-head) {background-image:none!important;box-shadow:none!important}
+  #p-equipment :is(#equip-type-browser,.equipment-section:has(#equip-results),.equip-stat,.equip-view-switch) {border-radius:8px!important;box-shadow:none!important}
+  #p-equipment :is(#equip-type-browser button,.equip-view-switch button):hover {transform:none!important}
+  #p-calc .workspace-design-head {grid-column:1/-1!important;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0!important;padding:0;order:-2!important;min-width:0}
+  #p-calc .workspace-design-head h1 {margin:0;color:var(--tb);font-size:clamp(21px,2.4vw,29px);line-height:1.4;font-weight:800}
+  #p-calc .workspace-design-head p {margin:3px 0 0;color:var(--tm);font-size:13px;line-height:1.6}
+  #p-calc .workspace-design-badge {align-self:start;padding:6px 10px;border:1px solid var(--b);border-radius:5px;background:var(--s2);color:var(--tb);font-size:11px;font-weight:700;white-space:nowrap}
+  #p-calc .workspace-design-steps {grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--b)}
+  #p-calc .workspace-design-steps li {padding:7px 0 10px;color:var(--tm);font-size:12px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+  #p-calc .workspace-design-steps li:first-child {color:var(--tb);border-bottom:3px solid var(--palette-sky)}
+  .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc.panel.on {grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
+  .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc :is(.room-card,.results-dash,.calc-workflow-card) {grid-column:1/-1!important;margin:0!important;min-width:0;padding:16px!important;border-radius:9px!important;background:var(--s1)!important;border:1px solid var(--b)!important;box-shadow:none!important;align-self:start!important}
+  .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card {order:0!important}
+  .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .results-dash {order:1!important;display:block!important;direction:inherit}
+  .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .calc-workflow-card {order:2!important}
+  #p-calc .room-card .input-head {display:flex!important;flex-wrap:wrap;align-items:start!important;gap:6px!important;margin-bottom:10px!important;padding:0 0 8px!important;border-bottom:1px solid var(--b)!important}
+  #p-calc .room-card .input-head .input-note {max-width:none!important;text-align:start}
+  #p-calc .room-card .input-kicker,#p-calc .calc-workflow-card .input-kicker {font-size:11px!important;letter-spacing:0!important}
+  #p-calc .room-card .sec-ttl {font-size:12px!important;line-height:1.4!important;margin:7px 0 6px!important}
+  #p-calc .room-card .input-title,#p-calc .calc-workflow-card .input-title,#p-calc .results-kicker {font-size:19px!important;line-height:1.4!important;font-weight:750!important}
+  #p-calc .room-card .lbl {white-space:normal!important;line-height:1.5!important;font-size:12px!important;overflow:visible!important}
+  #p-calc .room-card :is(.room-top-row,.dim-grid,.advanced-row) {gap:10px!important;margin-bottom:9px!important}
+  #p-calc .room-card .advanced-inputs {padding:10px!important;margin-top:8px!important;border:1px solid var(--b);border-radius:7px!important;background:var(--s2)!important;box-shadow:none!important}
+  #p-calc .room-card :is(.selected-room-card,.calc-mode-note,.devices-card-inline) {border-radius:7px!important;box-shadow:none!important;background-image:none!important}
+  #p-calc .room-card #workflow-calc-btn {min-height:44px!important;border-radius:6px!important;background:var(--palette-lime)!important;color:var(--palette-ink)!important;box-shadow:none!important}
+  #p-calc .room-card .room-calc-actions {margin-top:12px!important}
+  #p-calc .results-head {display:flex!important;flex-direction:column;align-items:stretch!important;gap:8px!important;margin:0 0 10px!important;padding:0!important;text-align:start!important}
+  #p-calc .results-head>div {min-width:0}
+  #p-calc .results-mode-toggle {display:flex!important;flex-wrap:wrap;gap:4px!important;width:100%;padding:3px!important;background:var(--s2);border:1px solid var(--b);border-radius:7px!important}
+  #p-calc .results-mode-toggle .results-mode-btn {flex:1 1 90px;max-width:100%;padding:7px!important;white-space:normal;font-size:12px!important;min-height:36px!important}
+  #p-calc .results-mode-toggle .results-mode-btn.on {background:var(--palette-sky)!important;color:var(--palette-ink)!important;border:1px solid #268fd0!important}
+  #p-calc .clarity-results-status {display:inline-block;padding:4px 8px;margin-bottom:6px;background:var(--s2);border:1px solid var(--b);border-radius:4px;color:var(--tm);font-size:12px;font-weight:700}
+  #p-calc .results-dash .dash-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:0!important}
+  #p-calc .results-dash .met {display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px!important;min-width:0;min-height:48px!important;margin:0!important;padding:10px 0!important;text-align:start!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--b)!important;border-radius:0!important}
+  #p-calc .results-dash .met:last-child {border-bottom:0!important}
+  #p-calc .results-dash .met-lbl {font-size:12px!important;color:var(--tm)!important;white-space:normal!important;overflow-wrap:anywhere;margin:0!important}
+  #p-calc .results-dash .met-val {font-size:clamp(17px,1.6vw,22px)!important;line-height:1.2!important;color:var(--tb)!important;font-weight:750!important;white-space:nowrap;direction:ltr;margin:0!important;font-variant-numeric:tabular-nums;text-align:end}
+  #p-calc .results-dash .met-unit {font-size:10px!important;line-height:1.2;color:var(--tm)!important;white-space:nowrap;direction:ltr;margin:0!important}
+  #p-calc .calc-workflow-card .calc-room-table-wrap {min-height:0!important}
+  #p-calc .calc-workflow-card .calc-workflow-summary {gap:8px!important}
+  @media(min-width:1200px){
+    .desktop-shell:not(.sidebar-collapsed) .desktop-sidebar{width:248px!important}
+    .desktop-shell:not(.sidebar-collapsed)>.app{margin-inline-start:248px!important;margin-inline-end:0!important;padding:16px 20px 24px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc.panel.on {grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr)!important;direction:inherit!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card {grid-column:1!important;grid-row:2!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .results-dash {grid-column:2!important;grid-row:2!important;position:sticky;top:90px}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .calc-workflow-card {grid-column:1/-1!important;grid-row:3!important}
+  }
+  @media(min-width:820px) and (max-width:1199px){
+    #p-calc .results-dash .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px!important}
+  }
+  @media(max-width:819px){
+    #p-calc .workspace-design-head{margin-bottom:12px!important;gap:8px}
+    #p-calc .workspace-design-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+    #p-calc .workspace-design-steps li{font-size:11px;padding:5px 0 8px}
+    #p-calc .room-card,#p-calc .results-dash,#p-calc .calc-workflow-card{margin-bottom:12px!important}
+    #p-calc .results-mode-toggle .results-mode-btn{min-height:42px!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .desktop-shell .panel :is(.calc-btn,.add-btn,.calc-add-room-btn,.proj-mgr-save-btn,.equipment-soft-btn,.results-mode-btn){transition:none!important}
+  }
+}
+
+/* Second pass against real desktop/mobile screens, not a visual-only mockup. */
+@media screen {
+  .desktop-shell .desktop-sidebar .desktop-nav-item:not(.on):hover {background:#16465f!important;color:#e1f0fa!important}
+  .desktop-shell .desktop-sidebar .desktop-nav-item:not(.on):focus-visible {background:#16465f!important;color:#e1f0fa!important}
+  .desktop-shell .desktop-sidebar .desktop-sidebar-foot {box-shadow:none!important;border-radius:8px!important}
+  .desktop-shell .panel :is(#q-ttl,#hist-ttl-lbl,#tech-ttl) {display:block!important;padding:0!important;border-radius:0!important;background:none!important;background-image:none!important;box-shadow:none!important;color:var(--tb)!important;letter-spacing:0!important;font-size:20px!important}
+  .desktop-shell .panel :is(#q-ttl,#hist-ttl-lbl,#tech-ttl)::after {display:none!important}
+  .desktop-shell .panel :is(.qs-card,.q-summary,.calc-workflow-chip,.calc-workflow-empty,.auto-quote-totals,.auto-quote-meta-item,.report-topic-nav,.copilot-metric,.copilot-metric-action) {box-shadow:none!important;border-radius:7px!important;background-image:none!important}
+  .desktop-shell .panel .qs-card::before {display:none!important}
+  .desktop-shell #p-hist .qs-card {background:var(--s1)!important;border:1px solid var(--b)!important}
+  .desktop-shell #p-tech .copilot-metric-action {box-shadow:none!important;border-radius:8px!important}
+  .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc.panel.on {direction:inherit!important}
+  html[dir=ltr] .desktop-shell .workspace-shell.desktop-page-dashboard :is(.workspace-main,#p-calc,.room-card,.results-dash,.calc-workflow-card,.workspace-design-head,.room-card .input-head,.room-card .room-top-row,.room-card .dim-grid) {direction:ltr!important;text-align:start!important}
+  html[dir=ltr] .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc :is(.room-card .lbl,.room-card .input-note,.workspace-design-steps) {text-align:start!important;direction:ltr!important}
+  html[dir=ltr] .desktop-shell>.app {margin-inline-end:0!important}
+  #p-calc .room-card :is(#st-room,#st-dev,#room-step-kicker,#devices-step-kicker) {display:none!important}
+  #p-calc .room-card .input-head {border-bottom:0!important;padding:0!important;margin:0 0 8px!important;gap:5px!important}
+  #p-calc .room-card .input-head .input-note {font-size:12px!important;max-width:100%!important}
+  #p-calc .room-card .room-top-city-field .qs-sel {width:100%!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  #p-calc .room-card .dim-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #p-calc .room-card .room-volume-field {min-width:0}
+  #p-calc .room-card .room-volume-field .calc-volume-wrap {background:var(--s2)!important}
+  #p-calc .room-card .devices-card-inline {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;margin:8px 0 0!important;padding:8px 0 0!important;border-top:1px solid var(--b)!important}
+  #p-calc .room-card .devices-inline-head {grid-column:1;grid-row:1;display:block!important;margin:0!important}
+  #p-calc .room-card .devices-inline-head .input-title {font-size:15px!important;margin:0!important}
+  #p-calc .room-card .devices-inline-head .input-note {margin:0!important;line-height:1.45!important;font-size:11px!important}
+  #p-calc .room-card .devices-card-inline>.add-btn {grid-column:2;grid-row:1;min-height:42px;min-width:112px;width:auto!important;margin:0!important;padding:6px 12px!important;border:1px solid var(--b)!important;background:var(--s2)!important;color:var(--tb)!important;white-space:nowrap}
+  #p-calc .room-card #dev-list,#p-calc .room-card #dev-total {grid-column:1/-1;min-width:0}
+  #p-calc .room-card .dev-empty {padding:4px!important;border:0!important;text-align:start!important;font-size:11px!important}
+  #p-calc .room-card .dev-row {border-radius:6px!important;box-shadow:none!important}
+  #p-calc .room-card .advanced-inputs-head {margin:0 0 6px!important}
+  #p-calc .room-card :is(.load-factor-helper,.people-helper) {font-size:11px!important;line-height:1.5!important;margin:4px 0 6px!important;padding:3px 0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+  #p-calc .room-card .dd-arr{font-size:15px!important;line-height:1!important;font-family:system-ui,sans-serif!important}
+  #p-calc .room-card .room-calc-actions {margin-top:8px!important}
+  #p-calc .room-card #workflow-calc-btn {height:auto!important;padding:10px 16px!important;min-height:44px!important}
+  #p-calc .calc-workflow-card .calc-workflow-chip {padding:9px 12px!important;gap:2px!important}
+  #p-calc .calc-workflow-card .calc-workflow-chip span {font-size:11px!important;letter-spacing:0!important}
+  #p-calc .calc-workflow-card .calc-workflow-chip strong {font-size:16px!important}
+  #p-calc .calc-workflow-card .calc-workflow-empty {padding:12px!important;gap:4px!important}
+  #p-calc #clarity-results-panel[data-empty=true] ~ .calc-workflow-card #calc-workflow-summary {display:none!important}
+  #p-calc:has(#clarity-results-panel[data-empty=false]) .workspace-design-steps li:first-child {border-bottom-color:transparent;color:var(--tm)}
+  #p-calc:has(#clarity-results-panel[data-empty=false]) .workspace-design-steps li:nth-child(2) {border-bottom:3px solid var(--palette-sky);color:var(--tb)}
+  @media(min-width:1200px){
+    .desktop-shell .desktop-sidebar .desktop-nav-item {min-height:48px!important;padding-block:10px!important;line-height:1.35!important;font-size:14px!important}
+    .desktop-shell .desktop-sidebar-nav {gap:7px!important}
+    .desktop-shell .desktop-topbar {padding:10px 16px!important;gap:12px!important}
+    .desktop-shell .desktop-topbar-field {gap:2px!important}
+    .desktop-shell .desktop-topbar-label {margin:0!important;min-height:0!important}
+    .desktop-shell .desktop-topbar-input {height:40px!important;min-height:40px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc.panel.on {gap:10px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card {padding:12px 16px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-top-row {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card .input-head {margin-bottom:8px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card .room-top-row :is(.ifield-wrap,.dd-btn) {min-height:42px!important;padding-inline:8px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card .dim-grid {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card .advanced-inputs {padding:8px!important;margin:6px 0!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card .advanced-row-three {gap:8px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .calc-workflow-summary {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  }
+}
+
+@media screen {
+  #p-equipment .equipment-catalogue-workspace>.equipment-stats{border:1px solid var(--b);border-radius:7px;background:var(--s1)!important;gap:0!important;padding:4px!important}
+  #p-equipment .equipment-catalogue-workspace .equip-stat{min-height:56px!important;padding:8px 12px!important;border:0!important;border-inline-end:1px solid var(--b)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+  #p-equipment .equipment-catalogue-workspace .equip-stat:last-child{border-inline-end:0!important}
+  #p-equipment .equipment-catalogue-workspace .equip-stat strong{font-size:21px!important}
+  .desktop-shell .panel .project-context-summary .project-context-metrics>.project-counter{min-height:72px!important;padding:10px 12px!important;border-radius:6px!important;gap:3px!important}
+  .desktop-shell .panel .project-context-summary .project-context-metrics>.project-counter strong{font-size:23px!important}
+  .desktop-shell .panel .project-context-summary .project-context-status{margin-top:7px!important;padding-block:6px!important}
+  @media(min-width:1440px){
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-top-row {grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr)!important;gap:8px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .ifield-wrap.horizontal-stepper {gap:5px!important;padding-inline:6px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .ifield-wrap.horizontal-stepper .qbtn {width:28px!important;flex-basis:28px!important;height:30px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc #room-count-stepper .count-like-input,
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc #persons-stepper .count-like-input{min-width:30px!important}
+  }
+  @media(max-width:819px){
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc.panel.on {display:grid!important;gap:12px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card .advanced-row-three {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-card .advanced-row-three>div:first-child {grid-column:1/-1}
+    #p-calc .room-card .advanced-row-three select{width:100%!important;min-width:0!important;font-size:16px!important}
+    #p-calc .room-card .advanced-row-three .ifield-wrap{min-width:0}
+    #p-equipment .equipment-catalogue-workspace .equip-stat{border-bottom:1px solid var(--b)!important}
+    #p-equipment .equipment-catalogue-workspace .equip-stat:nth-child(2n){border-inline-end:0!important}
+    #p-equipment .equipment-catalogue-workspace .equip-stat:nth-last-child(-n+2){border-bottom:0!important}
+  }
+  @media(max-width:374px){
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc .room-top-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #p-calc .room-card .devices-card-inline{grid-template-columns:minmax(0,1fr)}
+    #p-calc .room-card .devices-card-inline>.add-btn{grid-column:1;grid-row:2;justify-self:start}
+  }
+}

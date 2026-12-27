@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="./theme-palette.css?v=20261226-logo">
 <link rel="stylesheet" href="./mobile.css?v=20261129a">
 <link rel="stylesheet" href="./pwa.css?v=20261129pwa">
+<link rel="stylesheet" href="./workspace-clarity.css?v=20261227-noslop">
 <script src="./js/pwa-ui.js?v=20261129pwa" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
@@ -133,24 +134,16 @@
 
   <!-- CALC PANEL -->
   <div class="panel on" id="p-calc">
-    <div class="dash results-dash">
-      <div class="results-head">
-        <div>
-          <div class="results-kicker" id="results-kicker">نتائج المشروع</div>
-          <div class="results-caption" id="results-caption">تتحدث النتائج بعد حساب الغرف واختيار الوحدات.</div>
-        </div>
-        <div class="results-mode-toggle" aria-label="????? ??? ???????">
-          <button type="button" class="results-mode-btn" id="results-mode-last" onclick="setResultsMode('last')">آخر غرفة</button>
-          <button type="button" class="results-mode-btn on" id="results-mode-total" onclick="setResultsMode('total')">إجمالي المشروع</button>
-        </div>
-      </div>
-      <div class="dash-grid">
-        <div class="met p"><div class="met-lbl" id="ml-tr">Cooling Load</div><div class="met-val" id="vtr">0.00</div><div class="met-unit">TON (TR)</div></div>
-        <div class="met g"><div class="met-lbl" id="ml-cfm">Supply CFM</div><div class="met-val" id="vcfm">0</div><div class="met-unit">CFM</div></div>
-        <div class="met am"><div class="met-lbl" id="ml-btu">Heat Load</div><div class="met-val" id="vbtu">0</div><div class="met-unit">BTU/h</div></div>
-        <div class="met"><div class="met-lbl" id="ml-mkt">Market BTU</div><div class="met-val" id="vmkt">0</div><div class="met-unit">BTU (Mkt)</div></div>
-      </div>
-    </div>
+    <header class="workspace-design-head">
+      <div><h1 id="clarity-project-title">تصميم المشروع</h1><p id="clarity-project-note">أدخل بيانات الغرفة، احسب الحمل، ثم اختر الوحدة.</p></div>
+      <span class="workspace-design-badge" id="clarity-preliminary">حساب أولي</span>
+      <ol class="workspace-design-steps" aria-label="Project workflow">
+        <li id="clarity-step-room">١ بيانات الغرفة</li>
+        <li id="clarity-step-load">٢ حساب الأحمال</li>
+        <li id="clarity-step-equipment">٣ اختيار الوحدات</li>
+        <li id="clarity-step-report">٤ التقرير وعرض السعر</li>
+      </ol>
+    </header>
     <div class="card input-card room-card">
       <div class="input-head">
         <div>
@@ -164,7 +157,7 @@
         <div class="dd-wrap">
           <div class="lbl" id="lbl-type">Room Type</div>
           <div class="dd-btn" id="f-type" onclick="toggleDD('dd-room')">
-            <span id="dt" style="font-size:13px">—</span><span class="dd-arr">?</span>
+            <span id="dt" style="font-size:13px">—</span><span class="dd-arr" aria-hidden="true">⌄</span>
           </div>
           <div class="dd-menu" id="dd-room">
 <div class="dd-cat-hdr">General / ???</div>
@@ -278,10 +271,10 @@
           <div class="lbl" id="lbl-height">Height (m)</div>
           <div class="ifield-wrap dim-field"><input class="ninput" id="inp-height" type="text" inputmode="decimal" pattern="[0-9?-??-?.,?]*" placeholder="0.0" oninput="onDimInput()"><span class="unit-chip">m</span></div>
         </div>
-      </div>
-      <div class="row1">
-        <div class="lbl" id="lbl-vol">Calculated Volume</div>
-        <div class="ifield-wrap calc-volume-wrap"><input class="ninput calculated-volume-input" id="inp-vol" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0.0" oninput="onVolInput()" readonly><span class="unit-chip">m³</span></div>
+        <div class="room-volume-field">
+          <div class="lbl" id="lbl-vol">Calculated Volume</div>
+          <div class="ifield-wrap calc-volume-wrap"><input class="ninput calculated-volume-input" id="inp-vol" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0.0" oninput="onVolInput()" readonly><span class="unit-chip">m³</span></div>
+        </div>
       </div>
       <div class="devices-card-inline">
         <div class="input-head devices-inline-head">
@@ -293,7 +286,7 @@
         </div>
         <div class="sec-ttl" id="st-dev">DEVICES</div>
         <div id="dev-list"></div>
-        <button class="add-btn" style="margin-top:8px" onclick="openModal()">? <span id="lbl-add">+ ????? ????</span></button>
+        <button class="add-btn" style="margin-top:8px" onclick="openModal()"><span id="lbl-add">+ ????? ????</span></button>
         <div class="dev-total" id="dev-total" style="display:none;margin-top:8px">
           <span id="lbl-dtot">?????? ??? ???????</span>
           <span id="val-dtot" style="font-weight:700;font-family:var(--fm)">0 BTU/h</span>
@@ -337,6 +330,25 @@
       </div>
     </div>
 
+    <div class="dash results-dash" id="clarity-results-panel" data-empty="true">
+      <div class="results-head">
+        <div>
+          <div class="results-kicker" id="results-kicker">نتائج المشروع</div>
+          <div class="results-caption" id="results-caption">تتحدث النتائج بعد حساب الغرف واختيار الوحدات.</div>
+        </div>
+        <div class="results-mode-toggle" role="group" aria-label="Results scope">
+          <button type="button" class="results-mode-btn" id="results-mode-last" aria-pressed="false" onclick="setResultsMode('last')">آخر غرفة</button>
+          <button type="button" class="results-mode-btn on" id="results-mode-total" aria-pressed="true" onclick="setResultsMode('total')">إجمالي المشروع</button>
+        </div>
+      </div>
+      <div class="clarity-results-status" id="clarity-results-status" role="status">لم يتم الحساب</div>
+      <div class="dash-grid">
+        <div class="met p"><div class="met-lbl" id="ml-tr">Cooling Load</div><div class="met-val" id="vtr">—</div><div class="met-unit">TON (TR)</div></div>
+        <div class="met g"><div class="met-lbl" id="ml-cfm">Supply CFM</div><div class="met-val" id="vcfm">—</div><div class="met-unit">CFM</div></div>
+        <div class="met am"><div class="met-lbl" id="ml-btu">Heat Load</div><div class="met-val" id="vbtu">—</div><div class="met-unit">BTU/h</div></div>
+        <div class="met"><div class="met-lbl" id="ml-mkt">Market BTU</div><div class="met-val" id="vmkt">—</div><div class="met-unit">BTU (Mkt)</div></div>
+      </div>
+    </div>
     <div class="card home-project-summary-card" id="home-project-summary-card" style="display:none">
       <div class="input-head">
         <div>
@@ -1481,7 +1493,7 @@
 <script src="./modules/hvac-design-copilot.js?v=20261001a"></script>
 
 <!-- Legacy app logic (deferred — overwrites module globals with live-state versions) -->
-<script src="./app.js?v=20261223-report-export-integrity-quote-preserve" defer></script>
+<script src="./app.js?v=20261223-report-export-integrity-quote-preserve-20261227-noslop" defer></script>
 <script>window.showAirCalcAccount=function(){var overlay=document.getElementById("auth-overlay");if(window.openAuthModal){window.openAuthModal();return;}if(overlay){overlay.classList.remove("hidden");var email=document.getElementById("auth-email");if(email)email.focus();}};</script>
 <script defer src="./js/firebase-auth.js?v=20260915c"></script>
 <script src="./data.bootstrap.js?v=20260525a"></script>
