@@ -1,4 +1,4 @@
-/* Modern left desktop navigation. Mobile route buttons were already cloned by mobile-workspace.js. */
+/* Modern direction-aware desktop navigation. Mobile route buttons were already cloned by mobile-workspace.js. */
 (function(){
  'use strict';
  function init(){
@@ -44,7 +44,9 @@
    var label=ar?(collapsed?'فتح القائمة':'طي القائمة'):(collapsed?'Expand sidebar':'Collapse sidebar');
    toggle.setAttribute('aria-label',label);toggle.title=label;toggle.setAttribute('aria-expanded',String(!collapsed));
    var path=arrow&&arrow.querySelector('path');
-   if(path)path.setAttribute('d',collapsed?'m9.5 6 6 6-6 6':'m14.5 6-6 6 6 6');
+   var right=document.documentElement.dir==='rtl';
+   if(path)path.setAttribute('d',(right?!collapsed:collapsed)?'m9.5 6 6 6-6 6':'m14.5 6-6 6 6 6');
+   var rail=arrow&&arrow.querySelectorAll('path')[1];if(rail)rail.setAttribute('d',right?'M20 4v16':'M4 4v16');
    routes.forEach(function(route){var b=document.getElementById('dni-'+route[0]);if(!b)return;var name=b.querySelector('.desktop-nav-label');if(name){b.title=name.textContent.trim();b.setAttribute('aria-label',name.textContent.trim());}});
    decorateRoomActions();
   }
