@@ -37,7 +37,8 @@
 <link rel="stylesheet" href="./theme-palette.css?v=20261226-logo">
 <link rel="stylesheet" href="./mobile.css?v=20261129a">
 <link rel="stylesheet" href="./pwa.css?v=20261129pwa">
-<link rel="stylesheet" href="./workspace-clarity.css?v=20261227-noslop">
+<link rel="stylesheet" href="./workspace-clarity.css?v=20261227-noslop" media="screen and (max-width:819px)">
+<link rel="stylesheet" href="./desktop-restore.css?v=20261227-desktop">
 <link rel="stylesheet" href="./mobile-lite.css?v=20261227-lite">
 <script src="./js/pwa-ui.js?v=20261129pwa" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -1494,7 +1495,7 @@
 <script src="./modules/hvac-design-copilot.js?v=20261001a"></script>
 
 <!-- Legacy app logic (deferred — overwrites module globals with live-state versions) -->
-<script src="./app.js?v=20261223-report-export-integrity-quote-preserve-20261227-noslop" defer></script>
+<script src="./app.js?v=20261223-report-export-integrity-quote-preserve-20261227-noslop-desktop" defer></script>
 <script>window.showAirCalcAccount=function(){var overlay=document.getElementById("auth-overlay");if(window.openAuthModal){window.openAuthModal();return;}if(overlay){overlay.classList.remove("hidden");var email=document.getElementById("auth-email");if(email)email.focus();}};</script>
 <script defer src="./js/firebase-auth.js?v=20260915c"></script>
 <script src="./data.bootstrap.js?v=20260525a"></script>
@@ -1502,7 +1503,8 @@
 <!-- Bootstrap (deferred — runs after app.js defines loadAppData/initApp) -->
 <script src="./main.js?v=20261103a" defer></script>
 <script src="./js/mobile-workspace.js?v=20261129a" defer></script>
-<script src="./js/mobile-lite.js?v=20261227-lite" defer></script>
+<script src="./js/mobile-lite.js?v=20261227-lite-desktop" defer></script>
+<script src="./js/desktop-sidebar.js?v=20261227-left" defer></script>
 </body>
 </html>
 

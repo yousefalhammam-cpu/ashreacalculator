@@ -46,6 +46,7 @@
       });
     }
     var calcButton=document.getElementById('workflow-calc-btn'), results=document.getElementById('clarity-results-panel');
+    var dimensions=document.getElementById('dim-grid'),volume=room.querySelector('.room-volume-field');
     if(calcButton&&results){
       calcButton.addEventListener('click',function(){
         if(!media.matches||!Array.isArray(window.hist))return;
@@ -128,6 +129,9 @@
       var active=media.matches;
       shell.classList.toggle('mobile-lite-active',active);
       if(active){
+        // Restore the already-published v47 mobile DOM when returning from desktop.
+        if(results&&room.nextElementSibling!==results)room.insertAdjacentElement('afterend',results);
+        if(volume&&dimensions&&volume.parentNode!==dimensions){dimensions.appendChild(volume);volume.classList.remove('row1');}
         if(devices&&devices.parentNode!==options){room.insertBefore(options,devMarker);options.appendChild(devices);}
         if(advanced&&advanced.parentNode!==options){if(!options.parentNode)room.insertBefore(options,advMarker);options.appendChild(advanced);}
         if(!topbar.hasAttribute('data-mobile-lite-open'))topbar.setAttribute('data-mobile-lite-open','false');
@@ -137,9 +141,13 @@
         if(devices&&devices.parentNode===options)devMarker.parentNode.insertBefore(devices,devMarker.nextSibling);
         if(advanced&&advanced.parentNode===options)advMarker.parentNode.insertBefore(advanced,advMarker.nextSibling);
         if(options.parentNode)options.remove();
+        // Desktop uses the previous v45 arrangement and stylesheet; mobile is unchanged.
+        if(results&&results.nextElementSibling!==room)room.parentNode.insertBefore(results,room);
+        if(volume&&dimensions){if(volume.parentNode===dimensions)dimensions.insertAdjacentElement('afterend',volume);volume.classList.add('row1');}
         topbar.removeAttribute('data-mobile-lite-open');
         project.setAttribute('aria-expanded','false');
       }
+      if(typeof window.syncDesktopWorkflowPlacement==='function')window.syncDesktopWorkflowPlacement();
       syncText();
     }
     // The native mobile nav already mirrors the original page controls; only presentation changes.

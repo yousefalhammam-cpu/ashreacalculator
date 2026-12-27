@@ -2,8 +2,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const js=read('js/mobile-lite.js'),css=read('mobile-lite.css'),html=read('app/index.html'),sw=read('sw.js');
-assert(html.includes('./js/mobile-lite.js?v=20261227-lite')&&html.includes('./mobile-lite.css?v=20261227-lite'));
-assert(sw.includes('aircalcpro-v47-mobile-lite')&&sw.includes("'./js/mobile-lite.js'")&&sw.includes("'./mobile-lite.css'"));
+assert(html.includes('./js/mobile-lite.js?v=20261227-lite-')&&html.includes('./mobile-lite.css?v=20261227-lite'));
+assert(/aircalcpro-v\d+-[a-z-]+/.test(sw)&&sw.includes("'./js/mobile-lite.js'")&&sw.includes("'./mobile-lite.css'"));
 assert(css.includes('@media screen and (max-width:819px)')&&css.includes('@media print'));
 assert(css.includes('env(safe-area-inset-bottom)')&&css.includes('data-mobile-lite-expanded=false'));
 assert(js.includes('لتجربة كاملة، يُنصح باستخدام الكمبيوتر.')&&js.includes('For the full experience, we recommend a computer.'));

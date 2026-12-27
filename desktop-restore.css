@@ -1,0 +1,96 @@
+/* Restore the approved v45 desktop visual system. The responsive mobile-lite interface retains v47. */
+@media screen and (min-width:820px){
+  #p-calc .workspace-design-head,
+  #p-calc .clarity-results-status {display:none!important}
+}
+@media print {
+  #p-calc .workspace-design-head,
+  #p-calc .clarity-results-status {display:none!important}
+}
+
+/* Only the left desktop rail is redesigned. The previous v45 content layouts stay in place. */
+@media screen and (min-width:820px) {
+  html .desktop-shell .desktop-sidebar {
+    left:0!important;right:auto!important;border-inline:0!important;border-right:1px solid #2f5368!important;
+    background:#09283d!important;background-image:none!important;box-shadow:none!important;
+    padding:18px 15px!important;gap:22px!important;direction:inherit;
+  }
+  html[dir] .desktop-shell>.app,
+  html[dir] .desktop-shell:not(.sidebar-collapsed)>.app{
+    margin-left:280px!important;margin-right:0!important;
+  }
+  html[dir] .desktop-shell.sidebar-collapsed>.app{margin-left:72px!important;margin-right:0!important}
+  .desktop-shell .desktop-sidebar-head {gap:8px!important;align-items:center!important}
+  .desktop-shell .desktop-sidebar-brand {gap:8px!important}
+  .desktop-shell .desktop-sidebar-toggle {
+    width:38px!important;height:38px!important;flex:0 0 38px;border-radius:8px!important;
+    background:#133c52!important;border:1px solid #325e73!important;color:#e2f3fb!important;box-shadow:none!important;
+  }
+  .desktop-shell .desktop-sidebar-toggle:hover {background:#1d4f68!important;border-color:#38b6ff!important}
+  .desktop-shell .desktop-sidebar-toggle svg {width:19px!important;height:19px!important;stroke:currentColor!important;stroke-width:1.8!important}
+  .desktop-shell .desktop-sidebar-nav {gap:6px!important}
+  .desktop-shell .desktop-sidebar .desktop-nav-item{
+    grid-template-columns:25px minmax(0,1fr);gap:11px!important;min-height:48px!important;
+    padding:10px 12px!important;font-size:15px!important;font-weight:700;line-height:1.45!important;
+    border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;
+    color:#c5dfed!important;box-shadow:none!important;transform:none!important;
+    transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease!important;
+  }
+  .desktop-shell .desktop-sidebar .desktop-nav-item .desktop-nav-ico{
+    width:25px!important;height:25px!important;background:transparent!important;border:0!important;border-radius:0!important;color:inherit!important;
+  }
+  .desktop-shell .desktop-sidebar .desktop-nav-item .desktop-nav-ico svg {width:23px!important;height:23px!important;stroke:currentColor!important;stroke-width:1.75!important;opacity:1!important}
+  .desktop-shell .desktop-sidebar .desktop-nav-item:hover{background:#153f55!important;color:#f1fbff!important}
+  .desktop-shell .desktop-sidebar .desktop-nav-item.on{
+    background:#38b6ff!important;color:#09283d!important;border-color:#38b6ff!important;
+  }
+  .desktop-shell .desktop-sidebar .desktop-nav-item.on .desktop-nav-ico svg{stroke:#09283d!important;stroke-width:1.9!important}
+  .desktop-shell .desktop-sidebar-toggle:focus-visible,
+  .desktop-shell .desktop-sidebar .desktop-nav-item:focus-visible{outline:2px solid #c0ff72!important;outline-offset:2px!important}
+  .desktop-shell .desktop-sidebar-foot{border-radius:9px!important;box-shadow:none!important}
+  .desktop-shell .desktop-sidebar-help{border-radius:7px!important}
+  .desktop-shell.sidebar-collapsed .desktop-sidebar {padding:14px 9px!important;gap:18px!important}
+  .desktop-shell.sidebar-collapsed .desktop-sidebar-head {flex-direction:column!important;gap:12px!important}
+  .desktop-shell.sidebar-collapsed .desktop-sidebar-logo{width:32px!important;height:32px!important}
+  .desktop-shell.sidebar-collapsed .desktop-sidebar .desktop-nav-item {grid-template-columns:1fr!important;justify-items:center!important;padding-inline:0!important;min-height:46px!important}
+  .desktop-shell.sidebar-collapsed .desktop-sidebar-foot {padding:8px 4px!important}
+  @media(max-width:1099px){
+    html[dir] .desktop-shell .desktop-sidebar{width:84px!important;padding:14px 9px!important}
+    html[dir] .desktop-shell>.app,html[dir] .desktop-shell:not(.sidebar-collapsed)>.app,html[dir] .desktop-shell.sidebar-collapsed>.app{margin-left:84px!important;margin-right:0!important}
+    .desktop-shell .desktop-sidebar-head{flex-direction:column!important;gap:10px!important}
+    .desktop-shell .desktop-sidebar-toggle{display:none!important}
+    .desktop-shell .desktop-sidebar .desktop-nav-item{grid-template-columns:1fr!important;justify-items:center!important;padding-inline:0!important}
+    .desktop-shell .desktop-sidebar-foot{padding:8px 4px!important}
+  }
+  @media(prefers-reduced-motion:reduce){.desktop-shell .desktop-sidebar .desktop-nav-item{transition:none!important}}
+}
+
+.desktop-room-action-icon,.desktop-room-action-label {display:none!important}
+@media screen and (min-width:820px){
+  .desktop-shell .assignment-room-head-main {flex-wrap:wrap!important;gap:8px!important}
+  .desktop-shell .assignment-room-actions {display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+  .desktop-shell .assignment-room-actions .assignment-room-icon-btn {
+    display:inline-flex!important;align-items:center;justify-content:center;gap:6px!important;
+    width:auto!important;min-width:70px;min-height:36px!important;height:36px!important;padding:6px 10px!important;
+    font:inherit;font-size:13px;font-weight:650;line-height:1;border-radius:7px!important;
+    border:1px solid var(--b)!important;background:var(--s1)!important;color:var(--tb)!important;box-shadow:none!important;
+    white-space:nowrap;
+  }
+  .desktop-shell .assignment-room-actions .assignment-room-icon-btn .original-room-action-icon {display:none!important}
+  .desktop-shell .assignment-room-actions .assignment-room-icon-btn .desktop-room-action-icon {display:block!important;width:18px!important;height:18px!important;stroke:currentColor!important;stroke-width:1.8!important}
+  .desktop-shell .assignment-room-actions .assignment-room-icon-btn .desktop-room-action-label {display:inline!important;color:inherit!important;font-size:12px!important;line-height:1.25!important;font-weight:700}
+  .desktop-shell .assignment-room-actions .assignment-room-icon-btn:hover {background:var(--s2)!important;border-color:var(--palette-sky)!important;transform:none!important}
+  .desktop-shell .assignment-room-actions .assignment-room-icon-btn.danger {color:var(--r)!important;border-color:var(--r)!important;background:var(--rd)!important}
+  .desktop-shell .assignment-room-actions .assignment-room-icon-btn.danger:hover{border-color:var(--r)!important}
+  /* v45's hard minimum two-column widths could overlap the rail; retain its proportions without clipping. */
+  @media(min-width:1280px){
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc.panel.on{
+      grid-template-columns:minmax(0,.9fr) minmax(0,1.18fr)!important
+    }
+    .desktop-shell #p-calc :is(.room-card,.calc-workflow-card){min-width:0!important}
+  }
+  @media(min-width:1100px) and (max-width:1279px){
+    .desktop-shell .workspace-shell.desktop-page-dashboard #p-calc.panel.on{grid-template-columns:minmax(0,1fr)!important}
+    .desktop-shell #p-calc :is(.room-card,.calc-workflow-card){grid-column:1/-1!important;min-width:0!important}
+  }
+}

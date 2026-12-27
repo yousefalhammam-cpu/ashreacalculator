@@ -7803,7 +7803,7 @@ function syncDesktopWorkflowPlacement(){
   var roomCard = calcPanel ? calcPanel.querySelector('.room-card') : null;
   if(!workflow || !calcPanel || !roomCard) return;
   var results=G('clarity-results-panel');
-  var anchor=results && results.parentNode===calcPanel ? results : roomCard;
+  var anchor=window.innerWidth<820 && results && results.parentNode===calcPanel ? results : roomCard;
   if(workflow.parentNode !== calcPanel || anchor.nextElementSibling !== workflow){
     anchor.insertAdjacentElement('afterend', workflow);
   }
