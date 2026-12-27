@@ -9,6 +9,7 @@ assert(css.includes('env(safe-area-inset-bottom)')&&css.includes('data-mobile-li
 assert(js.includes('لتجربة كاملة، يُنصح باستخدام الكمبيوتر.')&&js.includes('For the full experience, we recommend a computer.'));
 assert(js.includes("id:'tech'")&&js.includes("id:'hist'")&&js.includes("id:'settings'")&&js.includes('aria-expanded')&&js.includes('prefers-reduced-motion'));
 assert(css.includes('backdrop-filter')&&css.includes('prefers-reduced-transparency')&&js.includes('mobile-glass-nav'));
+assert.deepEqual(Array.from(js.matchAll(/\{id:'([^']+)'/g),m=>m[1]),['dashboard','equipment','tech','hist','projects','settings'],'journey order');
 assert(js.includes('devMarker.parentNode.insertBefore(devices,devMarker.nextSibling)')&&js.includes('advMarker.parentNode.insertBefore(advanced,advMarker.nextSibling)'),'desktop DOM restored');
 assert(!js.includes('localStorage')&&!js.includes('fetch(')&&!js.includes('doCalc(')&&!js.includes('save()'),'presentation does not implement or mutate calculation or storage');
 assert(!read('index.html').includes('mobile-lite')&&!read('pricing.html').includes('mobile-lite'));

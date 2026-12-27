@@ -65,9 +65,9 @@
     var routes=[
       {id:'dashboard',ar:'الحساب',en:'Calculate',arFull:'حاسبة التكييف',enFull:'HVAC calculator',icon:'<rect x="5" y="2.8" width="14" height="18.4" rx="3"/><path d="M8.5 6.7h7M9 11h.01M15 11h.01M9 15h.01M15 15h.01M9 18h.01M15 18h.01" stroke-linecap="round" stroke-width="2.3"/>'},
       {id:'equipment',ar:'الوحدات',en:'Units',arFull:'قاعدة وحدات التكييف',enFull:'Equipment database',icon:'<rect x="2.5" y="4.5" width="19" height="12.4" rx="3"/><path d="M5.5 12.5h13M7 19h10M17.5 8.5h.01" stroke-linecap="round"/>'},
-      {id:'projects',ar:'المشاريع',en:'Projects',arFull:'المشاريع المحفوظة',enFull:'Saved projects',icon:'<path d="M3 7.5V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 9h18"/>'},
       {id:'tech',ar:'التقرير',en:'Report',arFull:'التقرير الفني',enFull:'Technical report',icon:'<path d="M7 3h6.5L19 8.5V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M13 3v6h6M8.5 13h7M8.5 16.5h7"/>'},
       {id:'hist',ar:'السعر',en:'Quote',arFull:'عرض السعر التجاري',enFull:'Commercial quotation',icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 7h6M9 11h6M9 15h4" />'},
+      {id:'projects',ar:'المشاريع',en:'Projects',arFull:'المشاريع المحفوظة',enFull:'Saved projects',icon:'<path d="M3 7.5V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 9h18"/>'},
       {id:'settings',ar:'الضبط',en:'Settings',arFull:'الإعدادات',enFull:'Settings',icon:'<path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'}
     ];
     nav.classList.add('mobile-glass-nav');
