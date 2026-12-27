@@ -61,29 +61,28 @@
         },220);
       },true);
     }
-    var extras=el('div','mobile-lite-extra-menu','mobile-lite-extra-menu');extras.hidden=true;
-    var extrasTitle=el('div','mobile-lite-menu-title','mobile-lite-menu-title');extras.appendChild(extrasTitle);
-    var more=button('mobile-lite-more','mobile-lite-more');more.setAttribute('aria-expanded','false');more.setAttribute('aria-controls',extras.id);
-    var moreIcon=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    moreIcon.setAttribute('viewBox','0 0 24 24');moreIcon.setAttribute('aria-hidden','true');moreIcon.innerHTML='<circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/>';
-    var moreLabel=el('span',null,'mobile-nav-label');more.appendChild(moreIcon);more.appendChild(moreLabel);
-    var extraButtons=['tech','hist','settings'].map(function(x){return document.getElementById('mobile-nav-'+x);}).filter(Boolean);
-    extraButtons.forEach(function(b){extras.appendChild(b);b.addEventListener('click',function(){closeMore(false);});});
-    nav.appendChild(more);nav.appendChild(extras);
+    // Six original routes, now direct, with purpose-built, consistent outline icons.
+    var routes=[
+      {id:'dashboard',ar:'الحساب',en:'Calculate',arFull:'حاسبة التكييف',enFull:'HVAC calculator',icon:'<rect x="5" y="2.8" width="14" height="18.4" rx="3"/><path d="M8.5 6.7h7M9 11h.01M15 11h.01M9 15h.01M15 15h.01M9 18h.01M15 18h.01" stroke-linecap="round" stroke-width="2.3"/>'},
+      {id:'equipment',ar:'الوحدات',en:'Units',arFull:'قاعدة وحدات التكييف',enFull:'Equipment database',icon:'<rect x="2.5" y="4.5" width="19" height="12.4" rx="3"/><path d="M5.5 12.5h13M7 19h10M17.5 8.5h.01" stroke-linecap="round"/>'},
+      {id:'projects',ar:'المشاريع',en:'Projects',arFull:'المشاريع المحفوظة',enFull:'Saved projects',icon:'<path d="M3 7.5V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 9h18"/>'},
+      {id:'tech',ar:'التقرير',en:'Report',arFull:'التقرير الفني',enFull:'Technical report',icon:'<path d="M7 3h6.5L19 8.5V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M13 3v6h6M8.5 13h7M8.5 16.5h7"/>'},
+      {id:'hist',ar:'السعر',en:'Quote',arFull:'عرض السعر التجاري',enFull:'Commercial quotation',icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 7h6M9 11h6M9 15h4" />'},
+      {id:'settings',ar:'الضبط',en:'Settings',arFull:'الإعدادات',enFull:'Settings',icon:'<path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'}
+    ];
+    nav.classList.add('mobile-glass-nav');
+    routes.forEach(function(route){
+      var b=document.getElementById('mobile-nav-'+route.id);if(!b)return;
+      var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.65');
+      svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+      svg.innerHTML=route.icon;
+      var original=b.querySelector('svg');if(original)original.replaceWith(svg);else b.insertBefore(svg,b.firstChild);
+      nav.appendChild(b);
+      route.button=b;route.label=b.querySelector('.mobile-nav-label');
+    });
     function isArabic(){return document.documentElement.lang!=='en';}
-    function menuOpen(){return !extras.hidden;}
-    function closeMore(focus){
-      extras.hidden=true;more.setAttribute('aria-expanded','false');
-      if(focus&&media.matches)more.focus();
-    }
-    function openMore(){
-      if(!media.matches)return;
-      extras.hidden=false;more.setAttribute('aria-expanded','true');
-      if(extraButtons[0])extraButtons[0].focus();
-    }
-    more.addEventListener('click',function(){if(menuOpen())closeMore(false);else openMore();});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menuOpen())closeMore(true);});
-    document.addEventListener('click',function(e){if(menuOpen()&&!extras.contains(e.target)&&!more.contains(e.target))closeMore(false);});
     lang.addEventListener('click',function(){var target=document.getElementById('desktop-lang-btn');if(target)target.click();});
     project.addEventListener('click',function(){
       var open=topbar.getAttribute('data-mobile-lite-open')!=='true';
@@ -113,15 +112,15 @@
       project.setAttribute('aria-label',ar?'بيانات المشروع والحفظ والحساب':'Project details, save and account');
       setText(lang,ar?'EN':'AR');lang.setAttribute('aria-label',ar?'English':'العربية');
       setText(summaryName,ar?'العزل والأجهزة':'Insulation & devices');
-      setText(moreLabel,ar?'المزيد':'More');setText(extrasTitle,ar?'الأدوات المتقدمة':'Advanced tools');
       setText(manageTitle,ar?'إدارة الغرف والوحدات':'Rooms & units');
       var count=Array.isArray(window.hist)?window.hist.reduce(function(sum,row){return sum+Math.max(1,Number(row.roomCount)||1);},0):0;
       setText(manageCount,(ar?'الغرف: ':'Rooms: ')+count);
-      setText(document.querySelector('#mobile-nav-dashboard .mobile-nav-label'),ar?'الحساب':'Calculate');
-      setText(document.querySelector('#mobile-nav-equipment .mobile-nav-label'),ar?'الوحدات':'Equipment');
-      setText(document.querySelector('#mobile-nav-projects .mobile-nav-label'),ar?'المشاريع':'Projects');
-      var current=extraButtons.some(function(b){return b.getAttribute('aria-current')==='page';});
-      if(more.getAttribute('data-current')!==String(current))more.setAttribute('data-current',String(current));
+      routes.forEach(function(route){
+        if(!route.button)return;
+        setText(route.label,ar?route.ar:route.en);
+        var full=ar?route.arFull:route.enFull;
+        if(route.button.getAttribute('aria-label')!==full)route.button.setAttribute('aria-label',full);
+      });
       updateOptions();
     }
     function layout(){
@@ -133,7 +132,6 @@
         if(!topbar.hasAttribute('data-mobile-lite-open'))topbar.setAttribute('data-mobile-lite-open','false');
         project.setAttribute('aria-expanded',topbar.getAttribute('data-mobile-lite-open')==='true'?'true':'false');
       }else{
-        closeMore(false);
         if(devices&&devices.parentNode===options)devMarker.parentNode.insertBefore(devices,devMarker.nextSibling);
         if(advanced&&advanced.parentNode===options)advMarker.parentNode.insertBefore(advanced,advMarker.nextSibling);
         if(options.parentNode)options.remove();
@@ -144,8 +142,7 @@
     }
     // The native mobile nav already mirrors the original page controls; only presentation changes.
     var navObserver=new MutationObserver(syncText);
-    extraButtons.forEach(function(b){navObserver.observe(b,{attributes:true,attributeFilter:['aria-current']});});
-    ['dashboard','equipment','projects'].forEach(function(k){var b=document.getElementById('mobile-nav-'+k);if(b)navObserver.observe(b,{subtree:true,childList:true,characterData:true});});
+    routes.forEach(function(route){if(route.button)navObserver.observe(route.button,{subtree:true,childList:true,characterData:true});});
     var langObserver=new MutationObserver(syncText);langObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     var devList=document.getElementById('dev-list'),devTotal=document.getElementById('dev-total');
     var optionsObserver=new MutationObserver(updateOptions);

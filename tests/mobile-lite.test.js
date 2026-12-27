@@ -2,12 +2,13 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const js=read('js/mobile-lite.js'),css=read('mobile-lite.css'),html=read('app/index.html'),sw=read('sw.js');
-assert(html.includes('./js/mobile-lite.js?v=20261227-lite')&&html.includes('./mobile-lite.css?v=20261227-lite'));
-assert(sw.includes('aircalcpro-v47-mobile-lite')&&sw.includes("'./js/mobile-lite.js'")&&sw.includes("'./mobile-lite.css'"));
+assert(html.includes('./js/mobile-lite.js?v=20261227-glass')&&html.includes('./mobile-lite.css?v=20261227-glass'));
+assert(sw.includes('aircalcpro-v48-mobile-glass')&&sw.includes("'./js/mobile-lite.js'")&&sw.includes("'./mobile-lite.css'"));
 assert(css.includes('@media screen and (max-width:819px)')&&css.includes('@media print'));
 assert(css.includes('env(safe-area-inset-bottom)')&&css.includes('data-mobile-lite-expanded=false'));
 assert(js.includes('لتجربة كاملة، يُنصح باستخدام الكمبيوتر.')&&js.includes('For the full experience, we recommend a computer.'));
-assert(js.includes("['tech','hist','settings']")&&js.includes('aria-expanded')&&js.includes('prefers-reduced-motion'));
+assert(js.includes("id:'tech'")&&js.includes("id:'hist'")&&js.includes("id:'settings'")&&js.includes('aria-expanded')&&js.includes('prefers-reduced-motion'));
+assert(css.includes('backdrop-filter')&&css.includes('prefers-reduced-transparency')&&js.includes('mobile-glass-nav'));
 assert(js.includes('devMarker.parentNode.insertBefore(devices,devMarker.nextSibling)')&&js.includes('advMarker.parentNode.insertBefore(advanced,advMarker.nextSibling)'),'desktop DOM restored');
 assert(!js.includes('localStorage')&&!js.includes('fetch(')&&!js.includes('doCalc(')&&!js.includes('save()'),'presentation does not implement or mutate calculation or storage');
 assert(!read('index.html').includes('mobile-lite')&&!read('pricing.html').includes('mobile-lite'));
