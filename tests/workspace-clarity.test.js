@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const html=read('app/index.html'),css=read('workspace-clarity.css'),js=read('app.js'),sw=read('sw.js');
 assert(html.includes('workspace-clarity.css?v=20261227-noslop'));
-assert(sw.includes("'./workspace-clarity.css'")&&sw.includes('aircalcpro-v46-workspace-clarity'));
+assert(sw.includes("'./workspace-clarity.css'")&&/aircalcpro-v\d+-[a-z-]+/.test(sw));
 assert(!read('index.html').includes('workspace-clarity.css')&&!read('pricing.html').includes('workspace-clarity.css'),'public pages unchanged');
 assert(css.includes('@media screen')&&css.includes('@media(max-width:819px)')&&css.includes('@media(min-width:1200px)'));
 for(const id of ['inp-vol','inp-len','inp-width','inp-height','inp-room-count','inp-ppl','inp-load-factor-preset','dev-list','workflow-calc-btn','vtr','vcfm','vbtu','vmkt','calc-workflow-card','clarity-results-panel','clarity-results-status']){
