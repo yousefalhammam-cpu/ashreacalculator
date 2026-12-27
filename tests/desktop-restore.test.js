@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+const html=read('app/index.html'),js=read('js/mobile-lite.js'),css=read('desktop-restore.css'),sw=read('sw.js');
+assert(html.includes('workspace-clarity.css?v=20261227-noslop" media="screen and (max-width:819px)"'));
+assert(html.includes('desktop-restore.css?v=20261227-desktop'));
+assert(css.includes('@media screen and (min-width:820px)'));
+assert(js.includes("room.parentNode.insertBefore(results,room)")&&js.includes("room.insertAdjacentElement('afterend',results)"));
+assert(js.includes("dimensions.insertAdjacentElement('afterend',volume)")&&js.includes("dimensions.appendChild(volume)"));
+assert(js.includes("var extraButtons=['tech','hist','settings']"),'published v47 mobile navigation remains unchanged');
+assert(sw.includes('aircalcpro-v49-desktop-restore')&&sw.includes("'./desktop-restore.css'")&&sw.includes("'./js/desktop-sidebar.js'"));
+assert(html.includes('desktop-sidebar.js?v=20261227-left'));
+const rail=read('js/desktop-sidebar.js');assert(rail.includes("min-width:820px")&&rail.includes("aria-expanded")&&rail.includes("desktop-sidebar-navigation"));
+assert(css.includes('left:0!important;right:auto!important')&&css.includes('margin-left:280px!important'));
+assert(rail.includes("duplicateRec(")&&rail.includes("delRec(")&&rail.includes("desktop-room-action-label"));
+assert(css.includes('.desktop-room-action-icon,.desktop-room-action-label {display:none!important}'));
+assert(read('app.js').includes("window.innerWidth<820 && results"));
+console.log('v45 desktop stylesheet/arrangement restored; v47 mobile interface and route controls preserved.');
