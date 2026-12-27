@@ -3,7 +3,7 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v45-logo-palette';
+const CACHE_NAME = 'aircalcpro-v46-workspace-clarity';
 
 const PRECACHE_ASSETS = [
   './assets/screenshots/traditional-workflow.jpg',
@@ -43,6 +43,7 @@ const PRECACHE_ASSETS = [
   './styles.css',
   './mobile.css',
   './theme-palette.css',
+  './workspace-clarity.css',
   './js/mobile-workspace.js',
   './assets/equipment-types/split.png',
   './assets/equipment-types/cassette.png',
