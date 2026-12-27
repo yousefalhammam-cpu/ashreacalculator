@@ -1,4 +1,4 @@
-/* Restore the approved v45 desktop visual system. The responsive mobile-lite interface retains v47. */
+/* Restore the approved v45 desktop visual system. The full mobile workspace retains the v46 layout. */
 @media screen and (min-width:820px){
   #p-calc .workspace-design-head,
   #p-calc .clarity-results-status {display:none!important}

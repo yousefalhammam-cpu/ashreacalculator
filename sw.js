@@ -3,7 +3,7 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v50-desktop-rtl';
+const CACHE_NAME = 'aircalcpro-v51-mobile-restore';
 
 const PRECACHE_ASSETS = [
   './assets/screenshots/traditional-workflow.jpg',
@@ -46,8 +46,7 @@ const PRECACHE_ASSETS = [
   './workspace-clarity.css',
   './desktop-restore.css',
   './js/desktop-sidebar.js',
-  './mobile-lite.css',
-  './js/mobile-lite.js',
+  './js/desktop-layout.js',
   './js/mobile-workspace.js',
   './assets/equipment-types/split.png',
   './assets/equipment-types/cassette.png',
