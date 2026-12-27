@@ -1,0 +1,113 @@
+/* Mobile-only light workspace. Original desktop layout, data, exports and print remain unchanged. */
+.mobile-lite-header,.mobile-lite-calc-title,.mobile-lite-more,.mobile-lite-extra-menu {display:none}
+@media screen and (max-width:819px) {
+  .desktop-shell.mobile-lite-active>.app {padding-top:10px!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  .mobile-lite-active .mobile-lite-header {display:block;margin:0 0 12px}
+  .mobile-lite-header-row {display:flex;align-items:center;gap:8px;min-width:0}
+  .mobile-lite-active .mobile-lite-header .app-mobile-brand {display:flex;margin:0;min-width:0;flex:1;gap:7px;font-weight:800;font-size:16px;white-space:nowrap}
+  .mobile-lite-active .mobile-lite-header .app-mobile-brand img {width:32px;height:32px}
+  .mobile-lite-action {font:inherit;font-size:12px;font-weight:700;color:var(--tb);background:var(--s1);border:1px solid var(--b);border-radius:6px;padding:7px 10px;min-height:42px;white-space:nowrap}
+  .mobile-lite-action[aria-expanded=true] {background:var(--palette-sky);color:var(--palette-ink)}
+  .mobile-lite-desktop-note {margin:10px 0 0;padding:7px 9px;border-inline-start:3px solid var(--palette-sky);background:var(--s2);color:var(--tm);font-size:11px;line-height:1.5}
+  .mobile-lite-active .desktop-topbar[data-mobile-lite-open=false] {display:none!important}
+  .mobile-lite-active .desktop-topbar[data-mobile-lite-open=true] {display:flex!important;margin-bottom:10px!important}
+  .mobile-lite-active .desktop-topbar #desktop-lang-btn {display:none!important}
+  .mobile-lite-active #p-calc .workspace-design-head {display:none!important}
+  .mobile-lite-active #p-calc .mobile-lite-calc-title {display:flex;align-items:center;justify-content:space-between;gap:8px;order:-3;grid-column:1/-1;margin:0}
+  .mobile-lite-calc-title h1 {font-size:22px;line-height:1.5;margin:0;color:var(--tb);font-weight:800}
+  .mobile-lite-calc-title span {font-size:11px;padding:4px 7px;background:var(--s2);border:1px solid var(--b);color:var(--tm);border-radius:4px;white-space:nowrap}
+  .desktop-shell.mobile-lite-active .workspace-shell.desktop-page-dashboard #p-calc.panel.on {gap:10px!important}
+  .desktop-shell.mobile-lite-active .workspace-shell.desktop-page-dashboard #p-calc :is(.room-card,.results-dash,.calc-workflow-card) {padding:12px!important;margin:0!important}
+  .mobile-lite-active #p-calc .room-card #room-input-title {font-size:16px!important;margin:0!important;line-height:1.5!important}
+  .mobile-lite-active #p-calc .room-card #room-input-note {display:none!important}
+  .mobile-lite-active #p-calc .room-card :is(.room-top-row,.dim-grid) {gap:8px!important;margin-bottom:5px!important}
+  .mobile-lite-active #p-calc .room-card .lbl {font-size:12px!important;margin:0 0 4px!important;line-height:1.35!important;font-weight:650}
+  .mobile-lite-active #p-calc .room-card .load-factor-helper {font-size:10px!important;margin:3px 0!important}
+  .mobile-lite-active #p-calc .room-card .people-helper {font-size:10px!important;margin:2px 0 4px!important}
+  .mobile-lite-active #p-calc .room-card .selected-room-preview:empty {display:none!important;margin:0!important}
+  .mobile-lite-active #p-calc .room-card :is(.dd-btn,.ifield-wrap) {min-height:44px!important;max-width:100%!important;margin:0!important}
+  .mobile-lite-active #p-calc .room-card .dd-btn #dt {font-size:15px!important}
+  .mobile-lite-active #p-calc .room-card .ifield-wrap.horizontal-stepper {padding-inline:5px!important;gap:4px!important}
+  .mobile-lite-active #p-calc .room-card .ifield-wrap.horizontal-stepper .qbtn {width:30px!important;min-width:30px!important;flex-basis:30px!important}
+  .mobile-lite-active #p-calc .room-card .ifield-wrap.horizontal-stepper .count-like-input {min-width:24px!important;width:100%!important}
+  .mobile-lite-active #p-calc .room-card .dim-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .mobile-lite-active #p-calc .room-card .dim-grid .room-volume-field .calc-volume-wrap {background:var(--s2)!important}
+  .mobile-lite-options {border:1px solid var(--b);border-radius:7px;background:var(--s2);margin:10px 0 0;min-width:0}
+  .mobile-lite-options-summary {list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:2px 8px;padding:9px 10px;min-height:48px}
+  .mobile-lite-options-summary::-webkit-details-marker {display:none}
+  .mobile-lite-options-summary::after {content:'⌄';grid-column:2;grid-row:1/3;font:700 17px system-ui,sans-serif;color:var(--tm);text-align:center}
+  .mobile-lite-options[open] .mobile-lite-options-summary::after {transform:rotate(180deg)}
+  .mobile-lite-options-summary strong {font-size:13px;font-weight:750;color:var(--tb);line-height:1.4}
+  .mobile-lite-options-summary span {grid-column:1;font-size:11px;color:var(--tm);line-height:1.5;overflow-wrap:anywhere}
+  .mobile-lite-options[open] {padding-bottom:8px}
+  .mobile-lite-options> :is(.devices-card-inline,.advanced-inputs) {margin:6px 8px!important}
+  .mobile-lite-active #p-calc .room-card .mobile-lite-options .devices-card-inline {grid-template-columns:minmax(0,1fr) auto}
+  .mobile-lite-active #p-calc .room-card .mobile-lite-options .devices-inline-head .input-note {display:none!important}
+  .mobile-lite-active #p-calc .room-card .mobile-lite-options .advanced-inputs {background:var(--s1)!important}
+  .mobile-lite-active #p-calc .room-card #workflow-calc-btn {min-height:48px!important;margin:0!important;font-size:15px!important}
+  .mobile-lite-active #p-calc .room-card .room-calc-actions {margin-top:10px!important}
+  .mobile-lite-active #p-calc .results-dash .results-head {gap:6px!important;margin-bottom:6px!important}
+  .mobile-lite-active #p-calc .results-dash .results-caption {display:none!important}
+  .mobile-lite-active #p-calc .results-dash .results-kicker {font-size:17px!important}
+  .mobile-lite-active #p-calc .results-dash[data-empty=true] .results-mode-toggle,
+  .mobile-lite-active #p-calc .results-dash[data-empty=true] .dash-grid {display:none!important}
+  .mobile-lite-active #p-calc .results-dash[data-empty=true] .clarity-results-status {margin:0;font-weight:500;border:0;background:none;padding:2px 0}
+  .mobile-lite-active #p-calc .results-dash .met {padding:7px 0!important;min-height:39px!important;font-size:14px!important}
+  .mobile-lite-active #p-calc .results-dash .met-val {font-size:20px!important}
+  .mobile-lite-active #p-calc .calc-workflow-card .input-kicker,
+  .mobile-lite-active #p-calc .calc-workflow-card #workflow-input-note,
+  .mobile-lite-active #p-calc .assignment-panel-head span {display:none!important}
+  .mobile-lite-active #p-calc .calc-workflow-card #workflow-input-title {font-size:16px!important}
+  .mobile-lite-active #p-calc .calc-workflow-card .input-head {padding-bottom:5px!important;margin-bottom:8px!important}
+  .mobile-lite-active #p-calc .calc-workflow-card .calc-workflow-empty {padding:8px!important}
+  .mobile-lite-active #p-calc .calc-workflow-card .calc-workflow-empty span {font-size:12px!important}
+  .mobile-lite-active #p-equipment .equipment-catalogue-workspace>.equipment-stats {display:none!important}
+  .mobile-lite-active #p-equipment .equipment-catalogue-workspace {gap:9px!important}
+  .mobile-lite-active #p-equipment .equipment-db-head h2 {font-size:20px!important}
+  .mobile-lite-active #p-equipment .equipment-db-head p {font-size:11px!important;line-height:1.5!important}
+  .mobile-lite-active #p-equipment .equipment-catalogue-workspace #equip-search {min-height:44px!important}
+  .mobile-lite-active #p-equipment .equip-card-grid {gap:10px!important}
+  .mobile-lite-active #p-equipment .equip-category-description {display:none!important}
+  .mobile-lite-active #p-projects .proj-mgr-title {font-size:20px!important}
+  .mobile-lite-active #p-projects .proj-mgr-header {gap:6px!important}
+  .mobile-lite-active #p-projects .proj-mgr-header>button {min-height:42px!important}
+  .app-mobile-nav:has(.mobile-lite-more) {grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom))!important;gap:5px!important}
+  .app-mobile-nav:has(.mobile-lite-more)>button {min-height:54px!important;border-radius:6px!important;gap:3px!important}
+  .app-mobile-nav:has(.mobile-lite-more) .mobile-nav-label {font-size:11px;min-height:18px;line-height:1.2}
+  .app-mobile-nav .mobile-lite-more {display:flex}
+  .app-mobile-nav .mobile-lite-more[data-current=true] {background:var(--palette-sky);color:var(--palette-ink);font-weight:700}
+  .mobile-lite-extra-menu[hidden] {display:none!important}
+  .mobile-lite-extra-menu:not([hidden]) {display:grid;position:absolute;inset-inline:10px;bottom:calc(100% + 7px);padding:10px;background:var(--s1);border:1px solid var(--b);border-radius:9px;box-shadow:0 4px 18px #061d3022;gap:5px}
+  .mobile-lite-menu-title {font-size:12px;font-weight:700;color:var(--tm);padding:3px 6px}
+  .mobile-lite-extra-menu>button {display:flex!important;flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:9px!important;min-height:44px!important;border-radius:6px!important}
+  .mobile-lite-extra-menu>button .mobile-nav-label {font-size:13px!important;min-height:0!important}
+  @media(max-width:374px){
+    .mobile-lite-active #p-calc .room-card .mobile-lite-options .devices-card-inline{grid-template-columns:minmax(0,1fr)}
+    .mobile-lite-active #p-calc .room-card .mobile-lite-options .devices-card-inline>.add-btn{grid-row:2;grid-column:1}
+    .mobile-lite-action{padding-inline:7px}
+  }
+}
+@media print {.mobile-lite-header,.mobile-lite-calc-title,.mobile-lite-extra-menu,.mobile-lite-more{display:none!important}}
+
+.mobile-lite-manage-toggle {display:none}
+@media screen and (max-width:819px) {
+  /* The old history card duplicates the room manager. Keep the report/quote routes instead. */
+  .mobile-lite-active #p-calc :is(#calc-rooms-card,#add-quote-wrap,.home-project-summary-card) {display:none!important}
+  .mobile-lite-active #p-calc #clarity-results-panel {scroll-margin-top:12px}
+  .mobile-lite-active #p-calc .calc-workflow-card .mobile-lite-manage-toggle {
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:7px;width:100%;
+    border:0;background:transparent;color:var(--tb);font:inherit;text-align:start;padding:4px 0;min-height:42px;
+  }
+  .mobile-lite-manage-toggle strong{font-weight:750;font-size:14px}
+  .mobile-lite-manage-toggle span{font-size:12px;color:var(--tm)}
+  .mobile-lite-manage-toggle::after{content:'⌄';font:700 17px system-ui,sans-serif;text-align:center;color:var(--tm)}
+  .mobile-lite-manage-toggle[aria-expanded=true]::after{transform:rotate(180deg)}
+  .mobile-lite-active #p-calc .calc-workflow-card[data-mobile-lite-expanded=false] > :not(.mobile-lite-manage-toggle) {display:none!important}
+  .mobile-lite-active #p-calc .calc-workflow-card[data-mobile-lite-expanded=true] > .input-head{display:none!important}
+  .mobile-lite-active #p-calc .calc-workflow-card[data-mobile-lite-expanded=true] .calc-workflow-chip:nth-child(2),
+  .mobile-lite-active #p-calc .calc-workflow-card[data-mobile-lite-expanded=true] .calc-workflow-chip:nth-child(3),
+  .mobile-lite-active #p-calc .calc-workflow-card[data-mobile-lite-expanded=true] .calc-workflow-chip:nth-child(4) {display:none!important}
+  .mobile-lite-active #p-calc .calc-workflow-card .calc-workflow-summary {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  .mobile-lite-active #p-calc .calc-workflow-card .calc-workflow-chip {padding:6px!important}
+}
+@media print {.mobile-lite-manage-toggle{display:none!important}}
