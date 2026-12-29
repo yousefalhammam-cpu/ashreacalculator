@@ -8,7 +8,7 @@ assert(css.includes('@media screen and (min-width:820px)'));
 assert(js.includes("room.parentNode.insertBefore(results,room)")&&js.includes("room.insertAdjacentElement('afterend',results)"));
 assert(js.includes("dimensions.insertAdjacentElement('afterend',volume)")&&js.includes("dimensions.appendChild(volume)"));
 assert(!html.includes('./js/mobile-lite.js')&&!html.includes('./mobile-lite.css'),'full mobile restored');
-assert(sw.includes('aircalcpro-v52-catalogue-details')&&sw.includes("'./desktop-restore.css'")&&sw.includes("'./js/desktop-sidebar.js'"));
+assert(sw.includes('aircalcpro-v53-catalogue-modal')&&sw.includes("'./desktop-restore.css'")&&sw.includes("'./js/desktop-sidebar.js'"));
 assert(html.includes('desktop-sidebar.js?v=20261227-rtl'));
 const rail=read('js/desktop-sidebar.js');assert(rail.includes("min-width:820px")&&rail.includes("aria-expanded")&&rail.includes("desktop-sidebar-navigation"));
 assert(css.includes('left:0!important;right:auto!important')&&css.includes('margin-left:280px!important'));
