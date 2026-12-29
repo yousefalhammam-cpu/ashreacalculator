@@ -3,7 +3,7 @@
 //   Network-first for index.html
 //   Cache-first for static assets
 
-const CACHE_NAME = 'aircalcpro-v52-catalogue-details';
+const CACHE_NAME = 'aircalcpro-v53-catalogue-modal';
 
 const PRECACHE_ASSETS = [
   './assets/screenshots/traditional-workflow.jpg',

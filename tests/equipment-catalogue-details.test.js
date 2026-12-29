@@ -19,3 +19,10 @@ assert(elements['equip-detail-body'].innerHTML.includes('فتح المصدر ا�
 app.render();assert(!elements['equip-results'].innerHTML.includes('10122025_-_Rooftop'));assert(!elements['equip-results'].innerHTML.includes('كتالوجيًا'));assert(elements['equip-results'].innerHTML.includes('التفاصيل'));
 assert.equal(JSON.stringify(app.allRecords()),before);
 console.log('Five model-specific catalogue links and scoped checks, bilingual details, summary-card simplification, preservation of records passed.');
+// The upgrade sheet must close before the bottom nav and independent dialogs.
+// An unclosed overlay kept the details dialog in a display:none ancestor.
+const html=fs.readFileSync(path.join(__dirname,'../app/index.html'),'utf8');
+const upgrade=html.slice(html.indexOf('id="upgrade-overlay"'),html.indexOf('<!-- BOTTOM NAV -->'));
+assert(/<\/div>\s*<\/div>\s*$/.test(upgrade),'Close both the upgrade sheet and overlay');
+const detailMarkup=html.slice(html.indexOf('id="equip-detail-modal"'),html.indexOf('<!-- Phase 3: core foundation'));
+assert(detailMarkup.includes('aria-label="Close / إغلاق"'));
