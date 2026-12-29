@@ -125,7 +125,7 @@
     if (status === 'published') return isAr() ? '\u0645\u0646\u0634\u0648\u0631' : 'Published';
     if (status === 'archived') return isAr() ? '\u0645\u0624\u0631\u0634\u0641' : 'Archived';
     var map = {
-      verified: [ 'موثق كتالوجيًا', 'Catalogue verified' ],
+      verified: [ 'موثق', 'Verified' ],
       pending: [ 'بانتظار المراجعة', 'Pending review' ],
       draft: [ 'مسودة', 'Draft' ],
       sample: [ 'Sample - غير للاختيار', 'Sample - not for selection' ],
@@ -512,7 +512,7 @@
       statCard(t('إجمالي السجلات المعروضة', 'Displayed records'), records.length) +
       statCard(t('موديلات فعلية', 'Exact model records'), records.length-families) +
       statCard(t('عائلات / اختيار حسب المشروع', 'Families / project selection'), families) +
-      statCard(t('بيانات موثقة كتالوجيًا', 'Catalogue-verified records'), verified);
+      statCard(t('بيانات موثقة', 'Verified records'), verified);
   }
 
   function statCard(label, value) {
@@ -727,7 +727,6 @@
       return '<div class="equip-model-card">' +
         '<div class="equip-model-visual"><img src="'+imageForType(r.equipmentType)+'" alt="" width="160" height="90" loading="lazy" decoding="async"><span>'+esc(t('صورة توضيحية للنوع','Type illustration'))+'</span></div>'+
         '<div class="equip-model-head"><div>' + (window.AirCalcManufacturerLogo?window.AirCalcManufacturerLogo(r.manufacturerName):'') + '<strong>' + fmtText(r.exactModelNumber) + '</strong><span>' + fmtText(r.manufacturerName) + '</span></div><span class="equip-status ' + statusClass(r.verificationStatus) + '">' + esc(isFamilyRecord(r)?t('عائلة منتجات','Product family'):statusLabel(r.verificationStatus)) + '</span></div>' +
-        '<p class="equip-model-description">'+esc(recordDescription(r))+'</p>'+
         (isFamilyRecord(r)?'<p class="equip-family-note">'+t('عائلة منتجات / اختيار حسب المشروع، وليست موديلًا نهائيًا.','Product family / project selection, not a final model.')+'</p>':'')+
         (r.cloudConflict ? '<div class="equip-sample-banner equip-conflict-banner">Cloud conflict - review before replacing local record</div>' : '') +
         (r.cloudConflict ? renderConflictPreview(r) : '') +
@@ -1253,6 +1252,49 @@
     renderRecords();
   }
 
+  // Field-level check against Daikin's official RT Series flyer, p. 2, on 2026-12-29.
+  // Do not change the stored engineering ratings or workflow approval state.
+  var rtCatalogueCheck = {
+    source: 'https://www.daikin.co.nz/pages/rooftop-package-unit-rt-series',
+    pdf: 'https://cdn.shopify.com/s/files/1/0598/3777/5929/files/10122025_-_Rooftop_-_UAYN-AFY1A.pdf?v=1765399037',
+    date: '2026-12-29',
+    models: {
+      UAYN350AFY1A: [37.2, 1950],
+      UAYN400AFY1A: [40.8, 2200],
+      UAYN470AFY1A: [45.8, 2595],
+      UAYN530AFY1A: [53.4, 2750],
+      UAYN640AFY1A: [66.1, 3610]
+    }
+  };
+  function renderCatalogueCheck(record, evidence) {
+    var model = record.exactModelNumber;
+    var checked = Object.prototype.hasOwnProperty.call(rtCatalogueCheck.models, model) &&
+      record.id === 'real-daikin-' + String(model).toLowerCase() &&
+      record.sourceReference === rtCatalogueCheck.source && !record.sampleData;
+    var source = String(record.sourceReference || '');
+    var link = checked ? rtCatalogueCheck.pdf : source;
+    var hasLink = /^https:\/\//i.test(link);
+    var label = checked || /\.pdf(?:[?#]|$)/i.test(link)
+      ? t('فتح الكتالوج (PDF)', 'Open catalogue (PDF)')
+      : t('فتح المصدر الرسمي', 'Open source');
+    var check = '';
+    if(checked){
+      var values = rtCatalogueCheck.models[model];
+      var capacityOK = Math.abs(Number(record.coolingCapacityKw) - values[0]) < .01 &&
+        Math.abs(Number(record.coolingCapacityBtuH) - Math.round(values[0] * 3412.142)) <= 1;
+      var airflowOK = Math.abs(Number(record.airflowNominalCfm) - Math.round(values[1] * 2.11888)) <= 1;
+      check = '<p class="equip-source-status">'+t('آخر تحقق: ', 'Last checked: ') + rtCatalogueCheck.date + '</p>' +
+        '<p class="equip-source-status">'+t('سعة التبريد: ', 'Cooling capacity: ') +
+        (capacityOK?t('مطابقة','Matched'):t('تحتاج مراجعة','Review needed')) + ' · ' +
+        t('تدفق الهواء: ','Airflow: ') + (airflowOK?t('مطابق','Matched'):t('يحتاج مراجعة','Review needed')) + '</p>' +
+        '<p class="equip-source-status">'+t('التحقق يخص هذين الحقلين فقط؛ يلزم تأكيد ملاءمة السوق السعودي وتردد الكهرباء وظروف الأداء.','Only these two fields were checked; confirm Saudi-market suitability, frequency and rating conditions.')+'</p>';
+    }else{
+      check = '<p class="equip-source-status">'+esc(evidence.retrievedAt?t('آخر محاولة لجلب المصدر: ','Last source retrieval attempt: ')+String(evidence.retrievedAt).slice(0,10):t('لا يوجد تاريخ تحقق حديث.','No recent verification date.'))+'</p>';
+    }
+    return '<section class="equip-details-section equip-catalogue-check"><h3>'+t('المصدر والتحقق','Source and verification')+'</h3>'+
+      (hasLink?'<p><a href="'+escAttr(link)+'" target="_blank" rel="noopener noreferrer">'+label+'</a></p>':'<p>'+t('لا يوجد رابط موثق للكتالوج.','No documented catalogue link.')+(source?' · '+esc(source):'')+'</p>')+check+'</section>';
+  }
+
   function openDetails(id) {
     var record = allRecords().filter(function (r) { return r.id === id; })[0];
     var modal = G('equip-detail-modal');
@@ -1269,7 +1311,7 @@
       [t('الأبعاد والتركيب','Dimensions and installation'),[
         ['dimensions','الأبعاد (العرض × الارتفاع × العمق)','Dimensions (W × H × D)','dimensions'],['weightKg','الوزن المنشور؛ راجع صافي/تشغيلي بالمصدر','Published weight; check net/operating basis','kg'],['soundLevelDb','مستوى الضوضاء؛ راجع ظروف القياس','Noise level; check measurement conditions','dB(A)'],['minOutdoorTemperatureC','أقل حرارة تشغيل خارجية','Minimum outdoor operating temperature','C'],['maxOutdoorTemperatureC','أعلى حرارة تشغيل خارجية','Maximum outdoor operating temperature','C']]],
       [t('المصدر وملاحظات الاختيار','Source and selection notes'),[
-        ['sourceDocumentName','مرجع البيانات','Source document'],['sourceReference','رابط أو مرجع المصدر','Source reference'],['catalogueVersionLabel','إصدار الكتالوج','Catalogue version'],['notes','ملاحظات المصدر وظروف الأداء','Source notes and rating conditions']]]
+        ['sourceDocumentName','مرجع البيانات','Source document'],['catalogueVersionLabel','إصدار الكتالوج','Catalogue version'],['notes','ملاحظات المصدر وظروف الأداء','Source notes and rating conditions']]]
     ];
     body.innerHTML =
       '<div class="equip-detail-head">' +
@@ -1279,12 +1321,12 @@
       (record.sampleData ? '<div class="equip-sample-banner">SAMPLE DATA - NOT FOR ENGINEERING SELECTION</div>' : '') +
       renderConflictPreview(record) +
       '<div class="equip-detail-intro"><img src="'+imageForType(record.equipmentType)+'" alt="" width="180" height="100"><div><p>'+esc(recordDescription(record))+'</p><p>'+esc(isFamilyRecord(record)?t('عائلة منتجات؛ يلزم تحديد موديل وأداء حسب المشروع.','Product family; select a model and performance for the project.'):t('المواصفات أدناه وفق مصدر السجل؛ البيانات غير المنشورة لا تفترض قيمًا.','Specifications below follow the cited source; unpublished values are not inferred.'))+'</p></div></div>'+
+      renderCatalogueCheck(record, sourceEvidence) +
       groups.map(function(group){return '<section class="equip-details-section"><h3>'+esc(group[0])+'</h3><div class="equip-detail-grid">'+group[1].map(function(field){
         var value=record[field[0]],present=value!=null&&value!==''&&value!=='unknown';
         var display=field[3]?fmtNum(value,field[3]):fmtText(value);
         if(field[3]==='dimensions')display=value&&value.widthMm&&value.heightMm&&value.depthMm?'<bdi>'+value.widthMm+' × '+value.heightMm+' × '+value.depthMm+' mm</bdi>':fmtText(null);
         if(record.equipmentType==='chiller' && /^(airflow|availableEsp)/.test(field[0]))display=t('لا ينطبق على هواء الإمداد؛ الوحدة تبرد الماء','Not applicable to supply air; this unit chills water');
-        if(field[0]==='sourceReference' && /^https:\/\//i.test(String(value||'')))display='<a href="'+escAttr(value)+'" target="_blank" rel="noopener noreferrer">'+t('فتح المصدر الرسمي','Open source')+'</a>';
         return '<div class="equip-detail-row"><span>'+esc(field[isAr()?1:2])+'</span><strong'+(!present?' class="equip-muted"':'')+'>'+display+'</strong></div>';
       }).join('')+'</div></section>';}).join('')+
       '<section class="equip-details-section"><h3>'+t('تفاصيل إضافية من المصدر','Additional source specifications')+'</h3>'+
